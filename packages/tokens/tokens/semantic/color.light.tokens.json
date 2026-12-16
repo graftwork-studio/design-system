@@ -238,7 +238,7 @@
         }
       },
       "link": {
-        "$value": "{color.brand.600}",
+        "$value": "{color.brand.700}",
         "$description": "Links, in the blue accent. Always underlined as well.",
         "$extensions": {
           "studio.graftwork": {

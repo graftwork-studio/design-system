@@ -2,7 +2,7 @@
  * Generates the primitive colour palette in DTCG 2025.10 format.
  *
  * Run with `pnpm palette`. The output is committed, so a palette change shows
- * up as a reviewable diff. The brand scale is anchored so that step 500 is
+ * up as a reviewable diff. The brand scale is anchored so that step 600 is
  * exactly the brand colour.
  */
 import { writeFileSync } from "node:fs";
@@ -19,7 +19,7 @@ const toRgb = converter("rgb");
 const STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
 type Step = (typeof STEPS)[number];
 
-/** OKLCH lightness for each step. Step 500 is replaced by the anchor's own lightness. */
+/** OKLCH lightness for each step. The anchor step keeps the anchor's own lightness. */
 const LIGHTNESS: Record<Step, number> = {
   "50": 0.975,
   "100": 0.945,
@@ -109,7 +109,7 @@ function neutralScale(): Record<string, string> {
 
 export function buildPalette() {
   return {
-    brand: hueScale(BRAND_HEX, { anchorStep: "500" }),
+    brand: hueScale(BRAND_HEX, { anchorStep: "600" }),
     neutral: neutralScale(),
     green: hueScale("#1f9d55"),
     amber: hueScale("#d68a00"),
