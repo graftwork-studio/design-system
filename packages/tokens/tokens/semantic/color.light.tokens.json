@@ -53,13 +53,26 @@
         }
       }
     },
+    "selection": {
+      "$type": "color",
+      "$description": "Light theme. selection tokens.",
+      "bg": {
+        "$value": "{color.brand.100}",
+        "$description": "Highlight behind selected text (::selection). Body text sits on it.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "Light theme. action tokens.",
       "primary": {
         "bg": {
-          "$value": "{color.shadcn.light-primary}",
-          "$description": "Filled primary button.",
+          "$value": "{color.brand.600}",
+          "$description": "Filled primary button, and selected controls (checkbox, radio, switch, slider, tabs, calendar). The blue accent.",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -67,7 +80,7 @@
           }
         },
         "bg-hover": {
-          "$value": "{color.shadcn.light-primary-hover}",
+          "$value": "{color.brand.700}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -189,7 +202,8 @@
               "{color.status.success.bg}",
               "{color.status.warning.bg}",
               "{color.status.error.bg}",
-              "{color.status.info.bg}"
+              "{color.status.info.bg}",
+              "{color.selection.bg}"
             ]
           }
         }
@@ -224,8 +238,8 @@
         }
       },
       "link": {
-        "$value": "{color.shadcn.light-foreground}",
-        "$description": "Links. Always underlined as well.",
+        "$value": "{color.brand.600}",
+        "$description": "Links, in the blue accent. Always underlined as well.",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -417,8 +431,8 @@
         }
       },
       "brand": {
-        "$value": "{color.shadcn.light-primary}",
-        "$description": "Selected marks and spinners. Neutral, matching the primary colour.",
+        "$value": "{color.brand.600}",
+        "$description": "Selected marks and spinners, in the blue accent.",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -436,7 +450,7 @@
       "$type": "color",
       "$description": "Light theme. focus tokens.",
       "ring": {
-        "$value": "{color.shadcn.light-ring-aa}",
+        "$value": "{color.brand.500}",
         "$description": "Focus ring: 2px wide with a 2px offset, so a gap of surface always separates it from the component. Checked at 3:1 against every surface, which is what WCAG 2.4.13 measures.",
         "$extensions": {
           "studio.graftwork": {

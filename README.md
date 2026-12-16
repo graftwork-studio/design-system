@@ -12,7 +12,7 @@ Tokens and React components for Graftwork apps.
 
 Tokens live in `packages/tokens/tokens` and this repo is the only place they're edited.
 
-- `primitives/` holds the raw palette and scales. `color.tokens.json` is generated from the brand colour by `pnpm --filter @graftwork/tokens palette`; don't edit it by hand. `shadcn.tokens.json` holds shadcn/ui's neutral theme, which the light and dark themes use. Names ending `-aa` are the nearest colour to shadcn's that passes WCAG AA.
+- `primitives/` holds the raw palette and scales. `color.tokens.json` is generated from the brand colour by `pnpm --filter @graftwork/tokens palette`; don't edit it by hand. `shadcn.tokens.json` holds shadcn/ui's neutral theme, which the light and dark themes use. Their one accent is the brand blue, from `color.tokens.json`: primary actions and selected controls, links, focus rings, selected marks and the text-selection highlight. Names ending `-aa` are the nearest colour to shadcn's that passes WCAG AA.
 - `semantic/` holds the tokens apps use: `base.tokens.json` for everything theme-independent, and one colour file per theme (light, dark, high contrast).
 
 Every semantic colour declares a contrast role in `$extensions."studio.graftwork"`, and every text token lists the backgrounds it sits on. The build runs the contrast validator first and fails if any pair falls below its threshold in any theme:
