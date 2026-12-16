@@ -30,6 +30,12 @@
       "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
       "groupName": "Playwright",
       "groupSlug": "playwright"
+    },
+    {
+      "description": "Microsoft's registry gives Playwright image tags no release date, so a minimum release age holds them back for ever. The image only ever moves with @playwright/test, which still waits 3 days.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mcr.microsoft.com/playwright"],
+      "minimumReleaseAge": null
     }
   ]
 }
