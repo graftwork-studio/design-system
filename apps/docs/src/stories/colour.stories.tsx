@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { primitiveScales, semantic, semanticGroups } from "../foundations/colour-data.js";
 import { GROUP_GUIDANCE, PrimitiveScales, SemanticTokens } from "../foundations/colour.js";
-import { expectFocusRing } from "./test-helpers.js";
+import { expectFocusRing, expectHitArea } from "./test-helpers.js";
 
 // The Colour page (src/colour.mdx) embeds these stories, so it has no autodocs page of its own.
 const meta = {
@@ -30,6 +30,7 @@ export const Semantic: Story = {
     await userEvent.tab();
     await expect(summary).toHaveFocus();
     await expectFocusRing(summary);
+    await expectHitArea(summary);
     await userEvent.click(summary);
     await expect(summary.closest("details")).toHaveAttribute("open");
   },

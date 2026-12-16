@@ -150,7 +150,7 @@ function UsedBy({ hex }: { hex: string }) {
   if (count === 0) return <p className="text-xs text-text-secondary">Not used by a semantic token</p>;
   return (
     <details className="text-xs text-text-secondary">
-      <summary className="cursor-pointer rounded-sm focus-ring">
+      <summary className="min-h-6 cursor-pointer rounded-sm py-1 focus-ring">
         Used by {count} {count === 1 ? "token" : "tokens"}
       </summary>
       <dl className="mt-1 space-y-1">
@@ -231,7 +231,7 @@ function Pairs({ pairs }: { pairs: Pair[] }) {
       </p>
       {pairs.length > 1 ? (
         <details>
-          <summary className="cursor-pointer rounded-sm focus-ring">All {pairs.length} backgrounds</summary>
+          <summary className="min-h-6 cursor-pointer rounded-sm py-1 focus-ring">All {pairs.length} backgrounds</summary>
           <ul className="mt-1 space-y-0.5">
             {pairs.map((pair) => (
               <li key={pair.on}>
