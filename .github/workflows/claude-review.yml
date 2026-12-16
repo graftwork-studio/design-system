@@ -46,12 +46,12 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
           prompt: |
-            /graftwork-review ${{ github.event.pull_request.number }}
+            Use the graftwork-review skill to review pull request #${{ github.event.pull_request.number }}.
 
             REPO: ${{ github.repository }}
             The pull request's branch is checked out in the working directory.
           claude_args: |
-            --allowedTools "Read,Glob,Grep,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(git log:*),Bash(git diff:*),Bash(git show:*),mcp__github_inline_comment__create_inline_comment"
+            --allowedTools "Skill,Read,Glob,Grep,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(git log:*),Bash(git diff:*),Bash(git show:*),mcp__github_inline_comment__create_inline_comment"
             --json-schema '{"type":"object","properties":{"blocking":{"type":"integer","minimum":0},"advisory":{"type":"integer","minimum":0}},"required":["blocking","advisory"]}'
 
       - name: Summarise
