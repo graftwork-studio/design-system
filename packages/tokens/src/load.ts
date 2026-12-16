@@ -14,7 +14,8 @@ export type Theme = (typeof THEMES)[number];
 export const EXTENSION = "studio.graftwork";
 export const CSS_PREFIX = "gw";
 
-export type Role = "background" | "text" | "large-text" | "non-text" | "decorative";
+export type { Role } from "./ratio.ts";
+import type { Role } from "./ratio.ts";
 
 export type GraftworkExtension = {
   role?: Role;
