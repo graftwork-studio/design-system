@@ -24,6 +24,12 @@
       "matchPackageNames": ["@graftwork/{/,}**"],
       "groupName": "Graftwork design system",
       "groupSlug": "graftwork-design-system"
+    },
+    {
+      "description": "Keep the Playwright CI image in step with @playwright/test. If they drift, every end-to-end test fails because the browser is missing.",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "Playwright",
+      "groupSlug": "playwright"
     }
   ]
 }
