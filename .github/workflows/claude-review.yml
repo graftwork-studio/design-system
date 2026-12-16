@@ -45,8 +45,6 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
-          # Shows Claude's own output in the log. Turn off once reviews run reliably.
-          show_full_output: true
           prompt: |
             Use the graftwork-review skill to review pull request #${{ github.event.pull_request.number }}.
 
