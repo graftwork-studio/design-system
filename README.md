@@ -106,7 +106,7 @@ On an app's design-system pull request, a workflow commits refreshed visual snap
 Releases use [Changesets](https://changesets.dev). Both packages share one version.
 
 1. Every pull request that changes a package adds a changeset (`pnpm changeset`). See [`.changeset/README.md`](.changeset/README.md) for what counts as major, minor or patch.
-2. Merging to `main` opens or updates the **Version Packages** pull request. GitHub holds CI on pull requests opened by GitHub Actions until a run is approved, so the release workflow approves it. Its approval step waits up to three minutes for the held run. If it fails, or Version Packages shows no checks, re-run the **Release** workflow from the Actions tab: it updates the pull request again and approves the new run, without publishing anything.
+2. Merging to `main` opens or updates the **Version Packages** pull request. The release workflow does this as the Graftwork release GitHub App, so CI runs on it like any other pull request. If Version Packages shows no checks, re-run the **Release** workflow from the Actions tab: it updates the pull request again without publishing anything.
 3. Merging **Version Packages** releases. The workflow builds and packs (with no publishing rights), then publishes to npm with provenance, tags, creates GitHub releases and deploys Storybook to <https://graftwork-studio.github.io/design-system/>.
 
 To publish docs-only changes without a release, run the **Deploy Storybook** workflow from the Actions tab. It builds `main` and deploys it to GitHub Pages, with no npm access.
