@@ -1,0 +1,35 @@
+import { Meta, Story } from "@storybook/addon-docs/blocks";
+import * as ColourStories from "./stories/colour.stories";
+
+<Meta of={ColourStories} name="Colour" />
+
+# Colour
+
+Graftwork uses shadcn/ui's neutral greys with one accent, the brand blue. Red is for destructive actions and errors, and green and amber are for status. Everything else stays neutral.
+
+## Code is the source of truth
+
+The colours on this page are read from `@graftwork/tokens` when Storybook builds: names, descriptions and backgrounds from the token source files, values from the built package, and contrast ratios from the validator's own maths. Nothing is typed in by hand, so the page can't drift from what apps get.
+
+- **Tokens are edited only in the design-system repo.** Primitives are generated with `pnpm --filter "@graftwork/tokens" palette`; semantic tokens live in `packages/tokens/tokens/semantic/`.
+- **Figma mirrors the code.** Its variables (light, dark and high-contrast modes) are written from these tokens after each release. If Figma and this page disagree, this page is right and Figma needs updating.
+- **The build blocks bad contrast.** Every text token declares the backgrounds it sits on, and the build fails if any pair falls below 4.5:1 for text or 3:1 for icons, borders, focus rings and chart marks, in any theme.
+
+## How to use colour in an app
+
+- Use semantic tokens through Tailwind, such as `bg-surface-raised`, `text-text-secondary` and `border-border-input`, or better, a `@graftwork/ui` component that already uses them. Tailwind's own palette is removed, and primitives have no classes.
+- Never use colour alone to show meaning. Errors, status and selection always have text or an icon too, and links are underlined. Charts are the exception: their table view is the alternative.
+- Pick tokens by what they're for, not by how they look. `text-text-secondary` is grey today, but it's chosen because it's supporting text.
+- Need a colour that isn't here? Ask for a new semantic token in the design system rather than reaching for a primitive or a hex value.
+
+## Semantic tokens
+
+What apps use. Each token shows its value in every theme side by side, whichever theme the toolbar is set to. Text samples sit on the first background the token declares, and the ratios are the ones the build checks.
+
+<Story of={ColourStories.Semantic} />
+
+## Primitive scales
+
+The raw palette that semantic tokens point to. For design-system work only.
+
+<Story of={ColourStories.Primitives} />
