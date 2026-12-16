@@ -1,0 +1,72 @@
+# Working in this repository
+
+Graftwork's design system. It publishes `@graftwork/tokens` and `@graftwork/ui` to npm, and apps update to new releases through Renovate. See `README.md` for how each part works.
+
+Write docs, changelogs, changesets and commit messages in British English.
+
+## Commands
+
+```bash
+pnpm install
+pnpm build
+pnpm lint                  # ESLint and Stylelint
+node --test tooling/       # proves the lint bans fire
+pnpm typecheck
+pnpm test                  # unit, showcase and story tests
+```
+
+Visual snapshots are rendered in CI. See "Visual snapshots" in `README.md`.
+
+## Versioning
+
+Every pull request that changes either package adds a changeset (`pnpm changeset`). The two packages share one version.
+
+| Change | Bump |
+| --- | --- |
+| Remove or rename a token, component or prop; or a behaviour change apps must adapt to | Major |
+| Add something, change a token value, or deprecate something | Minor |
+| Fix with no API change | Patch |
+
+Deprecate before removing. A major changeset includes a migration note.
+
+Apps merge minor and patch releases automatically once their own checks pass. Majors wait for David. A bump that is too low ships a breaking change to apps unattended.
+
+The public API includes the exports of both packages, component props and their values, defaults, token names, `--gw-*` CSS variables and Tailwind utilities.
+
+## Tokens
+
+- `packages/tokens/tokens` is the only place tokens are edited. `primitives/color.tokens.json` is generated; don't edit it by hand.
+- Components use semantic tokens only. No raw colours or one-off styles.
+- Every semantic colour declares a contrast role, and every text token lists the backgrounds it sits on. Don't change a role or remove a background to get past the validator.
+
+## Components
+
+- Built on shadcn/ui with React Aria. Keep shadcn/ui's copyright notice.
+- Component and prop names match Figma. The naming contract is in `apps/docs/src/introduction.mdx`.
+- Follow "Adding a component" in `README.md`, including the extra steps for charts.
+
+## Accessibility
+
+The target is WCAG 2.2 AA, plus these rules:
+
+- **Contrast:** 4.5:1 for text, including placeholder and secondary text. 3:1 for large text and for non-text marks such as input borders, icons, chart marks and focus rings.
+- **Colour:** never the only way to show a state, error, status or selection. Add text, an icon, a shape or a pattern. Charts are the one exception, because their table view is the alternative. Chart controls, errors and empty states still follow the rule.
+- **Links:** underlined.
+- **Targets:** at least 24 × 24px, except links inside sentences.
+- **Focus:** a 2px ring with a 2px offset on `:focus-visible`, at least 3:1 against every surface. Never remove an outline without a replacement. Sticky headers and footers never cover the focused element.
+- **Keyboard:** everything that works with a pointer works from the keyboard, and a story's play function proves it.
+- **Overlays:** trap focus while open and return it on close.
+- **Forms:** visible labels, never placeholder-only. Errors are text, linked to their field.
+- **Toasts:** announced as status messages. A toast with an action stays until dismissed.
+- **Motion:** durations are tokens. Under reduced motion only opacity fades remain.
+- **Text:** sizes in `rem`, no justified text.
+- **Reflow:** works from 320px wide with no horizontal scrolling.
+- **Charts:** a written summary and a visible "View as table" toggle showing the same data.
+
+## Pull requests and merging
+
+- Changes reach `main` only through pull requests.
+- You may merge your own pull request once every required check has passed **and** the Claude review has posted its result.
+- Fix each blocking finding, or tell David why you disagree and let him decide. If the review didn't run, say so and ask him.
+- Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
+- Never merge **Version Packages**. Merging it releases, and only David does that.
