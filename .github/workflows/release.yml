@@ -44,77 +44,35 @@ jobs:
     if: needs.select.outputs.mode == 'version'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write # to approve the held CI run (see below)
-      checks: read # to find the held run through its check suite
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Push and open the pull request as the Graftwork release app, not with
+      # GITHUB_TOKEN. GitHub doesn't start workflows for events made with
+      # GITHUB_TOKEN, so CI would never run on Version Packages. An app token
+      # starts them like any other push, with nothing to approve. It is minted
+      # after install, so install scripts never see it.
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - id: version
         uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
+          github-token: ${{ steps.app-token.outputs.token }}
           pr-title: Version Packages
           commit-message: Version Packages
-      # GitHub holds CI on pull requests opened by GitHub Actions until someone
-      # approves the run, so the required checks never start on their own.
-      # Approve the held run for the pull request's latest commit.
-      #
-      # GitHub creates the held run a few seconds after the push, and the runs
-      # list can lag behind the check suite, so keep looking for up to three
-      # minutes: re-read the head commit each time, and find held runs both in
-      # the runs list and through the commit's GitHub Actions check suites. If
-      # nothing is held and nothing is running by then, fail so the stuck pull
-      # request is noticed; re-running this workflow pushes a fresh commit.
-      - name: Approve CI on the Version Packages pull request
-        if: steps.version.outputs.pr-number != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ steps.version.outputs.pr-number }}
-        run: |
-          api="repos/$GITHUB_REPOSITORY"
-          deadline=$((SECONDS + 180))
-          while :; do
-            sha=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
-
-            runs=$(gh api "$api/actions/runs?head_sha=$sha&event=pull_request&per_page=100" \
-              --jq '.workflow_runs[] | "\(.id) \(.status) \(.conclusion)"')
-            held=$(echo "$runs" | awk '$2 == "action_required" || $3 == "action_required" { print $1 }')
-
-            suites=$(gh api "$api/commits/$sha/check-suites?app_id=15368" \
-              --jq '.check_suites[] | select(.conclusion == "action_required") | .id')
-            for suite in $suites; do
-              held="$held $(gh api "$api/actions/runs?check_suite_id=$suite" --jq '.workflow_runs[].id')"
-            done
-            held=$(echo $held | tr ' ' '\n' | sort -u)
-
-            if [ -n "$held" ]; then
-              for id in $held; do
-                gh api -X POST "$api/actions/runs/$id/approve"
-                echo "Approved run $id for $sha"
-              done
-              exit 0
-            fi
-
-            if [ -n "$runs" ] && [ -z "$suites" ]; then
-              echo "CI is already running for $sha; nothing to approve."
-              echo "$runs"
-              exit 0
-            fi
-
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "::error::No held CI run appeared for $sha on pull request #$PR within three minutes, so its required checks will not start. Re-run the Release workflow on main to push a fresh commit."
-              [ -n "$suites" ] && echo "Held GitHub Actions check suites with no run: $suites"
-              exit 1
-            fi
-            echo "No held run for $sha yet; looking again in 10 seconds."
-            sleep 10
-          done
 
   pack:
     name: Build and pack
