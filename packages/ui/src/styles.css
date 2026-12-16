@@ -230,6 +230,12 @@
     outline-offset: var(--gw-focus-ring-offset);
   }
 
+  /* Selected text: the blue accent behind body-coloured text, which is checked against it. */
+  ::selection {
+    background-color: var(--gw-color-selection-bg);
+    color: var(--gw-color-text-default);
+  }
+
   /* Links are underlined, never identified by colour alone. */
   a {
     color: var(--gw-color-text-link);

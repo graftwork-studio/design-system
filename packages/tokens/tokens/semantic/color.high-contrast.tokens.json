@@ -53,6 +53,19 @@
         }
       }
     },
+    "selection": {
+      "$type": "color",
+      "$description": "High-contrast theme. selection tokens.",
+      "bg": {
+        "$value": "{color.brand.100}",
+        "$description": "Highlight behind selected text (::selection). Body text sits on it.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "High-contrast theme (light base). action tokens.",
@@ -189,7 +202,8 @@
               "{color.status.success.bg}",
               "{color.status.warning.bg}",
               "{color.status.error.bg}",
-              "{color.status.info.bg}"
+              "{color.status.info.bg}",
+              "{color.selection.bg}"
             ]
           }
         }
