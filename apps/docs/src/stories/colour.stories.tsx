@@ -44,5 +44,19 @@ export const Primitives: Story = {
     for (const scale of primitiveScales) {
       await expect(canvas.getByRole("heading", { name: scale.name })).toBeVisible();
     }
+
+    // The "Used by" disclosures work from the keyboard. Closed and blurred again
+    // afterwards, so the visual snapshot shows the page at rest.
+    const [summary] = canvas.getAllByText(/^Used by \d+ tokens?$/);
+    if (!summary) throw new Error("No usage details to expand");
+    await userEvent.tab();
+    await expect(summary).toHaveFocus();
+    await expectFocusRing(summary);
+    await expectHitArea(summary);
+    await userEvent.click(summary);
+    await expect(summary.closest("details")).toHaveAttribute("open");
+    await userEvent.click(summary);
+    await expect(summary.closest("details")).not.toHaveAttribute("open");
+    summary.blur();
   },
 };
