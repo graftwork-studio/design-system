@@ -250,6 +250,20 @@
           }
         }
       },
+      "addon": {
+        "$value": "{color.notion.light-text-addon-aa}",
+        "$description": "Fixed text inside a field, such as a prefix (\"https://\") or unit (\"kg\"). A touch lighter than secondary text; at least 4.5:1.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.overlay}"
+            ]
+          }
+        }
+      },
       "link": {
         "$value": "{color.brand.700}",
         "$description": "Links, in the blue accent. Always underlined as well.",
