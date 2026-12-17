@@ -341,7 +341,7 @@ export function SidebarGroupLabel({ className, elementType: Element = "div", ...
 }
 
 const smallAction =
-  "focus-ring absolute flex size-6 cursor-pointer items-center justify-center rounded-md p-0 text-text-default hover:bg-action-ghost-bg-hover group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0";
+  "focus-ring absolute flex size-6 cursor-pointer items-center justify-center rounded-md p-0 text-text-default hover:bg-sidebar-item-bg-hover group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0";
 
 export type SidebarActionProps = Omit<ButtonPrimitiveProps, "className" | "style"> & { className?: string };
 
@@ -366,7 +366,7 @@ const menuButtonVariants = cva(
     "focus-ring peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-text-default no-underline",
     "transition-[width,height,padding] group-has-data-[slot=sidebar-menu-action]/menu-item:pe-8",
     "group-data-[collapsible=icon]/sidebar:size-8! group-data-[collapsible=icon]/sidebar:p-2!",
-    "hover:bg-action-ghost-bg-hover data-pressed:bg-action-ghost-bg-hover data-[active=true]:bg-action-secondary-bg-hover data-[active=true]:font-medium",
+    "hover:bg-sidebar-item-bg-hover data-pressed:bg-sidebar-item-bg-hover data-[active=true]:bg-sidebar-item-bg-active data-[active=true]:font-medium",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   ],
   {
@@ -505,7 +505,7 @@ export function SidebarMenuSubButton({ size = "md", isActive = false, className,
       isActive={isActive}
       className={cn(
         "focus-ring flex h-7 w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-text-default no-underline",
-        "hover:bg-action-ghost-bg-hover data-[active=true]:bg-action-secondary-bg-hover data-[size=md]:text-sm data-[size=sm]:text-xs",
+        "hover:bg-sidebar-item-bg-hover data-[active=true]:bg-sidebar-item-bg-active data-[size=md]:text-sm data-[size=sm]:text-xs",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
         className,
       )}
