@@ -240,7 +240,7 @@
   a {
     color: var(--gw-color-text-link);
     text-decoration-line: underline;
-    text-underline-offset: 0.15em;
+    text-underline-offset: 0.25em;
   }
 
   /* WCAG 2.3.3: only opacity fades remain under reduced motion. */

@@ -55,7 +55,7 @@ export function BreadcrumbItem({ href, children, className, ...props }: Breadcru
         className={cn(
           "focus-ring rounded-sm py-1",
           "data-[current]:font-medium data-[current]:text-text-default data-[current]:no-underline",
-          "not-data-[current]:text-text-link not-data-[current]:underline not-data-[current]:underline-offset-[0.15em]",
+          "not-data-[current]:text-text-link not-data-[current]:underline not-data-[current]:underline-offset-[0.25em]",
           "not-data-[current]:hover:decoration-2",
         )}
       >
