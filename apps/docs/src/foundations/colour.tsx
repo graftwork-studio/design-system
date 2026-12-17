@@ -55,6 +55,10 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       </>
     ),
   },
+  sidebar: {
+    title: "Sidebar",
+    body: <>Hover and current-page fills for Sidebar menu items. Sidebar applies them for you.</>,
+  },
   action: {
     title: "Actions",
     body: (
