@@ -120,6 +120,16 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       </>
     ),
   },
+  tag: {
+    title: "Tags",
+    body: (
+      <>
+        Nine tag colours from Notion's palette, for badges and labels. Each tag pairs a fill with the text that sits on it, such as{" "}
+        <code>bg-tag-blue-bg</code> with <code>text-tag-blue-text</code>. Always use the pair together, and never let colour be the
+        only way to show meaning: the tag's text must say it too.
+      </>
+    ),
+  },
 };
 
 const ratioText = (ratio: number) => `${ratio.toFixed(2)}:1`;
