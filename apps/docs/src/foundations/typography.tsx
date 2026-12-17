@@ -1,7 +1,6 @@
 import { Typography, type TypographyProps } from "@graftwork/ui";
 import * as React from "react";
 import {
-  bodySize,
   type FontSize,
   fontFamilies,
   fontSizesAscending,
@@ -33,10 +32,10 @@ export const SIZE_GUIDANCE: Record<string, string> = {
   sm: "Secondary text in menus and controls, where shadcn/ui uses text-sm. The same size as body today.",
   body: "Most text needs no class: body copy, labels, buttons and table cells all inherit it.",
   md: "Card and dialog titles use it with font-medium.",
-  lg: "Headings in your own app layouts, such as a panel or form section.",
-  xl: "Section headings in an app view.",
-  "2xl": "Page titles, and the big number in the middle of pie and radial charts.",
-  "3xl": "Page headers on empty states and marketing-style pages. Rare in app views.",
+  lg: "Heading 4 in Typography, and headings in your own app layouts, such as a panel or form section.",
+  xl: "Heading 3 in Typography, and section headings in an app view.",
+  "2xl": "Heading 2 in Typography, page titles, and the big number in the middle of pie and radial charts.",
+  "3xl": "Heading 1 in Typography, and page headers on empty states. Rare in app views.",
   "4xl": "Hero numbers and splash screens only.",
 };
 
@@ -274,8 +273,8 @@ export function LongFormHeadings() {
   return (
     <div className="space-y-3">
       <p className="max-w-[80ch] text-body text-text-secondary">
-        Measured in this browser. Typography sizes headings in em, relative to the text around it, so on a page at the{" "}
-        {pxText(bodySize.px)} body size they are smaller than the <code>text-3xl</code> to <code>text-lg</code> steps they echo.
+        Measured in this browser. Headings use the type scale, <code>text-3xl</code> down to <code>text-lg</code>, in every
+        variant, so they match the Figma heading 1 to 4 styles. Variants change only the body text and spacing around them.
       </p>
       <ul className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         {VARIANTS.map((variant) => (

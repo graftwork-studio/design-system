@@ -82,6 +82,8 @@
 /*
  * Long-form text and rendered markdown. Adapted from shadcn/ui's Typeset.
  * Three controls set the rhythm: --typeset-size, --typeset-leading and --typeset-flow.
+ * Headings use the type scale (3xl to lg), not em, so they match the Figma
+ * heading styles whatever size the text around them is.
  */
 @utility typeset {
   --typeset-size: 1em;
@@ -105,19 +107,19 @@
   }
 
   & :where(h1) {
-    font-size: 1.875em;
+    font-size: var(--gw-font-size-3xl);
   }
 
   & :where(h2) {
-    font-size: 1.5em;
+    font-size: var(--gw-font-size-2xl);
   }
 
   & :where(h3) {
-    font-size: 1.25em;
+    font-size: var(--gw-font-size-xl);
   }
 
   & :where(h4) {
-    font-size: 1.125em;
+    font-size: var(--gw-font-size-lg);
   }
 
   & > :first-child {
