@@ -11,5 +11,6 @@ Colours now follow Notion's palette, adjusted so every pair still passes WCAG AA
 - **Destructive:** buttons and invalid inputs use the new red.
 - **Charts:** the four series are blue, orange, purple and red instead of greys. They pass the colour-blindness check in every theme.
 - **New tokens:** `color.tag.<colour>.bg` and `color.tag.<colour>.text` for nine tag colours (gray, brown, orange, yellow, green, blue, purple, pink, red), for badges and labels. Tailwind: `bg-tag-green-bg`, `text-tag-green-text` and so on.
+- **Deprecated:** `primitives/shadcn.tokens.json` is no longer used by any theme. It stays in the package for now because the file is exported, and will be removed in the next major version.
 
 No token was renamed or removed, so apps need no changes. Every colour value changes, so expect visual snapshot updates.
