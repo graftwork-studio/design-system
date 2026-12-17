@@ -55,6 +55,10 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       </>
     ),
   },
+  skeleton: {
+    title: "Skeleton",
+    body: <>The placeholder fill for Skeleton while content loads. Skeleton applies it for you.</>,
+  },
   action: {
     title: "Actions",
     body: (
