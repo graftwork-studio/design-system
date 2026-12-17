@@ -29,7 +29,7 @@ export function CodeBlock({ className, variant = "default", size = "md", ...prop
       data-size={size}
       className={cn(
         "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg border bg-surface-subtle text-sm data-[size=sm]:text-xs",
-        variant === "destructive" ? "border-border-status-error text-text-error" : "border-border-input text-text-default",
+        variant === "destructive" ? "border-border-status-error text-text-error" : "border-border-default text-text-default",
         className,
       )}
       {...props}
