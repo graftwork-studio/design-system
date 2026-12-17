@@ -1,5 +1,11 @@
 # @graftwork/tokens
 
+## 2.14.0
+
+### Minor Changes
+
+- [#128](https://github.com/graftwork-studio/design-system/pull/128) [`7860b51`](https://github.com/graftwork-studio/design-system/commit/7860b51069f3f91c37aafc87689cb9406aec4ad2) Thanks [@david-kenny](https://github.com/david-kenny)! - Tighter corners, after Notion. `radius.sm` is now 4px (was 6px), `radius.md` and `radius.lg` are 6px (were 8px and 10px), and `radius.xl` is 10px (was 14px). Popovers, select and combobox lists, the navigation menu panel, toasts and chart tooltips now use `rounded-xl`, so floating surfaces stay a little softer than the controls inside them. No class names change.
+
 ## 2.13.0
 
 ### Minor Changes
