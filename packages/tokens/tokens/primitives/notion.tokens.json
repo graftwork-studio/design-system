@@ -51,6 +51,18 @@
         },
         "$description": "Dividers."
       },
+      "light-selected": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8784,
+            0.8784,
+            0.8706
+          ],
+          "hex": "#e0e0de"
+        },
+        "$description": "Selected item fill on the sidebar."
+      },
       "light-text": {
         "$value": {
           "colorSpace": "srgb",
@@ -85,6 +97,18 @@
           ],
           "hex": "#6c6b68"
         }
+      },
+      "light-text-addon-aa": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4627,
+            0.4588,
+            0.4471
+          ],
+          "hex": "#767572"
+        },
+        "$description": "Fixed text inside fields (prefixes, units). Lighter than secondary text, held at 4.6:1 on white."
       },
       "light-input-aa": {
         "$value": {
@@ -146,6 +170,18 @@
         },
         "$description": "Dividers."
       },
+      "dark-selected": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2196,
+            0.2196,
+            0.2196
+          ],
+          "hex": "#383838"
+        },
+        "$description": "Selected item fill on the sidebar."
+      },
       "dark-text": {
         "$value": {
           "colorSpace": "srgb",
@@ -169,6 +205,18 @@
           "hex": "#9b9b9b"
         },
         "$description": "Secondary text."
+      },
+      "dark-text-addon-aa": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5373,
+            0.5373,
+            0.5373
+          ],
+          "hex": "#898989"
+        },
+        "$description": "Fixed text inside fields (prefixes, units). At least 4.6:1 on every dark surface."
       },
       "dark-input-aa": {
         "$value": {

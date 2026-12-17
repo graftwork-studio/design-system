@@ -189,6 +189,10 @@
     },
     "150": {
       "$value": 1.5
+    },
+    "1625": {
+      "$value": 1.625,
+      "$description": "Tailwind's leading-relaxed."
     }
   },
   "font-weight": {
