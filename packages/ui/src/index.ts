@@ -314,6 +314,7 @@ export {
   QuestionnaireItem,
   type QuestionnaireItemProps,
   QuestionnaireNext,
+  QuestionnairePager,
   QuestionnairePrevious,
   QuestionnaireProgress,
   type QuestionnaireProps,

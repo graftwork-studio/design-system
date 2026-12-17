@@ -187,8 +187,7 @@ import {
   QuestionnaireInput,
   QuestionnaireItem,
   QuestionnaireNext,
-  QuestionnairePrevious,
-  QuestionnaireProgress,
+  QuestionnairePager,
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
@@ -451,8 +450,7 @@ function QuestionnaireExample() {
     );
   }
   return (
-    <Questionnaire onSubmit={() => setSubmitted(true)}>
-      <QuestionnaireProgress />
+    <Questionnaire framed onSubmit={() => setSubmitted(true)}>
       <QuestionnaireItem id="goal" type="single" isRequired>
         <QuestionnaireTitle level={4}>What should the report cover?</QuestionnaireTitle>
         <QuestionnaireDescription>Pick the closest match.</QuestionnaireDescription>
@@ -462,6 +460,10 @@ function QuestionnaireExample() {
             <QuestionnaireChoiceDescription>Active people and sessions</QuestionnaireChoiceDescription>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="revenue">Revenue</QuestionnaireChoice>
+          <QuestionnaireChoice value="retention">
+            Retention
+            <QuestionnaireChoiceDescription>Returning people by week</QuestionnaireChoiceDescription>
+          </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
@@ -477,7 +479,7 @@ function QuestionnaireExample() {
         <QuestionnaireInput placeholder="Optional notes" />
       </QuestionnaireItem>
       <QuestionnaireActions>
-        <QuestionnairePrevious />
+        <QuestionnairePager />
         <QuestionnaireSkip />
         <QuestionnaireNext />
         <QuestionnaireSubmit />
