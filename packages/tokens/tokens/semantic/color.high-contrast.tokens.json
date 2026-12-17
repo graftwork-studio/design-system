@@ -66,6 +66,19 @@
         }
       }
     },
+    "slider": {
+      "$type": "color",
+      "$description": "High contrast theme. slider tokens.",
+      "track": {
+        "$value": "{color.neutral.950}",
+        "$description": "Slider track behind the filled range.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "High-contrast theme (light base). action tokens.",
