@@ -103,6 +103,19 @@
         }
       }
     },
+    "skeleton": {
+      "$type": "color",
+      "$description": "Light theme. skeleton tokens.",
+      "bg": {
+        "$value": "{color.notion.light-border}",
+        "$description": "Skeleton loading placeholder fill.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "Light theme. action tokens.",

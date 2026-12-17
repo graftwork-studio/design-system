@@ -63,6 +63,10 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     title: "Sidebar",
     body: <>Hover and current-page fills for Sidebar menu items. Sidebar applies them for you.</>,
   },
+  skeleton: {
+    title: "Skeleton",
+    body: <>The placeholder fill for Skeleton while content loads. Skeleton applies it for you.</>,
+  },
   action: {
     title: "Actions",
     body: (
