@@ -2,19 +2,20 @@
   "radius": {
     "$type": "dimension",
     "sm": {
-      "$value": "{radius.base}"
+      "$value": "{radius.4}",
+      "$description": "Checkboxes, tags and other small marks."
     },
     "md": {
-      "$value": "{radius.four-thirds}",
+      "$value": "{radius.6}",
       "$description": "Menu items, tab triggers, tooltips and small buttons."
     },
     "lg": {
-      "$value": "{radius.five-thirds}",
-      "$description": "Buttons, inputs, selects, popovers and alerts. Matches shadcn/ui --radius."
+      "$value": "{radius.6}",
+      "$description": "Buttons, inputs, select triggers and alerts. Same as md, after Notion."
     },
     "xl": {
-      "$value": "{radius.seven-thirds}",
-      "$description": "Cards, dialogs and large surfaces."
+      "$value": "{radius.10}",
+      "$description": "Popovers, menus, toasts, cards, dialogs and other floating or large surfaces."
     },
     "full": {
       "$value": "{radius.pill}"
