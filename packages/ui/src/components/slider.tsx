@@ -53,7 +53,7 @@ export function Slider<T extends number | number[] = number>({
       <SliderTrack data-slot="slider-track" className="group/track relative flex h-3 w-full items-center">
         {({ state }) => (
           <>
-            <span className="absolute inset-x-0 h-1 rounded-full bg-border-input" />
+            <span className="absolute inset-x-0 h-1 rounded-full bg-slider-track" />
             {/* React Aria sizes the fill to the full track height, so the bar is drawn by ::before. */}
             <SliderFill
               data-slot="slider-fill"
