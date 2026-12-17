@@ -29,7 +29,7 @@ export type InputGroupProps = Omit<TextFieldProps, "className" | "style" | "chil
   inputRef?: React.Ref<HTMLInputElement>;
 };
 
-const addon = "flex shrink-0 items-center gap-1 text-text-secondary [&_svg]:size-4 [&_svg]:text-icon-default";
+const addon = "flex shrink-0 items-center gap-1 text-text-addon [&_svg]:size-4 [&_svg]:text-icon-default";
 
 export function InputGroup({
   label,
