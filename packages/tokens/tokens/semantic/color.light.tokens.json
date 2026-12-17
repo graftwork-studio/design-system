@@ -66,6 +66,19 @@
         }
       }
     },
+    "track": {
+      "$type": "color",
+      "$description": "Light theme. track tokens.",
+      "bg": {
+        "$value": "{color.notion.light-border}",
+        "$description": "The unfilled track of a Progress bar: solid grey, no border. The fill (action.primary.bg) is at least 3:1 against it.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "Light theme. action tokens.",

@@ -55,6 +55,10 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       </>
     ),
   },
+  track: {
+    title: "Track",
+    body: <>The empty track behind a Progress bar's fill. Progress applies it for you.</>,
+  },
   action: {
     title: "Actions",
     body: (
