@@ -94,40 +94,22 @@
   },
   "radius": {
     "$type": "dimension",
-    "$description": "shadcn/ui's radius scale, from its 10px --radius.",
-    "base": {
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      }
-    },
-    "half": {
-      "$value": {
-        "value": 3,
-        "unit": "px"
-      }
-    },
-    "two-thirds": {
+    "$description": "Corner radius scale, after Notion's: tight corners on controls, softer ones on floating and large surfaces. Keys are pixel values.",
+    "4": {
       "$value": {
         "value": 4,
         "unit": "px"
       }
     },
-    "four-thirds": {
+    "6": {
       "$value": {
-        "value": 8,
+        "value": 6,
         "unit": "px"
       }
     },
-    "five-thirds": {
+    "10": {
       "$value": {
         "value": 10,
-        "unit": "px"
-      }
-    },
-    "seven-thirds": {
-      "$value": {
-        "value": 14,
         "unit": "px"
       }
     },

@@ -144,7 +144,7 @@ export function NavigationMenuContent({ className, onKeyDown, ...props }: React.
         }
       }}
       className={cn(
-        "absolute start-0 top-full z-50 mt-1 w-[min(24rem,calc(100vw-2rem))] rounded-lg border border-border-default bg-surface-overlay p-1 text-text-default shadow-md",
+        "absolute start-0 top-full z-50 mt-1 w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-border-default bg-surface-overlay p-1 text-text-default shadow-md",
         className,
       )}
       {...props}
