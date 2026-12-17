@@ -30,7 +30,7 @@ export const toggleVariants = cva(
     variants: {
       variant: {
         ghost: "bg-transparent",
-        secondary: "border-border-input bg-action-secondary-bg",
+        secondary: "border-border-default bg-action-secondary-bg",
       },
       size: {
         sm: "h-7 min-w-7 rounded-md px-2.5 text-[0.8rem] [&_svg]:size-3.5",

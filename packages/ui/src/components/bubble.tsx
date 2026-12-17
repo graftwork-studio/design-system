@@ -17,7 +17,7 @@ export type BubbleVariant = "default" | "secondary" | "muted" | "tinted" | "outl
 
 const variants: Record<BubbleVariant, string> = {
   default: "*:data-[slot=bubble-content]:bg-action-primary-bg *:data-[slot=bubble-content]:text-text-on-primary",
-  secondary: "*:data-[slot=bubble-content]:border-border-input *:data-[slot=bubble-content]:bg-action-secondary-bg *:data-[slot=bubble-content]:text-text-default",
+  secondary: "*:data-[slot=bubble-content]:border-border-default *:data-[slot=bubble-content]:bg-action-secondary-bg *:data-[slot=bubble-content]:text-text-default",
   muted: "*:data-[slot=bubble-content]:bg-surface-subtle *:data-[slot=bubble-content]:text-text-default",
   tinted: "*:data-[slot=bubble-content]:border-border-status-info *:data-[slot=bubble-content]:bg-status-info-bg *:data-[slot=bubble-content]:text-text-default",
   outline: "*:data-[slot=bubble-content]:border-border-default *:data-[slot=bubble-content]:bg-surface-default *:data-[slot=bubble-content]:text-text-default",
