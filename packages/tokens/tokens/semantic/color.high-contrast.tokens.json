@@ -66,6 +66,19 @@
         }
       }
     },
+    "skeleton": {
+      "$type": "color",
+      "$description": "High contrast theme. skeleton tokens.",
+      "bg": {
+        "$value": "{color.neutral.200}",
+        "$description": "Skeleton loading placeholder fill.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "High-contrast theme (light base). action tokens.",
