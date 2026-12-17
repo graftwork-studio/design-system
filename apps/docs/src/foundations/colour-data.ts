@@ -7,8 +7,8 @@
  * maths as the contrast validator. Change a token and this page follows.
  */
 import { type Theme, type TokenName, themes, tokens } from "@graftwork/tokens";
-import shadcnPrimitives from "@graftwork/tokens/tokens/primitives/shadcn.tokens.json" with { type: "json" };
 import colourPrimitives from "@graftwork/tokens/tokens/primitives/color.tokens.json" with { type: "json" };
+import notionPrimitives from "@graftwork/tokens/tokens/primitives/notion.tokens.json" with { type: "json" };
 import dark from "@graftwork/tokens/tokens/semantic/color.dark.tokens.json" with { type: "json" };
 import highContrast from "@graftwork/tokens/tokens/semantic/color.high-contrast.tokens.json" with { type: "json" };
 import light from "@graftwork/tokens/tokens/semantic/color.light.tokens.json" with { type: "json" };
@@ -73,7 +73,7 @@ function scalesFrom(file: Node): PrimitiveScale[] {
     }));
 }
 
-export const primitiveScales: PrimitiveScale[] = [...scalesFrom(colourPrimitives), ...scalesFrom(shadcnPrimitives)];
+export const primitiveScales: PrimitiveScale[] = [...scalesFrom(colourPrimitives), ...scalesFrom(notionPrimitives)];
 
 /* Semantic tokens --------------------------------------------------------- */
 

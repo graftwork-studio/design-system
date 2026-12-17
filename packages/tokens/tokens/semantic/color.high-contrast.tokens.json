@@ -153,7 +153,7 @@
       },
       "warning": {
         "bg": {
-          "$value": "{color.amber.50}",
+          "$value": "{color.orange.50}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -293,7 +293,7 @@
         }
       },
       "warning": {
-        "$value": "{color.amber.900}",
+        "$value": "{color.orange.900}",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -388,7 +388,7 @@
           }
         },
         "warning": {
-          "$value": "{color.amber.800}",
+          "$value": "{color.orange.800}",
           "$extensions": {
             "studio.graftwork": {
               "role": "decorative"
@@ -481,7 +481,7 @@
         }
       },
       "series-2": {
-        "$value": "{color.amber.700}",
+        "$value": "{color.orange.700}",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -534,6 +534,199 @@
               "{color.surface.default}",
               "{color.surface.raised}"
             ]
+          }
+        }
+      }
+    },
+    "tag": {
+      "$type": "color",
+      "$description": "High contrast theme. Tag colours from Notion's palette, for badges and labels. Each tag pairs a fill with the text that sits on it. Never the only way to show meaning.",
+      "gray": {
+        "bg": {
+          "$value": "{color.gray.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.gray.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.gray.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "brown": {
+        "bg": {
+          "$value": "{color.brown.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.brown.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.brown.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "orange": {
+        "bg": {
+          "$value": "{color.orange.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.orange.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.orange.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "yellow": {
+        "bg": {
+          "$value": "{color.yellow.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.yellow.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.yellow.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "green": {
+        "bg": {
+          "$value": "{color.green.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.green.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.green.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "blue": {
+        "bg": {
+          "$value": "{color.blue.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.blue.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.blue.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "purple": {
+        "bg": {
+          "$value": "{color.purple.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.purple.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.purple.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "pink": {
+        "bg": {
+          "$value": "{color.pink.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.pink.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.pink.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "red": {
+        "bg": {
+          "$value": "{color.red.50}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.red.900}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.red.bg}"
+              ]
+            }
           }
         }
       }
