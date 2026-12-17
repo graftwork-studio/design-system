@@ -2,7 +2,7 @@
   "color": {
     "shadcn": {
       "$type": "color",
-      "$description": "shadcn/ui neutral theme (v4), converted from oklch. Names ending -aa are the nearest grey to the shadcn value that passes WCAG AA on every surface it sits on.",
+      "$description": "Deprecated: no theme uses these since the move to Notion's colours. Kept because the file is exported; it will be removed in the next major version. shadcn/ui neutral theme (v4), converted from oklch.",
       "light-background": {
         "$value": {
           "colorSpace": "srgb",

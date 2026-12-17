@@ -4,7 +4,7 @@
       "$type": "color",
       "$description": "Light theme. surface tokens.",
       "default": {
-        "$value": "{color.shadcn.light-background}",
+        "$value": "{color.notion.light-background}",
         "$description": "Page background.",
         "$extensions": {
           "studio.graftwork": {
@@ -13,7 +13,7 @@
         }
       },
       "raised": {
-        "$value": "{color.shadcn.light-background}",
+        "$value": "{color.notion.light-background}",
         "$description": "Cards and panels.",
         "$extensions": {
           "studio.graftwork": {
@@ -22,7 +22,7 @@
         }
       },
       "subtle": {
-        "$value": "{color.shadcn.light-muted}",
+        "$value": "{color.notion.light-sidebar}",
         "$description": "Table headers, wells, zebra rows.",
         "$extensions": {
           "studio.graftwork": {
@@ -31,7 +31,7 @@
         }
       },
       "overlay": {
-        "$value": "{color.shadcn.light-background}",
+        "$value": "{color.notion.light-background}",
         "$description": "Popovers, menus and dialogs.",
         "$extensions": {
           "studio.graftwork": {
@@ -90,7 +90,7 @@
       },
       "secondary": {
         "bg": {
-          "$value": "{color.shadcn.light-background}",
+          "$value": "{color.notion.light-background}",
           "$description": "Secondary button.",
           "$extensions": {
             "studio.graftwork": {
@@ -99,7 +99,7 @@
           }
         },
         "bg-hover": {
-          "$value": "{color.shadcn.light-muted}",
+          "$value": "{color.notion.light-hover}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -109,7 +109,7 @@
       },
       "ghost": {
         "bg-hover": {
-          "$value": "{color.shadcn.light-muted}",
+          "$value": "{color.notion.light-hover}",
           "$description": "Ghost button hover.",
           "$extensions": {
             "studio.graftwork": {
@@ -120,7 +120,7 @@
       },
       "destructive": {
         "bg": {
-          "$value": "{color.shadcn.light-destructive}",
+          "$value": "{color.red.600}",
           "$description": "Filled destructive button.",
           "$extensions": {
             "studio.graftwork": {
@@ -129,7 +129,7 @@
           }
         },
         "bg-hover": {
-          "$value": "{color.shadcn.light-destructive-hover}",
+          "$value": "{color.red.700}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -143,7 +143,7 @@
       "$description": "Light theme. status tokens.",
       "success": {
         "bg": {
-          "$value": "{color.green.50}",
+          "$value": "{color.green.100}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -153,7 +153,7 @@
       },
       "warning": {
         "bg": {
-          "$value": "{color.amber.50}",
+          "$value": "{color.orange.100}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -163,7 +163,7 @@
       },
       "error": {
         "bg": {
-          "$value": "{color.red.50}",
+          "$value": "{color.red.100}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -173,7 +173,7 @@
       },
       "info": {
         "bg": {
-          "$value": "{color.shadcn.light-muted}",
+          "$value": "{color.blue.100}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -186,7 +186,7 @@
       "$type": "color",
       "$description": "Light theme. text tokens.",
       "default": {
-        "$value": "{color.shadcn.light-foreground}",
+        "$value": "{color.notion.light-text}",
         "$description": "Body and heading text.",
         "$extensions": {
           "studio.graftwork": {
@@ -209,7 +209,7 @@
         }
       },
       "secondary": {
-        "$value": "{color.shadcn.light-muted-foreground-aa}",
+        "$value": "{color.notion.light-text-secondary-aa}",
         "$description": "Supporting text. At least 4.5:1 on its surfaces.",
         "$extensions": {
           "studio.graftwork": {
@@ -224,7 +224,7 @@
         }
       },
       "placeholder": {
-        "$value": "{color.shadcn.light-muted-foreground}",
+        "$value": "{color.notion.light-text-secondary-aa}",
         "$description": "Input placeholders. At least 4.5:1; never the only label.",
         "$extensions": {
           "studio.graftwork": {
@@ -253,7 +253,7 @@
         }
       },
       "on-primary": {
-        "$value": "{color.shadcn.light-primary-foreground}",
+        "$value": "{color.neutral.0}",
         "$description": "Labels on filled primary buttons.",
         "$extensions": {
           "studio.graftwork": {
@@ -266,7 +266,7 @@
         }
       },
       "on-destructive": {
-        "$value": "{color.shadcn.light-background}",
+        "$value": "{color.neutral.0}",
         "$description": "Labels on filled destructive buttons.",
         "$extensions": {
           "studio.graftwork": {
@@ -279,7 +279,7 @@
         }
       },
       "success": {
-        "$value": "{color.green.800}",
+        "$value": "{color.green.700}",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -293,7 +293,7 @@
         }
       },
       "warning": {
-        "$value": "{color.amber.800}",
+        "$value": "{color.orange.700}",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -307,7 +307,7 @@
         }
       },
       "error": {
-        "$value": "{color.shadcn.light-destructive-text-aa}",
+        "$value": "{color.red.700}",
         "$description": "Error messages, linked to their field.",
         "$extensions": {
           "studio.graftwork": {
@@ -322,7 +322,7 @@
         }
       },
       "info": {
-        "$value": "{color.shadcn.light-foreground}",
+        "$value": "{color.blue.700}",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -340,7 +340,7 @@
       "$type": "color",
       "$description": "Light theme. border tokens.",
       "input": {
-        "$value": "{color.shadcn.light-input-aa}",
+        "$value": "{color.notion.light-input-aa}",
         "$description": "Input, select and checkbox borders.",
         "$extensions": {
           "studio.graftwork": {
@@ -355,7 +355,7 @@
         }
       },
       "input-invalid": {
-        "$value": "{color.shadcn.light-destructive}",
+        "$value": "{color.red.600}",
         "$description": "Border of an invalid field. Always paired with error text and an icon.",
         "$extensions": {
           "studio.graftwork": {
@@ -370,7 +370,7 @@
         }
       },
       "default": {
-        "$value": "{color.shadcn.light-border}",
+        "$value": "{color.notion.light-border}",
         "$description": "Dividers and card outlines. Not relied on to identify anything.",
         "$extensions": {
           "studio.graftwork": {
@@ -388,7 +388,7 @@
           }
         },
         "warning": {
-          "$value": "{color.amber.300}",
+          "$value": "{color.orange.300}",
           "$extensions": {
             "studio.graftwork": {
               "role": "decorative"
@@ -404,7 +404,7 @@
           }
         },
         "info": {
-          "$value": "{color.shadcn.light-border}",
+          "$value": "{color.blue.300}",
           "$extensions": {
             "studio.graftwork": {
               "role": "decorative"
@@ -417,7 +417,7 @@
       "$type": "color",
       "$description": "Light theme. icon tokens.",
       "default": {
-        "$value": "{color.shadcn.light-muted-foreground}",
+        "$value": "{color.notion.light-text-secondary}",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -469,7 +469,7 @@
       "$type": "color",
       "$description": "Light theme. chart tokens.",
       "series-1": {
-        "$value": "{color.shadcn.light-chart-1-aa}",
+        "$value": "{color.blue.500}",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -481,7 +481,7 @@
         }
       },
       "series-2": {
-        "$value": "{color.shadcn.light-muted-foreground-aa}",
+        "$value": "{color.orange.500}",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -493,7 +493,7 @@
         }
       },
       "series-3": {
-        "$value": "{color.shadcn.light-primary-hover}",
+        "$value": "{color.purple.700}",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -505,7 +505,7 @@
         }
       },
       "series-4": {
-        "$value": "{color.neutral.900}",
+        "$value": "{color.red.700}",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -517,7 +517,7 @@
         }
       },
       "grid": {
-        "$value": "{color.shadcn.light-border}",
+        "$value": "{color.notion.light-border}",
         "$extensions": {
           "studio.graftwork": {
             "role": "decorative"
@@ -525,7 +525,7 @@
         }
       },
       "axis": {
-        "$value": "{color.shadcn.light-input-aa}",
+        "$value": "{color.notion.light-input-aa}",
         "$description": "Grid lines a chart is read by, where there is no value axis (RadarChart). 3:1 against the surface.",
         "$extensions": {
           "studio.graftwork": {
@@ -534,6 +534,199 @@
               "{color.surface.default}",
               "{color.surface.raised}"
             ]
+          }
+        }
+      }
+    },
+    "tag": {
+      "$type": "color",
+      "$description": "Light theme. Tag colours from Notion's palette, for badges and labels. Each tag pairs a fill with the text that sits on it. Never the only way to show meaning.",
+      "gray": {
+        "bg": {
+          "$value": "{color.gray.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.gray.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.gray.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "brown": {
+        "bg": {
+          "$value": "{color.brown.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.brown.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.brown.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "orange": {
+        "bg": {
+          "$value": "{color.orange.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.orange.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.orange.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "yellow": {
+        "bg": {
+          "$value": "{color.yellow.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.yellow.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.yellow.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "green": {
+        "bg": {
+          "$value": "{color.green.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.green.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.green.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "blue": {
+        "bg": {
+          "$value": "{color.blue.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.blue.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.blue.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "purple": {
+        "bg": {
+          "$value": "{color.purple.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.purple.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.purple.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "pink": {
+        "bg": {
+          "$value": "{color.pink.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.pink.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.pink.bg}"
+              ]
+            }
+          }
+        }
+      },
+      "red": {
+        "bg": {
+          "$value": "{color.red.100}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "text": {
+          "$value": "{color.red.700}",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "text",
+              "on": [
+                "{color.tag.red.bg}"
+              ]
+            }
           }
         }
       }

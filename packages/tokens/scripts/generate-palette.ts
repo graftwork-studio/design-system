@@ -107,13 +107,36 @@ function neutralScale(): Record<string, string> {
   return out;
 }
 
+/** Notion's light-mode text colours, the source of each hue family. */
+const NOTION = {
+  gray: "#787774",
+  brown: "#976d57",
+  orange: "#cc782f",
+  yellow: "#c29343",
+  green: "#548164",
+  blue: "#487ca5",
+  purple: "#8a67ab",
+  pink: "#b35488",
+  red: "#c4554d",
+} as const;
+
 export function buildPalette() {
   return {
     brand: hueScale(BRAND_HEX, { anchorStep: "600" }),
     neutral: neutralScale(),
-    green: hueScale("#1f9d55"),
+    // Status and tag hues come from Notion's text colours. Only their hue and
+    // chroma are used: lightness comes from the shared steps above, which is what
+    // keeps every pair above the contrast thresholds.
+    green: hueScale(NOTION.green),
     amber: hueScale("#d68a00"),
-    red: hueScale("#d93636"),
+    red: hueScale(NOTION.red),
+    gray: hueScale(NOTION.gray),
+    brown: hueScale(NOTION.brown),
+    orange: hueScale(NOTION.orange),
+    yellow: hueScale(NOTION.yellow),
+    blue: hueScale(NOTION.blue),
+    purple: hueScale(NOTION.purple),
+    pink: hueScale(NOTION.pink),
   };
 }
 

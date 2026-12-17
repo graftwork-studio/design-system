@@ -4,5 +4,7 @@
  *
  * It's the fill of primary buttons and selected controls, so white labels on
  * it must reach 4.5:1. It's also for icons and decoration, never text.
+ *
+ * It's Notion's accent blue (#2383e2), darkened in OKLCH until white reaches 4.5:1.
  */
-export const BRAND_HEX = "#006deb";
+export const BRAND_HEX = "#0e76d4";
