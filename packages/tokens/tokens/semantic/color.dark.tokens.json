@@ -79,6 +79,30 @@
         }
       }
     },
+    "sidebar": {
+      "$type": "color",
+      "$description": "Dark theme. sidebar tokens.",
+      "item": {
+        "bg-hover": {
+          "$value": "{color.notion.dark-border}",
+          "$description": "Sidebar menu item hover, on surface.subtle.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "bg-active": {
+          "$value": "{color.notion.dark-selected}",
+          "$description": "Sidebar menu item for the current page, on surface.subtle. Paired with medium weight text.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "Dark theme. action tokens.",
