@@ -53,7 +53,7 @@ export function InputGroup({
         data-slot="input-group"
         className={cn(
           fieldControl,
-          "focus-ring-within flex items-center gap-2 py-0",
+          "focus-ring-within flex items-center py-0",
           "group-data-invalid/input-group:border-2 group-data-invalid/input-group:border-border-input-invalid",
           // Disabled fades the input and border, not the addons: axe can't tell an addon belongs to a
           // disabled control, so faded addon text would fail contrast.
@@ -61,7 +61,12 @@ export function InputGroup({
         )}
       >
         {startAddon ? (
-          <span data-slot="input-group-start" className={addon}>
+          <span
+            data-slot="input-group-start"
+            // Text such as "https://" runs straight into the value, so it reads as one address.
+            // An icon or button keeps an 8px gap.
+            className={cn(addon, "has-[svg]:me-2 has-[button]:me-2")}
+          >
             {startAddon}
           </span>
         ) : null}
@@ -73,7 +78,12 @@ export function InputGroup({
           className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-placeholder disabled:cursor-not-allowed disabled:opacity-50"
         />
         {endAddon ? (
-          <span data-slot="input-group-end" className={cn(addon, "-me-1.5")}>
+          <span
+            data-slot="input-group-end"
+            // Text (a unit) keeps the field's 10px inset, matching the text on the left. A button sits
+            // as close to the right edge as to the top and bottom: 1px inside the border.
+            className={cn(addon, "ms-2 has-[button]:-me-[9px]")}
+          >
             {endAddon}
           </span>
         ) : null}
