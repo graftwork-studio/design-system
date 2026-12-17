@@ -131,6 +131,18 @@
       },
       "ui": {
         "$value": "{line-height.135}"
+      },
+      "tight": {
+        "$value": "{line-height.125}",
+        "$description": "Tailwind's leading-tight, for single-line names and labels."
+      },
+      "snug": {
+        "$value": "{line-height.1375}",
+        "$description": "Tailwind's leading-snug, for labels and titles that may wrap, as shadcn/ui uses it."
+      },
+      "relaxed": {
+        "$value": "{line-height.1625}",
+        "$description": "Tailwind's leading-relaxed, for chat bubbles, code and other dense reading."
       }
     }
   },

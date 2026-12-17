@@ -30,7 +30,7 @@ export function Progress({ label, showValue = true, className, ...props }: Progr
             <FieldLabel>{label}</FieldLabel>
             {showValue && !isIndeterminate ? <span className="text-sm text-text-secondary tabular-nums">{valueText}</span> : null}
           </div>
-          <div className="relative h-1 w-full overflow-hidden rounded-full bg-surface-subtle outline outline-1 -outline-offset-1 outline-border-input">
+          <div className="relative h-1 w-full overflow-hidden rounded-full bg-track-bg">
             <div
               data-slot="progress-fill"
               className={cn(

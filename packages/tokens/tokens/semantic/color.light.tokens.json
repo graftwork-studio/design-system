@@ -66,6 +66,19 @@
         }
       }
     },
+    "track": {
+      "$type": "color",
+      "$description": "Light theme. track tokens.",
+      "bg": {
+        "$value": "{color.notion.light-border}",
+        "$description": "The unfilled track of a Progress bar: solid grey, no border. The fill (action.primary.bg) is at least 3:1 against it.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "sidebar": {
       "$type": "color",
       "$description": "Light theme. sidebar tokens.",
@@ -250,6 +263,20 @@
       "placeholder": {
         "$value": "{color.notion.light-text-secondary-aa}",
         "$description": "Input placeholders. At least 4.5:1; never the only label.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.overlay}"
+            ]
+          }
+        }
+      },
+      "addon": {
+        "$value": "{color.notion.light-text-addon-aa}",
+        "$description": "Fixed text inside a field, such as a prefix (\"https://\") or unit (\"kg\"). A touch lighter than secondary text; at least 4.5:1.",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",

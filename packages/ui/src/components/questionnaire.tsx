@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import * as React from "react";
 import { Checkbox, CheckboxGroup, composeRenderProps, Radio, RadioGroup } from "react-aria-components";
 import { cn } from "../lib/utils.js";
@@ -27,12 +27,15 @@ type Step = { id: string; isRequired: boolean };
 type QuestionnaireContextValue = {
   steps: Step[];
   index: number;
+  /** The furthest question reached so far. */
+  furthest: number;
   answers: QuestionnaireAnswers;
   errorId: string | null;
   shouldFocusRef: React.RefObject<boolean>;
   setAnswer: (id: string, answer: QuestionnaireAnswer) => void;
   goNext: () => void;
   goPrevious: () => void;
+  revisitNext: () => void;
   skip: () => void;
   submit: () => void;
 };
@@ -63,10 +66,13 @@ export type QuestionnaireProps = Omit<React.ComponentProps<"div">, "onSubmit"> &
   defaultAnswers?: QuestionnaireAnswers;
   /** Called with every answer when the last question is submitted. */
   onSubmit?: (answers: QuestionnaireAnswers) => void;
+  /** Draws a bordered card around the questionnaire. */
+  framed?: boolean;
 };
 
-export function Questionnaire({ className, defaultAnswers = {}, onSubmit, children, ...props }: QuestionnaireProps) {
+export function Questionnaire({ className, defaultAnswers = {}, onSubmit, framed, children, ...props }: QuestionnaireProps) {
   const [index, setIndex] = React.useState(0);
+  const [furthest, setFurthest] = React.useState(0);
   const [answers, setAnswers] = React.useState(defaultAnswers);
   const [errorId, setErrorId] = React.useState<string | null>(null);
   const shouldFocusRef = React.useRef(false);
@@ -82,12 +88,15 @@ export function Questionnaire({ className, defaultAnswers = {}, onSubmit, childr
   const moveTo = (next: number) => {
     shouldFocusRef.current = true;
     setErrorId(null);
-    setIndex(Math.max(0, Math.min(steps.length - 1, next)));
+    const clamped = Math.max(0, Math.min(steps.length - 1, next));
+    setIndex(clamped);
+    setFurthest((previous) => Math.max(previous, clamped));
   };
 
   const value: QuestionnaireContextValue = {
     steps,
     index,
+    furthest,
     answers,
     errorId,
     shouldFocusRef,
@@ -100,6 +109,9 @@ export function Questionnaire({ className, defaultAnswers = {}, onSubmit, childr
       else setErrorId(current?.id ?? null);
     },
     goPrevious: () => moveTo(index - 1),
+    revisitNext: () => {
+      if (index < furthest) moveTo(index + 1);
+    },
     skip: () => {
       if (index < steps.length - 1) moveTo(index + 1);
       else onSubmit?.(answers);
@@ -112,10 +124,40 @@ export function Questionnaire({ className, defaultAnswers = {}, onSubmit, childr
 
   return (
     <QuestionnaireContext.Provider value={value}>
-      <div data-slot="questionnaire" className={cn("flex w-full min-w-0 flex-col gap-4", className)} {...props}>
+      <div
+        data-slot="questionnaire"
+        data-framed={framed || undefined}
+        className={cn(
+          "group/questionnaire flex w-full min-w-0 flex-col gap-4",
+          framed && "rounded-xl border border-border-default bg-surface-raised p-4",
+          className,
+        )}
+        {...props}
+      >
         {children}
       </div>
     </QuestionnaireContext.Provider>
+  );
+}
+
+/**
+ * "‹ 1 of 3 ›" for the footer. The back arrow goes to the previous question; the
+ * forward arrow only revisits questions already reached, so Next stays the way on.
+ */
+export function QuestionnairePager({ className, ...props }: React.ComponentProps<"div">) {
+  const { index, furthest, steps, goPrevious, revisitNext } = useQuestionnaire();
+  return (
+    <div data-slot="questionnaire-pager" className={cn("flex items-center gap-1 text-sm text-text-secondary tabular-nums", className)} {...props}>
+      <Button variant="ghost" size="sm" aria-label="Previous question" className="size-7 px-0" isDisabled={index === 0} onPress={goPrevious}>
+        <ChevronLeftIcon aria-hidden className="rtl:rotate-180" />
+      </Button>
+      <span>
+        {index + 1} of {steps.length}
+      </span>
+      <Button variant="ghost" size="sm" aria-label="Next question" className="size-7 px-0" isDisabled={index >= furthest} onPress={revisitNext}>
+        <ChevronRightIcon aria-hidden className="rtl:rotate-180" />
+      </Button>
+    </div>
   );
 }
 
@@ -195,7 +237,7 @@ export function QuestionnaireChoices({ className, children }: { className?: stri
     "aria-describedby": isInvalid ? errorMessageId : undefined,
     isInvalid,
     "data-slot": "questionnaire-choices",
-    className: cn("grid min-w-0 gap-2", className),
+    className: cn("grid min-w-0 group-data-framed/questionnaire:-mx-3", className),
   };
   if (type === "multiple") {
     const value = answers[id];
@@ -230,9 +272,9 @@ export function QuestionnaireChoice({ value, isDisabled, className, children }: 
       isDisabled={isDisabled}
       data-slot="questionnaire-choice"
       className={cn(
-        "group/choice hit-area flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-border-input bg-surface-default px-3 py-2.5 text-start text-sm text-text-default transition-colors select-none",
-        "hover:bg-action-ghost-bg-hover data-focus-visible:focus-ring-drawn data-invalid:border-border-input-invalid",
-        "data-selected:border-action-primary-bg data-selected:bg-surface-subtle data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "group/choice hit-area flex min-h-11 cursor-pointer items-start gap-2.5 rounded-md px-3 py-2.5 text-start text-sm text-text-default transition-colors select-none",
+        "hover:bg-action-ghost-bg-hover data-pressed:bg-action-ghost-bg-hover data-focus-visible:focus-ring-drawn",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
     >
@@ -243,6 +285,7 @@ export function QuestionnaireChoice({ value, isDisabled, className, children }: 
             className={cn(
               "mt-0.5 flex size-4 shrink-0 items-center justify-center border border-border-input bg-surface-default text-text-on-primary",
               isRadio ? "rounded-full" : "rounded-[4px]",
+              "group-data-invalid/choice:border-border-input-invalid",
               "group-data-selected/choice:border-action-primary-bg group-data-selected/choice:bg-action-primary-bg",
             )}
           >

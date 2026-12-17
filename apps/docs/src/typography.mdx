@@ -1,0 +1,37 @@
+import { Meta, Story } from "@storybook/addon-docs/blocks";
+import * as TypeStories from "./stories/type.stories";
+
+<Meta of={TypeStories} name="Typography" />
+
+# Typography
+
+Graftwork sets everything in Geist, with the system monospace font for code. Body text is 14px on a 20px line as in shadcn/ui, and a short scale of sizes runs from 12px captions to 36px hero numbers. Weight, not size, does most of the work in app views: medium for labels and buttons, semibold for titles.
+
+## Code is the source of truth
+
+The values on this page are read from `@graftwork/tokens` when Storybook builds: names and descriptions from the token source files, values from the built package, line heights from the built Tailwind theme, and "used by" lists from the component source. Nothing is typed in by hand, so the page can't drift from what apps get.
+
+- **Tokens are edited only in the design-system repo**, in `packages/tokens/tokens/semantic/base.tokens.json`.
+- **Figma mirrors the code.** Its text styles and Graftwork scale font variables are updated from these tokens after each release. If Figma and this page disagree, this page is right and Figma needs updating.
+
+## How to use type in an app
+
+- Use a `@graftwork/ui` component first: Card, Dialog, Field and the rest already set their sizes and weights. Reach for classes only for your own layout.
+- Use the Tailwind classes on this page, such as `text-lg` and `font-medium`. Tailwind's own sizes, weights and line heights are removed, so `text-base` or `font-light` do nothing.
+- Sizes are in rem and the html root stays at 100%, so text grows with the reader's browser setting (WCAG 1.4.4). Never set a size in px.
+- Don't use colour, size or weight alone to show meaning. A heading should be a real heading element, not just bigger text.
+- For markdown, chat replies and other HTML you don't control element by element, wrap it in `Typography`.
+
+## Type scale
+
+<Story of={TypeStories.Scale} />
+
+## Weights, families and line heights
+
+<Story of={TypeStories.WeightsAndFamilies} />
+
+## Long-form headings
+
+`Typography` styles plain HTML. Its headings use the heading line height and semibold weight, at the 3xl to lg steps of the type scale.
+
+<Story of={TypeStories.Headings} />
