@@ -15,10 +15,12 @@ import {
   MenuTrigger,
   type MenuTriggerProps,
   Popover as PopoverPrimitive,
+  PopoverContext,
   type PopoverProps,
   Separator,
   SubmenuTrigger,
   type SubmenuTriggerProps,
+  useSlottedContext,
 } from "react-aria-components";
 import { cn } from "../lib/utils.js";
 import { floatingPanel } from "./popover.js";
@@ -46,17 +48,24 @@ export function DropdownMenu(props: MenuTriggerProps) {
 }
 
 export type DropdownMenuContentProps<T extends object> = Omit<MenuProps<T>, "className" | "style"> & {
+  /** Where the menu opens. Defaults to "bottom start", or "end top" (beside its item) for a nested menu. */
   placement?: PopoverProps["placement"];
   className?: string;
 };
 
-export function DropdownMenuContent<T extends object>({
-  placement = "bottom start",
-  className,
-  ...props
-}: DropdownMenuContentProps<T>) {
+export function DropdownMenuContent<T extends object>({ placement, className, ...props }: DropdownMenuContentProps<T>) {
+  // A nested menu opens beside its item, clear of the parent menu. Its item sits 5px inside the
+  // parent's edge (4px padding plus 1px border), so the 9px offset leaves the usual 4px gap, and
+  // the -5px cross offset lines its first item up with the item that opened it.
+  const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
   return (
-    <PopoverPrimitive data-slot="dropdown-menu-popover" placement={placement} offset={4} className={cn(floatingPanel, "min-w-32")}>
+    <PopoverPrimitive
+      data-slot="dropdown-menu-popover"
+      placement={placement ?? (isSubmenu ? "end top" : "bottom start")}
+      offset={isSubmenu ? 9 : 4}
+      crossOffset={isSubmenu ? -5 : 0}
+      className={cn(floatingPanel, "min-w-32")}
+    >
       <Menu data-slot="dropdown-menu" className={cn("focus-ring max-h-[inherit] overflow-auto p-1", className)} {...props} />
     </PopoverPrimitive>
   );
