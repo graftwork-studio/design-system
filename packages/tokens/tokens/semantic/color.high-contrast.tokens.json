@@ -79,6 +79,56 @@
         }
       }
     },
+    "sidebar": {
+      "$type": "color",
+      "$description": "High contrast theme. sidebar tokens.",
+      "item": {
+        "bg-hover": {
+          "$value": "{color.neutral.200}",
+          "$description": "Sidebar menu item hover, on surface.subtle.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "bg-active": {
+          "$value": "{color.neutral.300}",
+          "$description": "Sidebar menu item for the current page, on surface.subtle. Paired with medium weight text.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        }
+      }
+    },
+    "skeleton": {
+      "$type": "color",
+      "$description": "High contrast theme. skeleton tokens.",
+      "bg": {
+        "$value": "{color.neutral.200}",
+        "$description": "Skeleton loading placeholder fill.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
+    "slider": {
+      "$type": "color",
+      "$description": "High contrast theme. slider tokens.",
+      "track": {
+        "$value": "{color.neutral.950}",
+        "$description": "Slider track behind the filled range.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "High-contrast theme (light base). action tokens.",

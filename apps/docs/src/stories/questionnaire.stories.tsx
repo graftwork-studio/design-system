@@ -22,6 +22,8 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next" }));
     const title = canvas.getByRole("heading", { name: "Which formats do you need?" });
     await waitFor(() => expect(title).toHaveFocus());
-    await userEvent.click(canvas.getByRole("button", { name: "Previous" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Previous question" }));
+    await expect(canvas.getByRole("button", { name: "Previous question" })).toBeDisabled();
+    await expect(canvas.getByRole("button", { name: "Next question" })).toBeEnabled();
   },
 };

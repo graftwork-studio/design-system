@@ -79,6 +79,56 @@
         }
       }
     },
+    "sidebar": {
+      "$type": "color",
+      "$description": "Light theme. sidebar tokens.",
+      "item": {
+        "bg-hover": {
+          "$value": "{color.notion.light-border}",
+          "$description": "Sidebar menu item hover, on surface.subtle.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        },
+        "bg-active": {
+          "$value": "{color.notion.light-selected}",
+          "$description": "Sidebar menu item for the current page, on surface.subtle. Paired with medium weight text.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        }
+      }
+    },
+    "skeleton": {
+      "$type": "color",
+      "$description": "Light theme. skeleton tokens.",
+      "bg": {
+        "$value": "{color.notion.light-border}",
+        "$description": "Skeleton loading placeholder fill.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
+    "slider": {
+      "$type": "color",
+      "$description": "Light theme. slider tokens.",
+      "track": {
+        "$value": "{color.notion.light-border}",
+        "$description": "Slider track behind the filled range.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
     "action": {
       "$type": "color",
       "$description": "Light theme. action tokens.",

@@ -6,6 +6,7 @@
   ],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
+  "rebaseWhen": "conflicted",
   "automerge": false,
   "prBodyNotes": [
     "If this changes a dependency of a published package, add a changeset before merging."
