@@ -45,6 +45,8 @@ Every pull request runs these, and all of them are required:
 | Component tests (interaction and axe) | Every story's play function (keyboard, states, focus), then axe |
 | Visual snapshots and axe in every theme | Every story in light, dark and high contrast: axe, no sideways scrolling at 320px, and screenshots at 320, 768 and 1280px |
 
+A **Claude review** also runs on every pull request, using `.claude/skills/graftwork-review`. It's advisory, not a required check, and posts its findings as comments.
+
 Lint bans removing an outline without a replacement ring, justified text, font sizes in px, and raw colours in class names.
 
 ```bash
