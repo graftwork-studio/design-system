@@ -2,6 +2,7 @@
 
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
 import type * as React from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   composeRenderProps,
   Header,
@@ -48,22 +49,42 @@ export function DropdownMenu(props: MenuTriggerProps) {
 }
 
 export type DropdownMenuContentProps<T extends object> = Omit<MenuProps<T>, "className" | "style"> & {
-  /** Where the menu opens. Defaults to "bottom start", or "end top" (beside its item) for a nested menu. */
+  /**
+   * Where the menu opens. Defaults to "bottom start". A nested menu defaults to "end top", beside its
+   * item, flips to the other side near the edge of the screen, and drops below its item when neither side has room.
+   */
   placement?: PopoverProps["placement"];
   className?: string;
 };
 
 export function DropdownMenuContent<T extends object>({ placement, className, ...props }: DropdownMenuContentProps<T>) {
-  // A nested menu opens beside its item, clear of the parent menu. Its item sits 5px inside the
-  // parent's edge (4px padding plus 1px border), so the 9px offset leaves the usual 4px gap, and
-  // the -5px cross offset lines its first item up with the item that opened it.
   const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
+  const ref = useRef<HTMLElement>(null);
+  const [noRoomBeside, setNoRoomBeside] = useState(false);
+
+  // React Aria flips a nested menu to whichever side has room, but when neither side does
+  // (a narrow screen), it would run off screen. Then it drops below its item instead, where
+  // it's kept on screen, even though it covers part of the parent menu.
+  useLayoutEffect(() => {
+    if (!isSubmenu || placement || noRoomBeside) return;
+    const frame = requestAnimationFrame(() => {
+      const rect = ref.current?.getBoundingClientRect();
+      if (rect && (rect.left < 0 || rect.right > document.documentElement.clientWidth)) setNoRoomBeside(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  });
+
+  const beside = isSubmenu && !noRoomBeside;
   return (
     <PopoverPrimitive
+      ref={ref}
       data-slot="dropdown-menu-popover"
-      placement={placement ?? (isSubmenu ? "end top" : "bottom start")}
-      offset={isSubmenu ? 9 : 4}
-      crossOffset={isSubmenu ? -5 : 0}
+      placement={placement ?? (beside ? "end top" : "bottom start")}
+      // Beside its item, a nested menu clears the parent menu: the item sits 5px inside the
+      // parent's edge (4px padding plus 1px border), so a 9px offset leaves the usual 4px gap,
+      // and the -5px cross offset lines its first item up with the item that opened it.
+      offset={beside ? 9 : 4}
+      crossOffset={beside ? -5 : 0}
       className={cn(floatingPanel, "min-w-32")}
     >
       <Menu data-slot="dropdown-menu" className={cn("focus-ring max-h-[inherit] overflow-auto p-1", className)} {...props} />
