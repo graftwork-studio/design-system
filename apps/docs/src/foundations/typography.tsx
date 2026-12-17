@@ -74,7 +74,7 @@ function SizeRow({ size }: { size: FontSize }) {
         <UsedBy names={size.usedBy} />
       </div>
       <div className="min-w-0 space-y-2">
-        <p className="text-text-default" style={{ fontSize: `var(${size.cssVariable})`, lineHeight: size.lineHeight }}>
+        <p data-type-sample className="text-text-default" style={{ fontSize: `var(${size.cssVariable})`, lineHeight: size.lineHeight }}>
           {SAMPLE}
         </p>
         <p className="max-w-[80ch] text-body text-text-secondary">

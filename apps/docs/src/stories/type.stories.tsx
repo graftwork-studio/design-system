@@ -25,7 +25,7 @@ export const Scale: Story = {
       const heading = canvas.getByRole("heading", { name: size.className });
       await expect(heading).toBeVisible();
       // The sample really is that size, so a mistyped CSS variable can't pass unnoticed.
-      const sample = heading.closest("li")?.querySelector("p.text-text-default");
+      const sample = heading.closest("li")?.querySelector("[data-type-sample]");
       if (!sample) throw new Error(`No sample for ${size.className}`);
       const rootPx = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
       await expect(Number.parseFloat(getComputedStyle(sample).fontSize)).toBeCloseTo(size.rem * rootPx, 1);
