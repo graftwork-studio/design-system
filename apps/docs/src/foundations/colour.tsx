@@ -55,6 +55,10 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       </>
     ),
   },
+  slider: {
+    title: "Slider",
+    body: <>The empty track behind a Slider's filled range. Slider applies it for you.</>,
+  },
   action: {
     title: "Actions",
     body: (
