@@ -1,5 +1,45 @@
 # @graftwork/ui
 
+## 2.15.0
+
+### Minor Changes
+
+- [#141](https://github.com/graftwork-studio/design-system/pull/141) [`7cc39be`](https://github.com/graftwork-studio/design-system/commit/7cc39be114806cce4cf05751d7bcc0b9ffab4145) Thanks [@david-kenny](https://github.com/david-kenny)! - New `color.text.addon` token for fixed text inside a field, such as a prefix ("https://") or unit ("kg"). It's a touch lighter than secondary text ([#767572](https://github.com/graftwork-studio/design-system/issues/767572) light, [#898989](https://github.com/graftwork-studio/design-system/issues/898989) dark), still at least 4.5:1. InputGroup uses it for text addons.
+
+- [#134](https://github.com/graftwork-studio/design-system/pull/134) [`51906f2`](https://github.com/graftwork-studio/design-system/commit/51906f2df2d7cc68721ed0026004bd8b954339de) Thanks [@david-kenny](https://github.com/david-kenny)! - Softer borders on labelled controls. Secondary Button, secondary Toggle, outline Badge, Kbd, Button Group text addon, Theme Toggle, Code Block, secondary Bubble and Sidebar's outline item now use `border.default` instead of `border.input`. Their text identifies them, so the border doesn't need 3:1. Text fields, selects, checkboxes, switches and other inputs keep `border.input` at 3:1.
+
+- [#135](https://github.com/graftwork-studio/design-system/pull/135) [`a293729`](https://github.com/graftwork-studio/design-system/commit/a293729b8887c4f0a30b47f8e65cf39d2e2a8b94) Thanks [@david-kenny](https://github.com/david-kenny)! - Links: the underline sits further from the text (text-underline-offset 0.15em to 0.25em), in the base link style and Breadcrumb.
+
+- [#142](https://github.com/graftwork-studio/design-system/pull/142) [`d95a298`](https://github.com/graftwork-studio/design-system/commit/d95a298ff28d9f2dfadf7c7ebc721bbe3e32e188) Thanks [@david-kenny](https://github.com/david-kenny)! - Progress: the track is now a solid light grey with no outline. New `color.track.bg` token (#e9e9e7 light, [#252525](https://github.com/graftwork-studio/design-system/issues/252525) dark, neutral.300 high contrast); the fill stays at least 3:1 against it.
+
+- [#145](https://github.com/graftwork-studio/design-system/pull/145) [`bf4e198`](https://github.com/graftwork-studio/design-system/commit/bf4e1985af60d4e8d1f68f17cea2f515d4e9f6b1) Thanks [@david-kenny](https://github.com/david-kenny)! - Questionnaire: lighter layout. Choice rows lose their border and gap and show a grey fill on hover; the radio or checkbox is the selected cue. New `framed` prop draws a card around the questionnaire, and new `QuestionnairePager` shows "‹ 1 of 3 ›" in the footer (the forward arrow only revisits questions already reached). `QuestionnaireProgress` and `QuestionnairePrevious` still work.
+
+- [#146](https://github.com/graftwork-studio/design-system/pull/146) [`3f014a7`](https://github.com/graftwork-studio/design-system/commit/3f014a7a7668502490ec27098a6f2de21f179e4c) Thanks [@david-kenny](https://github.com/david-kenny)! - Sidebar: menu items get stronger hover and selected fills, and the two now differ. New tokens `color.sidebar.item.bg-hover` and `color.sidebar.item.bg-active` (light #e9e9e7 / #e0e0de, dark #2f2f2f / [#383838](https://github.com/graftwork-studio/design-system/issues/383838), high contrast neutral 200 / 300). In dark mode the old fills matched the sidebar background and were invisible.
+
+- [#158](https://github.com/graftwork-studio/design-system/pull/158) [`1a659bf`](https://github.com/graftwork-studio/design-system/commit/1a659bf36daf54fb1763747b3167b6f31a0f593b) Thanks [@david-kenny](https://github.com/david-kenny)! - Skeleton: darker placeholder fill so it shows against the page. New token `color.skeleton.bg` (light #e9e9e7, dark #2f2f2f, high contrast neutral 200), replacing `surface.subtle`.
+
+- [#158](https://github.com/graftwork-studio/design-system/pull/158) [`1a659bf`](https://github.com/graftwork-studio/design-system/commit/1a659bf36daf54fb1763747b3167b6f31a0f593b) Thanks [@david-kenny](https://github.com/david-kenny)! - Slider: lighter track in light mode. New token `color.slider.track` (light #e9e9e7; dark and high contrast keep the previous border.input values).
+
+- [#151](https://github.com/graftwork-studio/design-system/pull/151) [`29f7f74`](https://github.com/graftwork-studio/design-system/commit/29f7f7412ca8164791a672f2f3f8878e747ec499) Thanks [@david-kenny](https://github.com/david-kenny)! - Type now matches Figma. `Typography` headings use the type scale: h1 to h4 are `text-3xl`, `text-2xl`, `text-xl` and `text-lg` (30, 24, 20 and 18px), the same as the Figma heading styles. They were sized in em, so on 14px body text they came out at 26.25, 21, 17.5 and 15.75px. New line-height tokens `font.line-height.tight`, `snug` and `relaxed` bring back `leading-tight`, `leading-snug` and `leading-relaxed`, which the token theme had removed. Field labels, Item titles, Questionnaire, Attachment, Bubble, Code Block and Trace already used them, so their line heights change slightly. Storybook has a new Foundations → Typography page.
+
+### Patch Changes
+
+- [#133](https://github.com/graftwork-studio/design-system/pull/133) [`7e5258b`](https://github.com/graftwork-studio/design-system/commit/7e5258bd931fd7f0a87120752d344e42b3e8adde) Thanks [@david-kenny](https://github.com/david-kenny)! - Alert: drop the coloured border from every variant (a transparent border keeps the size and still shows in forced-colours mode), and centre the action vertically in the box.
+
+- [#140](https://github.com/graftwork-studio/design-system/pull/140) [`9b6731e`](https://github.com/graftwork-studio/design-system/commit/9b6731e58ca1dcf404816e9aca45a5f788a9829f) Thanks [@david-kenny](https://github.com/david-kenny)! - InputGroup spacing: a text prefix such as "https://" now runs straight into the value; a unit at the end sits 10px from the edge, matching the text indent on the left; an end button sits 1px from the edge, matching its top and bottom. Icons and buttons keep an 8px gap from the value.
+
+- [#136](https://github.com/graftwork-studio/design-system/pull/136) [`288ab1b`](https://github.com/graftwork-studio/design-system/commit/288ab1bd3e50e61fbf79b562134105f5f6ee002c) Thanks [@david-kenny](https://github.com/david-kenny)! - DropdownMenu, ContextMenu and Menubar: a nested menu now opens beside the item that opened it, instead of over the parent menu, and its first item lines up with that item. Near the edge of the screen it flips to the other side. When neither side has room, as on a narrow phone screen, it drops below its item so it stays on screen.
+
+- [#131](https://github.com/graftwork-studio/design-system/pull/131) [`d4d06f6`](https://github.com/graftwork-studio/design-system/commit/d4d06f6cd1d777929686594a088093d516705200) Thanks [@renovate](https://github.com/apps/renovate)! - Update @fontsource-variable/geist to 5.3.1.
+
+- [#110](https://github.com/graftwork-studio/design-system/pull/110) [`14298d0`](https://github.com/graftwork-studio/design-system/commit/14298d0b99a0797950f2d69a1afe1f2d079e3f3c) Thanks [@renovate](https://github.com/apps/renovate)! - Update lucide-react to 1.91.0.
+
+- [#108](https://github.com/graftwork-studio/design-system/pull/108) [`d657760`](https://github.com/graftwork-studio/design-system/commit/d6577608db930b2ea77dd2aff1767a4b5a68f8f6) Thanks [@renovate](https://github.com/apps/renovate)! - Update react-resizable-panels to 4.27.3.
+
+- [#113](https://github.com/graftwork-studio/design-system/pull/113) [`18881f8`](https://github.com/graftwork-studio/design-system/commit/18881f843be2807d688be2962f4ead73dd865100) Thanks [@renovate](https://github.com/apps/renovate)! - Update recharts to 3.11.3.
+- Updated dependencies [[`7cc39be`](https://github.com/graftwork-studio/design-system/commit/7cc39be114806cce4cf05751d7bcc0b9ffab4145), [`d95a298`](https://github.com/graftwork-studio/design-system/commit/d95a298ff28d9f2dfadf7c7ebc721bbe3e32e188), [`3f014a7`](https://github.com/graftwork-studio/design-system/commit/3f014a7a7668502490ec27098a6f2de21f179e4c), [`1a659bf`](https://github.com/graftwork-studio/design-system/commit/1a659bf36daf54fb1763747b3167b6f31a0f593b), [`1a659bf`](https://github.com/graftwork-studio/design-system/commit/1a659bf36daf54fb1763747b3167b6f31a0f593b), [`29f7f74`](https://github.com/graftwork-studio/design-system/commit/29f7f7412ca8164791a672f2f3f8878e747ec499)]:
+  - @graftwork/tokens@2.15.0
+
 ## 2.14.0
 
 ### Minor Changes
