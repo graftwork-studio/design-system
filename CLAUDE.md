@@ -69,6 +69,7 @@ The target is WCAG 2.2 AA, plus these rules:
 
 - Changes reach `main` only through pull requests.
 - You may merge your own pull request once every required check has passed **and** the Claude review has posted its result.
+- `main` uses a merge queue. Merge by adding the pull request to the queue ("Merge when ready", or turn on auto-merge). The queue re-runs the required checks against the latest `main` and merges in order, so don't update or rebase a branch only because it's behind `main`.
 - Fix each blocking finding, or tell David why you disagree and let him decide. If the review didn't run, say so and ask him.
 - Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
 - Never merge **Version Packages**. Merging it releases, and only David does that.
