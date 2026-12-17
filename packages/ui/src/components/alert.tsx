@@ -16,10 +16,10 @@ import { cn } from "../lib/utils.js";
 export type AlertVariant = "info" | "success" | "warning" | "error";
 
 const variants: Record<AlertVariant, { box: string; icon: React.ElementType; text: string }> = {
-  info: { box: "border-border-status-info bg-status-info-bg", icon: InfoIcon, text: "text-text-info" },
-  success: { box: "border-border-status-success bg-status-success-bg", icon: CircleCheckIcon, text: "text-text-success" },
-  warning: { box: "border-border-status-warning bg-status-warning-bg", icon: TriangleAlertIcon, text: "text-text-warning" },
-  error: { box: "border-border-status-error bg-status-error-bg", icon: CircleAlertIcon, text: "text-text-error" },
+  info: { box: "bg-status-info-bg", icon: InfoIcon, text: "text-text-info" },
+  success: { box: "bg-status-success-bg", icon: CircleCheckIcon, text: "text-text-success" },
+  warning: { box: "bg-status-warning-bg", icon: TriangleAlertIcon, text: "text-text-warning" },
+  error: { box: "bg-status-error-bg", icon: CircleAlertIcon, text: "text-text-error" },
 };
 
 export type AlertProps = Omit<React.ComponentProps<"div">, "title"> & {
@@ -37,7 +37,7 @@ export function Alert({ variant = "info", title, action, className, children, ..
     <div
       data-slot="alert"
       data-variant={variant}
-      className={cn("flex flex-wrap items-start gap-x-2 gap-y-2 rounded-lg border px-2.5 py-2 text-body", box, className)}
+      className={cn("flex flex-wrap items-start gap-x-2 gap-y-2 rounded-lg border border-transparent px-2.5 py-2 text-body", box, className)}
       {...props}
     >
       <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} />
@@ -45,7 +45,7 @@ export function Alert({ variant = "info", title, action, className, children, ..
         {title ? <p className={cn("font-medium", text)}>{title}</p> : null}
         {children ? <div className="text-text-default">{children}</div> : null}
       </div>
-      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
+      {action ? <div className="flex shrink-0 items-center gap-2 self-center">{action}</div> : null}
     </div>
   );
 }

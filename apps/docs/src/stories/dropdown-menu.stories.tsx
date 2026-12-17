@@ -100,3 +100,50 @@ export const WithSelection: Story = {
     await expect(within(menu).getByRole("menuitemradio", { name: "Last updated" })).toBeChecked();
   },
 };
+
+/** A nested menu opens beside the item that opened it, never over the parent menu. */
+export const Nested: Story = {
+  render: () => (
+    <div className="min-h-96">
+      <Actions />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: /Actions/ }));
+    const menu = await screen.findByRole("menu", { name: "Actions" });
+    const moveTo = within(menu).getByRole("menuitem", { name: /Move to/ });
+    moveTo.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const submenu = await screen.findByRole("menu", { name: "Move to" });
+    await waitFor(() => expect(submenu).toBeVisible());
+    await waitFor(() => {
+      const parent = menu.closest("[data-slot=dropdown-menu-popover]")?.getBoundingClientRect();
+      const child = submenu.closest("[data-slot=dropdown-menu-popover]")?.getBoundingClientRect();
+      expect(parent && child && child.left >= parent.right).toBe(true);
+    });
+  },
+};
+
+/** Near the edge of the screen a nested menu flips to the other side, staying on screen and clear of the parent menu. */
+export const NestedAtEdge: Story = {
+  render: () => (
+    <div className="flex min-h-72 justify-end">
+      <Actions />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: /Actions/ }));
+    const menu = await screen.findByRole("menu", { name: "Actions" });
+    const moveTo = within(menu).getByRole("menuitem", { name: /Move to/ });
+    moveTo.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const submenu = await screen.findByRole("menu", { name: "Move to" });
+    await waitFor(() => expect(submenu).toBeVisible());
+    await waitFor(() => {
+      const parent = menu.closest("[data-slot=dropdown-menu-popover]")?.getBoundingClientRect();
+      const child = submenu.closest("[data-slot=dropdown-menu-popover]")?.getBoundingClientRect();
+      expect(child && child.left >= 0 && child.right <= window.innerWidth).toBe(true);
+      expect(parent && child && (child.right <= parent.left || child.left >= parent.right)).toBe(true);
+    });
+  },
+};
