@@ -12,7 +12,7 @@
 
 - [#125](https://github.com/graftwork-studio/design-system/pull/125) [`b9337bb`](https://github.com/graftwork-studio/design-system/commit/b9337bb5f6369220927deae3b09a1b8e2f65d53d) Thanks [@david-kenny](https://github.com/david-kenny)! - Colours now follow Notion's palette, adjusted so every pair still passes WCAG AA.
   
-  - **Greys:** light mode uses Notion's warm greys (text `[#373530](https://github.com/graftwork-studio/design-system/issues/373530)`, wells `#f7f7f5`, borders `#e9e9e7`). Dark mode uses Notion's greys, with the page at `[#191919](https://github.com/graftwork-studio/design-system/issues/191919)` instead of `#0a0a0a`.
+  - **Greys:** light mode uses Notion's warm greys (text `#373530`, wells `#f7f7f5`, borders `#e9e9e7`). Dark mode uses Notion's greys, with the page at `#191919` instead of `#0a0a0a`.
   - **Brand blue:** now `#0e76d4`, Notion's accent blue (`#2383e2`) darkened until white text on it passes 4.5:1. The brand scale is regenerated from it.
   - **Status:** success, warning and error take Notion's green, orange and red. Info is now blue instead of grey. Warning moves from amber to orange in every theme.
   - **Destructive:** buttons and invalid inputs use the new red.
@@ -85,7 +85,7 @@ No changes in this release.
 
 ### Minor Changes
 
-- [#73](https://github.com/graftwork-studio/design-system/pull/73) [`8a50870`](https://github.com/graftwork-studio/design-system/commit/8a50870a1f48b04a802e742b45386b7281a16745) Thanks [@david-kenny](https://github.com/david-kenny)! - Space the chart series colours further apart so every pair stays distinguishable, including under protanopia, deuteranopia and tritanopia. Light: `chart.series-2` to `[#707070](https://github.com/graftwork-studio/design-system/issues/707070)`, `-3` to `[#454545](https://github.com/graftwork-studio/design-system/issues/454545)`, `-4` to `[#171717](https://github.com/graftwork-studio/design-system/issues/171717)`. Dark: `chart.series-1` to `#e5e5e5`, `-2` to `#b9b9b9`, `-3` to `#8e8e8e`, `-4` to `[#646464](https://github.com/graftwork-studio/design-system/issues/646464)`. High contrast: `chart.series-4` to neutral `[#737373](https://github.com/graftwork-studio/design-system/issues/737373)`. Every series still meets 3:1 against the card surface. Charts look different; no code changes are needed.
+- [#73](https://github.com/graftwork-studio/design-system/pull/73) [`8a50870`](https://github.com/graftwork-studio/design-system/commit/8a50870a1f48b04a802e742b45386b7281a16745) Thanks [@david-kenny](https://github.com/david-kenny)! - Space the chart series colours further apart so every pair stays distinguishable, including under protanopia, deuteranopia and tritanopia. Light: `chart.series-2` to `#707070`, `-3` to `#454545`, `-4` to `#171717`. Dark: `chart.series-1` to `#e5e5e5`, `-2` to `#b9b9b9`, `-3` to `#8e8e8e`, `-4` to `#646464`. High contrast: `chart.series-4` to neutral `#737373`. Every series still meets 3:1 against the card surface. Charts look different; no code changes are needed.
 
 ## 2.5.1
 

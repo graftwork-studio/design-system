@@ -29,6 +29,8 @@ Every pull request that changes either package adds a changeset (`pnpm changeset
 
 Deprecate before removing. A major changeset includes a migration note.
 
+The changelog generator turns `#` followed only by digits into an issue link, even inside backticks, so a hex colour such as `#373530` becomes a broken link in `CHANGELOG.md` and the GitHub release. In changesets, write all-digit hex colours without the `#` ("hex 373530") or as `rgb()`.
+
 Apps merge minor and patch releases automatically once their own checks pass. Majors wait for David. A bump that is too low ships a breaking change to apps unattended.
 
 The public API includes the exports of both packages, component props and their values, defaults, token names, `--gw-*` CSS variables and Tailwind utilities.
