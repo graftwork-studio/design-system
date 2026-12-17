@@ -188,6 +188,8 @@ import {
   QuestionnaireItem,
   QuestionnaireNext,
   QuestionnairePager,
+  QuestionnairePrevious,
+  QuestionnaireProgress,
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
@@ -481,6 +483,30 @@ function QuestionnaireExample() {
       <QuestionnaireActions>
         <QuestionnairePager />
         <QuestionnaireSkip />
+        <QuestionnaireNext />
+        <QuestionnaireSubmit />
+      </QuestionnaireActions>
+    </Questionnaire>
+  );
+}
+
+function QuestionnaireProgressExample() {
+  return (
+    <Questionnaire>
+      <QuestionnaireProgress />
+      <QuestionnaireItem id="size" type="single">
+        <QuestionnaireTitle level={4}>How big is your team?</QuestionnaireTitle>
+        <QuestionnaireChoices>
+          <QuestionnaireChoice value="small">1 to 10</QuestionnaireChoice>
+          <QuestionnaireChoice value="large">More than 10</QuestionnaireChoice>
+        </QuestionnaireChoices>
+      </QuestionnaireItem>
+      <QuestionnaireItem id="role" type="text">
+        <QuestionnaireTitle level={4}>What's your role?</QuestionnaireTitle>
+        <QuestionnaireInput placeholder="For example, designer" />
+      </QuestionnaireItem>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
         <QuestionnaireNext />
         <QuestionnaireSubmit />
       </QuestionnaireActions>
@@ -1393,6 +1419,7 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
     ),
   },
   { name: "Questionnaire", render: () => <QuestionnaireExample /> },
+  { name: "Questionnaire with progress", render: () => <QuestionnaireProgressExample /> },
   {
     name: "RadarChart",
     wide: true,
