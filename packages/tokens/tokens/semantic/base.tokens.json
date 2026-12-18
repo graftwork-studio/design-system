@@ -65,11 +65,14 @@
       },
       "mono": {
         "$value": [
+          "Geist Mono Variable",
+          "Geist Mono",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
           "monospace"
-        ]
+        ],
+        "$description": "Loaded from @fontsource-variable/geist-mono, so code looks the same on every platform and in Figma. Never from Google's servers."
       }
     },
     "size": {
