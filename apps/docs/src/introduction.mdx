@@ -66,7 +66,7 @@ Component and property names match the Figma library, with the differences liste
 
 | Component | Properties |
 | --- | --- |
-| Button | `variant`: primary, secondary, ghost, destructive · `size`: sm (28px tall, 12.8px text), md (32px, 14px), lg (36px, 14px) · `isDisabled` |
+| Button | `variant`: primary, secondary, ghost, destructive · `size`: sm (28px tall, 12.8px text), md (32px, 14px), lg (36px, 14px) · `state`: default, hover, focus, disabled |
 | Input | `label`, `description`, `placeholder`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired` |
 | Select | `label`, `description`, `placeholder`, `errorMessage`, `isInvalid`, `isDisabled`, `isRequired` |
 | Card | CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
@@ -74,9 +74,9 @@ Component and property names match the Figma library, with the differences liste
 | BarChart | `view`: chart, table · `orientation`: vertical, horizontal · `stacking`: none, stacked · `labels`: values, none, inside · `colourBy`: series, category · `negatives`: same, distinct · `highlight` · `icons` |
 | LineChart | `view`: chart, table · `curve`: smooth, linear, step · `points`: none, dots, values, names, icons · `colourBy`: series, category · `icons` |
 | AreaChart | `view`: chart, table · `curve`: smooth, linear, step · `stacking`: stacked, percent · `fill`: flat, gradient · `icons` |
-| PieChart | `view`: chart, table · `variant`: pie, donut · `labels`: none, values, names · `totalLabel` · `highlight` |
+| PieChart | `view`: chart, table · `variant`: pie, donut · `labels`: none, values, names · `rings`: 1, 2 · `totalLabel`, `showTotal`, `highlight` |
 | RadarChart | `view`: chart, table · `variant`: filled, lines · `points`: none, dots · `grid`: polygon, circle, none · `axisLabels`: names, values · `scale`: none, values · `icons` |
-| RadialChart | `view`: chart, table · `shape`: full, half · `labels`: none, names · `totalLabel` · `max` |
+| RadialChart | `view`: chart, table · `shape`: full, half · `labels`: none, names · `rings`: several, single, stacked · `totalLabel`, `showTotal` |
 | ThemeToggle | `value`: system, light, dark, high-contrast |
 | Accordion | `allowsMultipleExpanded` · AccordionItem `isExpanded`, `isDisabled`, `title`, `content` |
 | Alert | `variant`: info, success, warning, error · `title`, `children`, `action` |
@@ -151,10 +151,13 @@ Where Figma and code differ:
 - **Breadcrumb:** `isCurrent` means the item has no `href` in code.
 - **Toast:** pass `title`, `description`, `variant` and `action` to `toast()`, with one `<Toaster />` in the app.
 - **Code only:** Slider's two-thumb range and Tooltip's `placement`.
+- **Button:** Figma's `state` previews hover, focus and disabled. In code, disabled is `isDisabled` and the others come from interaction. Figma's icon properties are the icons you put inside the button.
+- **QrCode:** Figma shows a sample code; in code the modules are drawn from `value`. Its accessible name, `label`, is set in code.
 - **Set in code:** ToggleGroup's vertical `orientation` and `selectionMode`, Sidebar's `collapsible` behaviour (Figma shows `state`: expanded, collapsed) and CommandDialog, which is Command inside a modal.
 - **Figma helpers:** SidebarMenuButton, CommandItem, QuestionnaireChoice, TraceLine, TraceCollapsible, CalendarDay and CodeBlockLine are their own Figma components so rows can be reused.
 - **Figma states:** DatePicker and DateRangePicker use `state`: default, open, invalid, disabled. Command uses `state`, Questionnaire uses `hasError`, and ContextMenu uses `isOpen`. In code these come from props, validation and user interaction.
 - **Example content:** `show…` properties hide a part of the design; in code, leave that part out. ButtonGroup's `style` picks an example layout, and text such as `item1`, `sender`, `time` and `value` is the content you pass in code.
 - **Newest components:** Figma's Direction is `DirectionProvider` in code. Carousel's `position`, InputOTP's `state` and `isOpen` on HoverCard, Menubar and NavigationMenu show states that come from interaction in code. Set `href`, `placement`, `maxLength`, `errorMessage`, `defaultSize`, `minSize`, `locale` and CarouselItem's `aria-label` in code.
+- **Charts:** `highlight` is a category value in code; in Figma it's a boolean that highlights an example bar or slice. `showTotal` shows `totalLabel` in the middle; in code, pass `totalLabel`. `rings` exists only in Figma: in code it comes from the number of series and rows. RadialChart's `max` is set in code. `icons` in code is an `icon` on each series; in Figma it's a boolean that shows the legend icons, which you swap on the instance. Tooltip options (`tooltipIndicator`, `tooltipLabel`, `tooltipTotal`) and `formatCategory` are code only.
 - **Code only:** DataTable's filtering, sorting and paging, and CodeBlock's syntax highlighting, wrapping and `startLine`.
 - **DataTable reordering:** `showDragHandle` in Figma means passing `onReorder` in code. It's called with every row id in the new order. Columns can't be sorted while it's set.
