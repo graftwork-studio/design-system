@@ -49,13 +49,31 @@ export function ButtonGroupText({ className, ...props }: React.ComponentProps<"d
   );
 }
 
+/*
+ * Next to a filled button the divider is the button's fill mixed with its text
+ * colour, so it reads as part of the button in every theme. Next to any other
+ * button it stays border.input. Classes are written out in full so Tailwind
+ * finds them.
+ */
+const filledDividers = [
+  "[&:has(+[data-variant=primary])]:bg-[color-mix(in_oklab,var(--gw-color-action-primary-bg),var(--gw-color-text-on-primary)_30%)]",
+  "[&:has(+[data-variant=primary]:is([data-hovered],[data-pressed]))]:bg-[color-mix(in_oklab,var(--gw-color-action-primary-bg-hover),var(--gw-color-text-on-primary)_30%)]",
+  "[&:has(+[data-variant=destructive])]:bg-[color-mix(in_oklab,var(--gw-color-action-destructive-bg),var(--gw-color-text-on-destructive)_30%)]",
+  "[&:has(+[data-variant=destructive]:is([data-hovered],[data-pressed]))]:bg-[color-mix(in_oklab,var(--gw-color-action-destructive-bg-hover),var(--gw-color-text-on-destructive)_30%)]",
+];
+
 /** A divider between buttons that have no border of their own, such as primary buttons. */
 export function ButtonGroupSeparator({ className, orientation = "vertical", ...props }: SeparatorProps) {
   return (
     <Separator
       data-slot="button-group-separator"
       orientation={orientation}
-      className={cn("relative z-1 self-stretch bg-border-input", orientation === "vertical" ? "h-auto w-px" : "h-px w-auto", className)}
+      className={cn(
+        "relative z-1 self-stretch bg-border-input",
+        filledDividers,
+        orientation === "vertical" ? "h-auto w-px" : "h-px w-auto",
+        className,
+      )}
       {...props}
     />
   );
