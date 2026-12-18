@@ -364,6 +364,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.success.bg}"
             ]
           }
@@ -378,6 +379,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.warning.bg}"
             ]
           }
@@ -393,6 +395,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.error.bg}"
             ]
           }
@@ -407,6 +410,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.info.bg}"
             ]
           }
