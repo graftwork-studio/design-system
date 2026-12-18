@@ -40,10 +40,15 @@ export function Alert({ variant = "info", title, action, className, children, ..
       className={cn("flex flex-wrap items-start gap-x-2 gap-y-2 rounded-lg border border-transparent px-2.5 py-2 text-body", box, className)}
       {...props}
     >
-      <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} />
-      <div className="flex min-w-0 flex-1 basis-48 flex-col gap-0.5">
-        {title ? <p className={cn("font-medium", text)}>{title}</p> : null}
-        {children ? <div className="text-text-default">{children}</div> : null}
+      {/* Icon and text share a row that never wraps, so the icon stays beside
+          the title even when the Alert is only as wide as its text. Only the
+          action drops to a new line when space runs out. */}
+      <div className="flex min-w-0 flex-1 basis-54 gap-2">
+        <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          {title ? <p className={cn("font-medium", text)}>{title}</p> : null}
+          {children ? <div className="text-text-default">{children}</div> : null}
+        </div>
       </div>
       {action ? <div className="flex shrink-0 items-center gap-2 self-center">{action}</div> : null}
     </div>

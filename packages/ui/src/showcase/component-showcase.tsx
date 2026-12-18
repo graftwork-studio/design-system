@@ -443,9 +443,9 @@ function QuestionnaireExample() {
   const [submitted, setSubmitted] = React.useState(false);
   if (submitted) {
     return (
-      <div className="flex flex-col items-start gap-3">
+      <div className="flex flex-col gap-3">
         <Alert variant="success" title="Thanks, that's everything" />
-        <Button variant="secondary" size="sm" onPress={() => setSubmitted(false)}>
+        <Button variant="secondary" size="sm" className="self-start" onPress={() => setSubmitted(false)}>
           Start again
         </Button>
       </div>
