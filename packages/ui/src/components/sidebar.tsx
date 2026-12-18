@@ -371,7 +371,7 @@ const menuButtonVariants = cva(
   ],
   {
     variants: {
-      variant: { default: "", outline: "border border-border-default bg-surface-default" },
+      variant: { default: "", outline: "border border-border-control bg-surface-default" },
       size: { sm: "h-7 text-xs", md: "h-8 text-body", lg: "h-12 text-body group-data-[collapsible=icon]/sidebar:p-0!" },
     },
     defaultVariants: { variant: "default", size: "md" },

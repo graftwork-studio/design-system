@@ -459,6 +459,15 @@
           }
         }
       },
+      "control": {
+        "$value": "{color.neutral.700}",
+        "$description": "Borders of labelled controls: secondary buttons and toggles, outline badges, Kbd, the text segment of a button group, the theme toggle and outline sidebar buttons. Their text identifies them, so the border isn't relied on, but it should stay visible on every surface.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "decorative"
+          }
+        }
+      },
       "status": {
         "success": {
           "$value": "{color.green.800}",

@@ -93,7 +93,7 @@ export function ThemeToggle({ value, defaultValue, onChange, label = "Theme", cl
       className={cn("flex flex-col gap-2", className)}
     >
       <Label className="text-sm font-medium text-text-default">{label}</Label>
-      <div className="flex flex-wrap gap-0.5 rounded-lg border border-border-default bg-surface-default p-0.5">
+      <div className="flex flex-wrap gap-0.5 rounded-lg border border-border-control bg-surface-default p-0.5">
         {OPTIONS.map(({ value: optionValue, label: optionLabel, Icon }) => (
           <Radio
             key={optionValue}

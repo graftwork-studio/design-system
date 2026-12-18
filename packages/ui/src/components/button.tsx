@@ -28,7 +28,7 @@ export const buttonVariants = cva(
       variant: {
         primary: "bg-action-primary-bg text-text-on-primary hover:bg-action-primary-bg-hover data-pressed:bg-action-primary-bg-hover",
         secondary:
-          "border-border-default bg-action-secondary-bg text-text-default hover:bg-action-secondary-bg-hover data-pressed:bg-action-secondary-bg-hover",
+          "border-border-control bg-action-secondary-bg text-text-default hover:bg-action-secondary-bg-hover data-pressed:bg-action-secondary-bg-hover",
         ghost: "bg-transparent text-text-default hover:bg-action-ghost-bg-hover data-pressed:bg-action-ghost-bg-hover",
         destructive:
           "bg-action-destructive-bg text-text-on-destructive hover:bg-action-destructive-bg-hover data-pressed:bg-action-destructive-bg-hover",

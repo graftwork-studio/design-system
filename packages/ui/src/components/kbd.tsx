@@ -18,7 +18,7 @@ export function Kbd({ className, ...props }: KbdProps) {
     <Keyboard
       data-slot="kbd"
       className={cn(
-        "inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-border-default bg-surface-subtle px-1 font-sans text-xs font-medium text-text-default",
+        "inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-border-control bg-surface-subtle px-1 font-sans text-xs font-medium text-text-default",
         className,
       )}
       {...props}
