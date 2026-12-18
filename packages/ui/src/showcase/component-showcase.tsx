@@ -890,6 +890,13 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
             <ChevronDownIcon aria-hidden />
           </Button>
         </ButtonGroup>
+        <ButtonGroup aria-label="Delete">
+          <Button variant="destructive">Delete</Button>
+          <ButtonGroupSeparator />
+          <Button variant="destructive" aria-label="Delete options">
+            <ChevronDownIcon aria-hidden />
+          </Button>
+        </ButtonGroup>
       </div>
     ),
   },
