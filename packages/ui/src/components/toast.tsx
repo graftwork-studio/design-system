@@ -17,13 +17,16 @@ import { cn } from "../lib/utils.js";
  * dependency or theme provider. React Aria still marks this API UNSTABLE_;
  * react-aria-components is pinned, so a change shows up as a failing update.
  *
- * Figma contract: Toast { variant: info | success | warning | error; title; description }
+ * Figma contract: Toast { variant: info | success | warning | error; title; description; action }
+ *
+ * Shares Alert's variants, icons, coloured title, layout and action, on a
+ * plain overlay card with a border and shadow, because it floats over the page.
  *
  * Render <Toaster /> once, near the root of the app, then call
  * toast({ title: "Saved" }) from anywhere. Toasts are announced to screen
  * readers, sit in a landmark you can reach with F6, and pause while hovered or
- * focused. Errors stay until dismissed; the rest go after 8 seconds. Don't put
- * the only way to do something in a toast.
+ * focused. Errors and toasts with an action stay until dismissed; the rest go
+ * after 8 seconds. Don't put the only way to do something in a toast.
  */
 
 export type ToastVariant = "info" | "success" | "warning" | "error";
@@ -31,8 +34,10 @@ export type ToastVariant = "info" | "success" | "warning" | "error";
 export type ToastContent = {
   title: string;
   description?: string;
-  /** Sets the icon. Defaults to info. */
+  /** Sets the icon and title colour. Defaults to info. */
   variant?: ToastVariant;
+  /** A Button shown at the end, e.g. "Undo". A toast with an action stays until dismissed. */
+  action?: React.ReactNode;
 };
 
 /** The app-wide queue <Toaster /> shows. */
@@ -41,17 +46,19 @@ export const toastQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
 /**
  * Shows a toast. Returns its key, for toastQueue.close(key).
  * timeout is in milliseconds; errors default to staying until dismissed.
+ * A toast with an action always stays until dismissed, so it can be acted on.
  */
 export function toast(content: ToastContent, options: { timeout?: number } = {}) {
-  const timeout = options.timeout ?? (content.variant === "error" ? undefined : 8000);
+  const timeout = content.action != null ? undefined : (options.timeout ?? (content.variant === "error" ? undefined : 8000));
   return toastQueue.add(content, { timeout });
 }
 
-const icons: Record<ToastVariant, { icon: React.ElementType; className: string }> = {
-  info: { icon: InfoIcon, className: "text-text-info" },
-  success: { icon: CircleCheckIcon, className: "text-text-success" },
-  warning: { icon: TriangleAlertIcon, className: "text-text-warning" },
-  error: { icon: CircleAlertIcon, className: "text-text-error" },
+// Same icons and text colours as Alert, so the two read as one family.
+const variants: Record<ToastVariant, { icon: React.ElementType; text: string }> = {
+  info: { icon: InfoIcon, text: "text-text-info" },
+  success: { icon: CircleCheckIcon, text: "text-text-success" },
+  warning: { icon: TriangleAlertIcon, text: "text-text-warning" },
+  error: { icon: CircleAlertIcon, text: "text-text-error" },
 };
 
 export type ToasterProps = {
@@ -74,32 +81,34 @@ export function Toaster({ "aria-label": label = "Notifications", className }: To
     >
       {({ toast: item }) => {
         const variant = item.content.variant ?? "info";
-        const { icon: Icon, className: iconClass } = icons[variant];
+        const { icon: Icon, text } = variants[variant];
         return (
           <ToastPrimitive
             toast={item}
             data-slot="toast"
             data-variant={variant}
             className={cn(
-              "flex items-start gap-3 rounded-xl border border-border-default bg-surface-overlay p-4 text-body text-text-default shadow-lg outline-none",
+              "flex items-start gap-2 rounded-lg border border-border-default bg-surface-overlay px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
               "data-focus-visible:focus-ring-drawn",
             )}
           >
-            <Icon aria-hidden className={cn("mt-0.5 size-5 shrink-0", iconClass)} />
-            <ToastContentPrimitive className="flex min-w-0 flex-1 flex-col gap-1">
-              <Text slot="title" className="font-medium">
-                {item.content.title}
-              </Text>
-              {item.content.description ? (
-                <Text slot="description" className="text-text-secondary">
-                  {item.content.description}
+            <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} />
+            {/* Only the text and the action wrap, so the close button stays top right. */}
+            <div className="flex min-w-0 flex-1 flex-wrap items-start gap-2">
+              <ToastContentPrimitive className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
+                <Text slot="title" className={cn("font-medium", text)}>
+                  {item.content.title}
                 </Text>
+                {item.content.description ? <Text slot="description">{item.content.description}</Text> : null}
+              </ToastContentPrimitive>
+              {item.content.action ? (
+                <div className="flex shrink-0 items-center gap-2 self-center">{item.content.action}</div>
               ) : null}
-            </ToastContentPrimitive>
+            </div>
             <ButtonPrimitive
               slot="close"
               aria-label="Dismiss"
-              className="focus-ring hit-area -m-1 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-icon-default hover:bg-action-ghost-bg-hover"
+              className="focus-ring hit-area -my-0.5 -me-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-icon-default hover:bg-action-ghost-bg-hover"
             >
               <XIcon aria-hidden className="size-4" />
             </ButtonPrimitive>
