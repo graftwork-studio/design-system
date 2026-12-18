@@ -364,6 +364,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.success.bg}"
             ]
           }
@@ -378,6 +379,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.warning.bg}"
             ]
           }
@@ -393,6 +395,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.error.bg}"
             ]
           }
@@ -407,6 +410,7 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
+              "{color.surface.overlay}",
               "{color.status.info.bg}"
             ]
           }
@@ -449,6 +453,15 @@
       "default": {
         "$value": "{color.notion.dark-border}",
         "$description": "Dividers and card outlines. Not relied on to identify anything.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "decorative"
+          }
+        }
+      },
+      "control": {
+        "$value": "{color.notion.dark-control-border}",
+        "$description": "Borders of labelled controls: secondary buttons and toggles, outline badges, Kbd, the text segment of a button group, the theme toggle and outline sidebar buttons. Their text identifies them, so the border isn't relied on, but it should stay visible on every surface.",
         "$extensions": {
           "studio.graftwork": {
             "role": "decorative"

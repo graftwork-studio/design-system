@@ -21,7 +21,7 @@ export const badgeVariants = cva(
         success: "border-transparent bg-status-success-bg text-text-success",
         warning: "border-transparent bg-status-warning-bg text-text-warning",
         error: "border-transparent bg-status-error-bg text-text-error",
-        outline: "border-border-default bg-transparent text-text-default",
+        outline: "border-border-control bg-transparent text-text-default",
       },
     },
     defaultVariants: { variant: "neutral" },
