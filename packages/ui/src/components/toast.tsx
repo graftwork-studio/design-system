@@ -19,8 +19,8 @@ import { cn } from "../lib/utils.js";
  *
  * Figma contract: Toast { variant: info | success | warning | error; title; description; action }
  *
- * Looks like an Alert (same variants, colours, icons and layout) with a shadow
- * and a close button, because it floats over the page.
+ * Shares Alert's variants, icons, coloured title, layout and action, on a
+ * plain overlay card with a border and shadow, because it floats over the page.
  *
  * Render <Toaster /> once, near the root of the app, then call
  * toast({ title: "Saved" }) from anywhere. Toasts are announced to screen
@@ -34,7 +34,7 @@ export type ToastVariant = "info" | "success" | "warning" | "error";
 export type ToastContent = {
   title: string;
   description?: string;
-  /** Sets the colour and icon. Defaults to info. */
+  /** Sets the icon and title colour. Defaults to info. */
   variant?: ToastVariant;
   /** A Button shown at the end, e.g. "Undo". A toast with an action stays until dismissed. */
   action?: React.ReactNode;
@@ -53,12 +53,12 @@ export function toast(content: ToastContent, options: { timeout?: number } = {})
   return toastQueue.add(content, { timeout });
 }
 
-// Same as Alert's, so the two read as one family.
-const variants: Record<ToastVariant, { box: string; icon: React.ElementType; text: string }> = {
-  info: { box: "bg-status-info-bg", icon: InfoIcon, text: "text-text-info" },
-  success: { box: "bg-status-success-bg", icon: CircleCheckIcon, text: "text-text-success" },
-  warning: { box: "bg-status-warning-bg", icon: TriangleAlertIcon, text: "text-text-warning" },
-  error: { box: "bg-status-error-bg", icon: CircleAlertIcon, text: "text-text-error" },
+// Same icons and text colours as Alert, so the two read as one family.
+const variants: Record<ToastVariant, { icon: React.ElementType; text: string }> = {
+  info: { icon: InfoIcon, text: "text-text-info" },
+  success: { icon: CircleCheckIcon, text: "text-text-success" },
+  warning: { icon: TriangleAlertIcon, text: "text-text-warning" },
+  error: { icon: CircleAlertIcon, text: "text-text-error" },
 };
 
 export type ToasterProps = {
@@ -81,16 +81,15 @@ export function Toaster({ "aria-label": label = "Notifications", className }: To
     >
       {({ toast: item }) => {
         const variant = item.content.variant ?? "info";
-        const { box, icon: Icon, text } = variants[variant];
+        const { icon: Icon, text } = variants[variant];
         return (
           <ToastPrimitive
             toast={item}
             data-slot="toast"
             data-variant={variant}
             className={cn(
-              "flex flex-wrap items-start gap-2 rounded-lg px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
+              "flex flex-wrap items-start gap-2 rounded-lg border border-border-default bg-surface-overlay px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
               "data-focus-visible:focus-ring-drawn",
-              box,
             )}
           >
             <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} />

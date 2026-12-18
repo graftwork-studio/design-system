@@ -38,7 +38,7 @@ export const Default: Story = {
   },
 };
 
-/** Every variant, shown at once so the visual tests capture them. They match Alert's. */
+/** Every variant, shown at once so the visual tests capture them. Icons and title colours match Alert. */
 export const Variants: Story = {
   decorators: [(Story) => <div className="min-h-dvh"><Story /></div>],
   parameters: { layout: "fullscreen" },
