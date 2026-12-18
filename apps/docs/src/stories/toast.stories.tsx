@@ -38,16 +38,66 @@ export const Default: Story = {
   },
 };
 
-/** Every variant, shown at once so the visual tests capture them. */
+/** Every variant, shown at once so the visual tests capture them. They match Alert's. */
 export const Variants: Story = {
   decorators: [(Story) => <div className="min-h-dvh"><Story /></div>],
   parameters: { layout: "fullscreen" },
   render: function Render() {
     useEffect(() => {
-      toast({ title: "New version available", variant: "info" }, { timeout: 0 });
+      toastQueue.clear();
+      toast({ title: "New version available", description: "Reload to get the latest features.", variant: "info" }, { timeout: 0 });
       toast({ title: "Report saved", description: "Everyone in your team can see it.", variant: "success" }, { timeout: 0 });
-      toast({ title: "Sync failed", description: "We couldn't reach the server.", variant: "error" });
+      toast({ title: "Usage at 90%", description: "You're close to your monthly limit.", variant: "warning" }, { timeout: 0 });
     }, []);
     return <Toaster />;
+  },
+};
+
+/** Up to three show at once, so the error and the title-only toast are in their own story. */
+export const ErrorAndTitleOnly: Story = {
+  decorators: [(Story) => <div className="min-h-dvh"><Story /></div>],
+  parameters: { layout: "fullscreen" },
+  render: function Render() {
+    useEffect(() => {
+      toastQueue.clear();
+      toast({ title: "Saved", variant: "success" }, { timeout: 0 });
+      toast({ title: "Sync failed", description: "We couldn't reach the server. Try again.", variant: "error" });
+    }, []);
+    return <Toaster />;
+  },
+};
+
+/** A toast with an action stays until it's dismissed, so there's time to use it. */
+export const WithAction: Story = {
+  decorators: [(Story) => <div className="min-h-dvh"><Story /></div>],
+  parameters: { layout: "fullscreen" },
+  render: function Render() {
+    useEffect(() => {
+      toastQueue.clear();
+      const key = toast({
+        title: "Project archived",
+        description: "It's hidden from your dashboard.",
+        variant: "info",
+        action: (
+          <Button size="sm" variant="secondary" onPress={() => toastQueue.close(key)}>
+            Undo
+          </Button>
+        ),
+      });
+      return () => toastQueue.close(key);
+    }, []);
+    return <Toaster />;
+  },
+  play: async () => {
+    const region = await screen.findByRole("region", { name: /Notifications/ });
+    const item = await within(region).findByRole("alertdialog");
+    // The action is reachable from the keyboard: F6 moves to the region, Tab to the toast, Tab again to the button.
+    await userEvent.keyboard("{F6}");
+    await userEvent.tab();
+    await expect(item).toHaveFocus();
+    await userEvent.tab();
+    await expect(within(item).getByRole("button", { name: "Undo" })).toHaveFocus();
+    // Leave the toast open, unfocused, for the visual tests.
+    (document.activeElement as HTMLElement | null)?.blur();
   },
 };
