@@ -84,11 +84,12 @@ export function CountryFlag({ code, className }: CountryFlagProps) {
   );
 }
 
-/** The flag of whichever country is selected, for the field. */
+/** The selected country's flag, for the field. Hidden while the person types something else. */
 function SelectedFlag() {
   const state = React.useContext(ComboBoxStateContext);
   const key = state?.selectedKey as CountryCode | null | undefined;
-  return key && key in COUNTRY_ALPHA3 ? <CountryFlag code={key} /> : null;
+  if (!key || !(key in COUNTRY_ALPHA3) || state?.selectedItem?.textValue !== state?.inputValue) return null;
+  return <CountryFlag code={key} />;
 }
 
 export function CountryPicker({
