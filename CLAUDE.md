@@ -15,7 +15,7 @@ pnpm typecheck
 pnpm test                  # unit, showcase and story tests
 ```
 
-Visual snapshots are rendered in CI. See "Visual snapshots" in `README.md`.
+Visual snapshots are rendered in the Playwright container, in CI or locally with Docker. See "Visual snapshots" in `README.md`.
 
 ## Versioning
 
@@ -44,7 +44,10 @@ The public API includes the exports of both packages, component props and their 
 ## Components
 
 - Built on shadcn/ui with React Aria. Keep shadcn/ui's copyright notice.
-- Component and prop names match Figma. The naming contract is in `apps/docs/src/introduction.mdx`.
+- Component and prop names match Figma. The naming contract is in `apps/docs/src/introduction.mdx`, and the Figma tables in `CLAUDE.md` in `app-template` and `test-app` copy it. Change all three together.
+- Load fonts only through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`. Never copy font files into the packages or load fonts from Google's servers.
+- Before opening a pull request that changes how a component looks, show David a before-and-after image and wait for his approval.
+- Put a batch of polish fixes in one pull request, not one per component. Each pull request re-renders every snapshot and the queue merges one at a time.
 - Follow "Adding a component" in `README.md`, including the extra steps for charts.
 
 ## Accessibility
@@ -70,7 +73,8 @@ The target is WCAG 2.2 AA, plus these rules:
 - Changes reach `main` only through pull requests.
 - You may merge your own pull request once every required check has passed **and** the Claude review has posted its result.
 - `main` uses a merge queue. Once the Claude review has posted, merge by adding the pull request to the queue ("Merge when ready"). Don't turn on auto-merge before the review has posted: the review isn't a required check, so auto-merge wouldn't wait for it. The queue re-runs the required checks against the latest `main` and merges in order, so don't update or rebase a branch only because it's behind `main`.
+- Renovate's pull requests skip the Claude review. Ask David before adding one to the queue.
 - Fix each blocking finding, or tell David why you disagree and let him decide. If the review didn't run, say so and ask him.
 - Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
-- Never merge **Version Packages**. Merging it releases, and only David does that.
+- Never merge **Version Packages**. Merging it releases, and only David does that. Queue it last: if another pull request merges while it's queued, the release workflow fails to update it (harmless, but the changes wait for the next release).
 - Whenever you mention a pull request to David, put the direct GitHub link to that pull request in the same message (for example `https://github.com/graftwork-studio/design-system/pull/162`). Never give only a number or a link to the pull request list.

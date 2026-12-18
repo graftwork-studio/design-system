@@ -87,6 +87,16 @@ Snapshots are rendered on Linux in the Playwright container, so baselines come f
 
 The workflow only runs when the label is added. If you push a change that affects the images, remove the label and add it again.
 
+Where you can't download the artifact, render the baselines yourself in the same container. Take the image tag from `.github/workflows/update-snapshots.yml`, build Storybook, then run the stories you changed:
+
+```bash
+pnpm --filter @graftwork/tokens build && pnpm --filter @graftwork/ui build && pnpm --filter @graftwork/docs build
+docker run --rm --ipc=host -v "$PWD:/repo" -w /repo/apps/docs mcr.microsoft.com/playwright:v<version>-noble \
+  npx playwright test -g "Components/Toast" --update-snapshots=all
+```
+
+Stories you didn't change render the same as CI's baselines, so check `git status` shows only the images you expect.
+
 ### Storybook in an embedded preview
 
 Stories also run in a browser pane that doesn't have window focus. `.storybook/emulate-window-focus.ts` sends the focus events the browser skips, and only automated runs measure the focus ring, so CI still checks it. Keep the Storybook tab visible: browsers pause animation in background tabs, which can stall a story that opens and closes an overlay.
@@ -108,8 +118,8 @@ On an app's design-system pull request, a workflow commits refreshed visual snap
 Releases use [Changesets](https://changesets.dev). Both packages share one version.
 
 1. Every pull request that changes a package adds a changeset (`pnpm changeset`). See [`.changeset/README.md`](.changeset/README.md) for what counts as major, minor or patch.
-2. Merging to `main` opens or updates the **Version Packages** pull request. The release workflow does this as the Graftwork release GitHub App, so CI runs on it like any other pull request. If Version Packages shows no checks, re-run the **Release** workflow from the Actions tab: it updates the pull request again without publishing anything.
-3. Merging **Version Packages** releases. The workflow builds and packs (with no publishing rights), then publishes to npm with provenance, tags, creates GitHub releases and deploys Storybook to <https://graftwork-studio.github.io/design-system/>.
+2. Pull requests merge through the merge queue ("Merge when ready"), which re-runs the required checks against the latest `main`. Don't update a branch only because it's behind. Merging to `main` opens or updates the **Version Packages** pull request. The release workflow does this as the Graftwork release GitHub App, so CI runs on it like any other pull request. If Version Packages shows no checks, re-run the **Release** workflow from the Actions tab: it updates the pull request again without publishing anything.
+3. Merging **Version Packages** releases. Queue it after everything else: a pull request that merges while it's queued makes the release workflow fail to update it, and those changes wait for the next release. The workflow builds and packs (with no publishing rights), then publishes to npm with provenance, tags, creates GitHub releases and deploys Storybook to <https://graftwork-studio.github.io/design-system/>.
 
 To publish docs-only changes without a release, run the **Deploy Storybook** workflow from the Actions tab. It builds `main` and deploys it to GitHub Pages, with no npm access.
 
