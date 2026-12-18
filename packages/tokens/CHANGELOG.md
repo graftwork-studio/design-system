@@ -1,5 +1,11 @@
 # @graftwork/tokens
 
+## 2.16.0
+
+### Minor Changes
+
+- [#162](https://github.com/graftwork-studio/design-system/pull/162) [`b43717b`](https://github.com/graftwork-studio/design-system/commit/b43717b1acc74f941e8eb6faa2efe7469d26d2e4) Thanks [@david-kenny](https://github.com/david-kenny)! - Code and other monospace text now use Geist Mono, loaded from `@fontsource-variable/geist-mono` like Geist itself, so it looks the same on every platform and matches Figma. It was the system monospace font, which differs between macOS, Windows and Linux. The system fonts stay in `font.family.mono` as fallbacks.
+
 ## 2.15.0
 
 ### Minor Changes

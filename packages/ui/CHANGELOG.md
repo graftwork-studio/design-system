@@ -1,5 +1,17 @@
 # @graftwork/ui
 
+## 2.16.0
+
+### Minor Changes
+
+- [#162](https://github.com/graftwork-studio/design-system/pull/162) [`b43717b`](https://github.com/graftwork-studio/design-system/commit/b43717b1acc74f941e8eb6faa2efe7469d26d2e4) Thanks [@david-kenny](https://github.com/david-kenny)! - Code and other monospace text now use Geist Mono, loaded from `@fontsource-variable/geist-mono` like Geist itself, so it looks the same on every platform and matches Figma. It was the system monospace font, which differs between macOS, Windows and Linux. The system fonts stay in `font.family.mono` as fallbacks.
+
+### Patch Changes
+
+- [#149](https://github.com/graftwork-studio/design-system/pull/149) [`2e3c50a`](https://github.com/graftwork-studio/design-system/commit/2e3c50adcc40dae659a0aafef3a58ad04c5dd7d2) Thanks [@renovate](https://github.com/apps/renovate)! - Update react-aria-components to 1.23.0.
+- Updated dependencies [[`b43717b`](https://github.com/graftwork-studio/design-system/commit/b43717b1acc74f941e8eb6faa2efe7469d26d2e4)]:
+  - @graftwork/tokens@2.16.0
+
 ## 2.15.0
 
 ### Minor Changes
