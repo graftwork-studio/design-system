@@ -50,6 +50,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
     "@graftwork/tokens": "workspace:^",
     "@internationalized/date": "3.12.4",
     "@tanstack/react-table": "9.3.1",

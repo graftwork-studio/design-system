@@ -6,6 +6,7 @@
  *   @source "../node_modules/@graftwork/ui/dist";
  */
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "@graftwork/tokens/css";
 @import "@graftwork/tokens/tailwind.css";
 
