@@ -55,6 +55,7 @@ import {
   CollapsibleTrigger,
   Combobox,
   ComboboxItem,
+  CountryFlag,
   CountryPicker,
   Dialog,
   DialogBody,
@@ -1002,10 +1003,6 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
       </Combobox>
     ),
   },
-  {
-    name: "CountryPicker",
-    render: () => <CountryPicker priorityCountries={["GB", "IE", "US"]} />,
-  },
   { name: "Command", render: () => <CommandExample /> },
   {
     name: "ContextMenu",
@@ -1034,6 +1031,17 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
+    ),
+  },
+  {
+    name: "CountryPicker",
+    render: () => (
+      <div className="flex flex-col gap-3">
+        <CountryPicker priorityCountries={["GB", "IE", "US"]} />
+        <p className="flex items-center gap-2 text-sm text-text-secondary">
+          <CountryFlag code="IE" /> Ireland (CountryFlag)
+        </p>
+      </div>
     ),
   },
   {
