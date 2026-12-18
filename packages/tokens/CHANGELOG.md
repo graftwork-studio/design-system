@@ -1,5 +1,11 @@
 # @graftwork/tokens
 
+## 2.17.0
+
+### Minor Changes
+
+- [#169](https://github.com/graftwork-studio/design-system/pull/169) [`2eab21d`](https://github.com/graftwork-studio/design-system/commit/2eab21deca6b5383e39a05c15c874c94337eae96) Thanks [@david-kenny](https://github.com/david-kenny)! - New `border.control` token for the borders of labelled controls. In dark mode it is hex 484848, a step stronger than `border.default`, so the edges of secondary buttons stay visible on cards. Light and high contrast are unchanged. Secondary `Button` and `Toggle`, outline `Badge`, `Kbd`, the text segment of `ButtonGroup`, `ThemeToggle` and outline `SidebarMenuButton` now use it.
+
 ## 2.16.0
 
 ### Minor Changes
