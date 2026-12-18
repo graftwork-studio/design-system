@@ -104,8 +104,9 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     title: "Borders",
     body: (
       <>
-        Use with <code>border-</code>, for example <code>border-border-default</code>. Default and status borders are decorative, so
-        nothing may depend on seeing them. Input borders identify a control, so they meet 3:1 against every surface.
+        Use with <code>border-</code>, for example <code>border-border-default</code>. Default, control and status borders are decorative, so
+        nothing may depend on seeing them. Control borders outline labelled controls such as secondary buttons and are a step
+        stronger than default in dark mode. Input borders identify a control, so they meet 3:1 against every surface.
       </>
     ),
   },

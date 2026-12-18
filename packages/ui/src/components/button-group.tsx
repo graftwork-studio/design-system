@@ -41,7 +41,7 @@ export function ButtonGroupText({ className, ...props }: React.ComponentProps<"d
     <div
       data-slot="button-group-text"
       className={cn(
-        "flex items-center gap-2 rounded-lg border border-border-default bg-surface-subtle px-2.5 text-sm font-medium text-text-default [&_svg]:size-4",
+        "flex items-center gap-2 rounded-lg border border-border-control bg-surface-subtle px-2.5 text-sm font-medium text-text-default [&_svg]:size-4",
         className,
       )}
       {...props}
