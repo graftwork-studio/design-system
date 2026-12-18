@@ -88,20 +88,23 @@ export function Toaster({ "aria-label": label = "Notifications", className }: To
             data-slot="toast"
             data-variant={variant}
             className={cn(
-              "flex flex-wrap items-start gap-2 rounded-lg border border-border-default bg-surface-overlay px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
+              "flex items-start gap-2 rounded-lg border border-border-default bg-surface-overlay px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
               "data-focus-visible:focus-ring-drawn",
             )}
           >
             <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} />
-            <ToastContentPrimitive className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
-              <Text slot="title" className={cn("font-medium", text)}>
-                {item.content.title}
-              </Text>
-              {item.content.description ? <Text slot="description">{item.content.description}</Text> : null}
-            </ToastContentPrimitive>
-            {item.content.action ? (
-              <div className="flex shrink-0 items-center gap-2 self-center">{item.content.action}</div>
-            ) : null}
+            {/* Only the text and the action wrap, so the close button stays top right. */}
+            <div className="flex min-w-0 flex-1 flex-wrap items-start gap-2">
+              <ToastContentPrimitive className="flex min-w-0 flex-1 basis-40 flex-col gap-0.5">
+                <Text slot="title" className={cn("font-medium", text)}>
+                  {item.content.title}
+                </Text>
+                {item.content.description ? <Text slot="description">{item.content.description}</Text> : null}
+              </ToastContentPrimitive>
+              {item.content.action ? (
+                <div className="flex shrink-0 items-center gap-2 self-center">{item.content.action}</div>
+              ) : null}
+            </div>
             <ButtonPrimitive
               slot="close"
               aria-label="Dismiss"
