@@ -55,6 +55,7 @@ import {
   CollapsibleTrigger,
   Combobox,
   ComboboxItem,
+  CountryPicker,
   Dialog,
   DialogBody,
   DialogContent,
@@ -1000,6 +1001,10 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
         <ComboboxItem id="jp">Japan</ComboboxItem>
       </Combobox>
     ),
+  },
+  {
+    name: "CountryPicker",
+    render: () => <CountryPicker priorityCountries={["GB", "IE", "US"]} />,
   },
   { name: "Command", render: () => <CommandExample /> },
   {
