@@ -20,7 +20,7 @@ import { FieldDescription, FieldErrorText, FieldLabel, fieldControl } from "./fi
 /*
  * Adapted from shadcn/ui (aria-nova). Copyright (c) 2023 shadcn. MIT licence.
  *
- * Figma contract: Combobox { label; description; placeholder; errorMessage; isInvalid; isDisabled; isRequired }
+ * Figma contract: Combobox { label; description; placeholder; errorMessage; startAddon; isInvalid; isDisabled; isRequired }
  *                 ComboboxItem { label }
  *
  * A Select you can type into to filter. Use Select when there are only a few options.
@@ -32,6 +32,8 @@ export type ComboboxProps<T extends object> = Omit<ComboBoxPrimitiveProps<T>, "c
   description?: string;
   errorMessage?: string;
   placeholder?: string;
+  /** Decorative content before the input, such as an icon. Hidden from assistive technology. */
+  startAddon?: React.ReactNode;
   /** Shown in the list when nothing matches what was typed. Defaults to "No results". */
   emptyMessage?: string;
   className?: string;
@@ -44,6 +46,7 @@ export function Combobox<T extends object>({
   description,
   errorMessage,
   placeholder,
+  startAddon,
   emptyMessage = "No results",
   className,
   children,
@@ -66,6 +69,11 @@ export function Combobox<T extends object>({
           "group-data-disabled/combobox:cursor-not-allowed group-data-disabled/combobox:opacity-50",
         )}
       >
+        {startAddon ? (
+          <span data-slot="combobox-addon" aria-hidden className="me-1 flex shrink-0 items-center empty:hidden">
+            {startAddon}
+          </span>
+        ) : null}
         <InputPrimitive
           data-slot="combobox-input"
           placeholder={placeholder}

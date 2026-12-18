@@ -76,6 +76,8 @@ export {
 export { Combobox, ComboboxItem, type ComboboxItemProps, type ComboboxProps } from "./components/combobox.js";
 export {
   type CountryCode,
+  CountryFlag,
+  type CountryFlagProps,
   CountryPicker,
   type CountryPickerProps,
   getCountryName,

@@ -1,16 +1,22 @@
 "use client";
 
+import * as Flags from "country-flag-icons/react/3x2";
 import * as React from "react";
-import { Header, ListBoxSection, useLocale } from "react-aria-components";
+import { ComboBoxStateContext, Header, ListBoxSection, useLocale } from "react-aria-components";
+import { cn } from "../lib/utils.js";
 import { COUNTRY_ALIASES, COUNTRY_ALPHA3, COUNTRY_CODES, type CountryCode } from "../lib/countries.js";
 import { Combobox, ComboboxItem, type ComboboxProps } from "./combobox.js";
 
 /*
  * Figma contract: CountryPicker { label; description; placeholder; errorMessage; isInvalid; isDisabled; isRequired }
+ *                 CountryPickerItem { flag; name; code }
  *
- * A Combobox of every ISO 3166-1 country. The value is the alpha-2 code ("GB"); names come from the
- * browser in the user's locale (Intl.DisplayNames), so nothing needs translating. People can find a
- * country by its name, its alpha-2 or alpha-3 code, or a common alias ("UK", "USA", "Holland").
+ * A Combobox of every ISO 3166-1 country. Each option shows the flag on the left and the alpha-3 code
+ * on the right; the field shows the selected country's flag. The value is the alpha-2 code ("GB").
+ * Names come from the browser in the user's locale (Intl.DisplayNames), so nothing needs translating.
+ * People can find a country by its name, its alpha-2 or alpha-3 code, or a common alias ("UK", "USA").
+ *
+ * Flags are from country-flag-icons (MIT). They are decorative: the name is always shown beside them.
  */
 
 export type CountryPickerProps = Omit<
@@ -57,6 +63,34 @@ function useCountries(locale: string, countries: readonly CountryCode[]) {
   }, [locale, countries]);
 }
 
+export type CountryFlagProps = { code: CountryCode; className?: string };
+
+/** A country's flag at 3:2, sized to the text. Decorative, so hidden from assistive technology. */
+export function CountryFlag({ code, className }: CountryFlagProps) {
+  const Flag = Flags[code];
+  return (
+    <span
+      data-slot="country-flag"
+      aria-hidden
+      className={cn(
+        "relative inline-flex h-[0.8125rem] w-5 shrink-0 overflow-hidden rounded-sm",
+        // A hairline keeps white-edged flags (Japan, Cyprus) visible on the surface.
+        "after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-border-default after:ring-inset",
+        className,
+      )}
+    >
+      <Flag className="size-full object-cover" />
+    </span>
+  );
+}
+
+/** The flag of whichever country is selected, for the field. */
+function SelectedFlag() {
+  const state = React.useContext(ComboBoxStateContext);
+  const key = state?.selectedKey as CountryCode | null | undefined;
+  return key && key in COUNTRY_ALPHA3 ? <CountryFlag code={key} /> : null;
+}
+
 export function CountryPicker({
   label = "Country",
   placeholder = "Search countries",
@@ -96,8 +130,14 @@ export function CountryPicker({
   const rest = list.filter((c) => !prioritySet.has(c.code));
 
   const item = (c: Country) => (
-    <ComboboxItem key={c.code} id={c.code}>
-      {c.name}
+    <ComboboxItem key={c.code} id={c.code} textValue={c.name} className="[&>span:first-child]:flex-1">
+      <span className="flex min-w-0 items-center gap-2">
+        <CountryFlag code={c.code} />
+        <span className="truncate">{c.name}</span>
+        <span aria-hidden className="ms-auto ps-2 font-mono text-sm text-text-secondary tabular-nums">
+          {COUNTRY_ALPHA3[c.code]}
+        </span>
+      </span>
     </ComboboxItem>
   );
 
@@ -107,6 +147,7 @@ export function CountryPicker({
       label={label}
       placeholder={placeholder}
       emptyMessage={emptyMessage}
+      startAddon={<SelectedFlag />}
       defaultFilter={filter}
       formValue="key"
       selectedKey={selectedKey}
