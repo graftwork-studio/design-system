@@ -63,7 +63,7 @@
     "qrcode-generator": "2.0.4",
     "react-aria-components": "1.23.0",
     "react-is": "19.3.1",
-    "react-resizable-panels": "4.27.3",
+    "react-resizable-panels": "4.27.4",
     "recharts": "3.11.3"
   },
   "peerDependencies": {
