@@ -23,7 +23,7 @@ export function ScrollArea({ className, children, ...props }: ScrollAreaProps) {
       tabIndex={0}
       data-slot="scroll-area"
       className={cn(
-        "focus-ring relative overflow-auto [scrollbar-color:var(--gw-color-border-input)_transparent] [scrollbar-width:thin]",
+        "focus-ring relative overflow-auto [scrollbar-color:var(--gw-color-border-strong)_transparent] [scrollbar-width:thin]",
         className,
       )}
       {...props}

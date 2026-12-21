@@ -153,7 +153,7 @@
 
   & :where(blockquote) {
     padding-inline-start: 1em;
-    border-inline-start: 2px solid var(--gw-color-border-input);
+    border-inline-start: 2px solid var(--gw-color-border-strong);
     color: var(--gw-color-text-secondary);
   }
 
