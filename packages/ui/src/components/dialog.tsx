@@ -78,7 +78,7 @@ export function DialogContent({
       <Modal
         data-slot="dialog-modal"
         className={cn(
-          "w-full rounded-xl border border-border-default bg-surface-overlay text-body text-text-default shadow-lg",
+          "w-full rounded-xl border border-border-overlay bg-surface-overlay text-body text-text-default shadow-lg",
           "max-h-[calc(100dvh-2rem)] overflow-y-auto",
           sizes[size],
         )}

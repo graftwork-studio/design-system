@@ -144,7 +144,7 @@ export function CodeBlockContent({
       data-numbered={lineNumbers || undefined}
       style={{ counterReset: `line ${startLine - 1}`, ...style }}
       className={cn(
-        "focus-ring min-h-0 min-w-0 overflow-auto rounded-[inherit] px-3 py-3 text-start font-mono leading-relaxed [scrollbar-color:var(--gw-color-border-input)_transparent] [scrollbar-width:thin]",
+        "focus-ring min-h-0 min-w-0 overflow-auto rounded-[inherit] px-3 py-3 text-start font-mono leading-relaxed [scrollbar-color:var(--gw-color-border-strong)_transparent] [scrollbar-width:thin]",
         "focus-visible:-outline-offset-2! group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:py-2.5",
         "data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
         className,

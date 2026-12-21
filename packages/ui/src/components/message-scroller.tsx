@@ -91,7 +91,7 @@ export function MessageScrollerViewport({ className, onScroll, ...props }: Messa
         onScroll?.(event);
       }}
       className={cn(
-        "focus-ring size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain [scrollbar-color:var(--gw-color-border-input)_transparent] [scrollbar-width:thin]",
+        "focus-ring size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain [scrollbar-color:var(--gw-color-border-strong)_transparent] [scrollbar-width:thin]",
         className,
       )}
       {...props}

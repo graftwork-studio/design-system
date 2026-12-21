@@ -61,7 +61,20 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
   },
   sidebar: {
     title: "Sidebar",
-    body: <>Hover and current-page fills for Sidebar menu items. Sidebar applies them for you.</>,
+    body: (
+      <>
+        The Sidebar's background, and the text, hover fill and current-page fill of its items. Hover and current page share one
+        grey; the current page also has medium weight, darker text and a darker icon. Sidebar applies them for you.
+      </>
+    ),
+  },
+  menu: {
+    title: "Menus",
+    body: <>The hover fill for items in menus, selects, comboboxes and command lists. Those components apply it for you.</>,
+  },
+  field: {
+    title: "Fields",
+    body: <>The fill of text fields and selects. The form components apply it for you.</>,
   },
   skeleton: {
     title: "Skeleton",
@@ -95,7 +108,8 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     body: (
       <>
         Use with <code>text-</code>, for example <code>text-text-default</code>. Each text token lists the backgrounds it may sit on,
-        and the build fails if any pair is below 4.5:1 in any theme. Links are always underlined as well as blue. The brand colour
+        and the build fails if any pair is below 4.5:1. Tertiary and placeholder text match Notion and are accepted
+        exceptions in light and dark, so don't use tertiary for content people need. Links are always underlined as well as blue. The brand colour
         itself is never text.
       </>
     ),
@@ -106,7 +120,9 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       <>
         Use with <code>border-</code>, for example <code>border-border-default</code>. Default, control and status borders are decorative, so
         nothing may depend on seeing them. Control borders outline labelled controls such as secondary buttons and are a step
-        stronger than default in dark mode. Input borders identify a control, so they meet 3:1 against every surface.
+        stronger than default. Overlay borders edge and divide menus, popovers and dialogs. Strong borders identify a control on their own, such as a
+        checkbox, so they meet 3:1 against every surface. Input borders match Notion and are below 3:1 in light and dark; the
+        field's label and fill identify it too.
       </>
     ),
   },
@@ -114,7 +130,8 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     title: "Icons",
     body: (
       <>
-        Use with <code>text-</code>, for example <code>text-icon-default</code>. Icons that carry meaning meet 3:1. The brand icon
+        Use with <code>text-</code>, for example <code>text-icon-default</code>. Icons that carry meaning meet 3:1. Use{" "}
+        <code>text-icon-strong</code> for icons beside full-strength text, such as menu items. The brand icon
         colour is for selected marks and spinners.
       </>
     ),

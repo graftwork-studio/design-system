@@ -33,7 +33,7 @@ export function Popover(props: DialogTriggerProps) {
 
 /** Shared look for floating panels: Popover, DropdownMenu, Select and Combobox lists. */
 export const floatingPanel = cn(
-  "focus-ring rounded-xl border border-border-default bg-surface-overlay text-text-default shadow-md",
+  "focus-ring rounded-xl border border-border-overlay bg-surface-overlay text-text-default shadow-md",
   "transition-opacity duration-(--gw-motion-duration-fade) data-entering:opacity-0 data-exiting:opacity-0",
 );
 
@@ -53,7 +53,7 @@ export function PopoverContent({ className, children, offset = 8, "aria-label": 
           width={12}
           height={12}
           viewBox="0 0 12 12"
-          className="block fill-surface-overlay stroke-border-default group-data-[placement=bottom]:rotate-180 group-data-[placement=left]:-rotate-90 group-data-[placement=right]:rotate-90"
+          className="block fill-surface-overlay stroke-border-overlay group-data-[placement=bottom]:rotate-180 group-data-[placement=left]:-rotate-90 group-data-[placement=right]:rotate-90"
         >
           <path d="M0 0 L6 6 L12 0" />
         </svg>

@@ -70,7 +70,7 @@
       "$type": "color",
       "$description": "Light theme. track tokens.",
       "bg": {
-        "$value": "{color.notion.light-border}",
+        "$value": "{color.notion.light-control-border}",
         "$description": "The unfilled track of a Progress bar: solid grey, no border. The fill (action.primary.bg) is at least 3:1 against it.",
         "$extensions": {
           "studio.graftwork": {
@@ -84,8 +84,8 @@
       "$description": "Light theme. sidebar tokens.",
       "item": {
         "bg-hover": {
-          "$value": "{color.notion.light-border}",
-          "$description": "Sidebar menu item hover, on surface.subtle.",
+          "$value": "{color.notion.light-selected}",
+          "$description": "Sidebar menu item hover, on sidebar.bg.",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -94,11 +94,20 @@
         },
         "bg-active": {
           "$value": "{color.notion.light-selected}",
-          "$description": "Sidebar menu item for the current page, on surface.subtle. Paired with medium weight text.",
+          "$description": "Sidebar menu item for the current page, on sidebar.bg. Paired with medium weight, darker text and a darker icon.",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
             }
+          }
+        }
+      },
+      "bg": {
+        "$value": "{color.notion.light-sidebar}",
+        "$description": "The sidebar.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
           }
         }
       }
@@ -107,7 +116,7 @@
       "$type": "color",
       "$description": "Light theme. skeleton tokens.",
       "bg": {
-        "$value": "{color.notion.light-border}",
+        "$value": "{color.notion.light-control-border}",
         "$description": "Skeleton loading placeholder fill.",
         "$extensions": {
           "studio.graftwork": {
@@ -120,7 +129,7 @@
       "$type": "color",
       "$description": "Light theme. slider tokens.",
       "track": {
-        "$value": "{color.notion.light-border}",
+        "$value": "{color.notion.light-control-border}",
         "$description": "Slider track behind the filled range.",
         "$extensions": {
           "studio.graftwork": {
@@ -266,7 +275,10 @@
               "{color.status.warning.bg}",
               "{color.status.error.bg}",
               "{color.status.info.bg}",
-              "{color.selection.bg}"
+              "{color.selection.bg}",
+              "{color.menu.item.bg-hover}",
+              "{color.sidebar.bg}",
+              "{color.field.bg}"
             ]
           }
         }
@@ -281,13 +293,15 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}",
+              "{color.menu.item.bg-hover}"
             ]
           }
         }
       },
       "placeholder": {
-        "$value": "{color.notion.light-text-secondary-aa}",
+        "$value": "{color.notion.light-text-tertiary}",
         "$description": "Input placeholders. At least 4.5:1; never the only label.",
         "$extensions": {
           "studio.graftwork": {
@@ -295,7 +309,8 @@
             "on": [
               "{color.surface.default}",
               "{color.surface.raised}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.field.bg}"
             ]
           }
         }
@@ -309,7 +324,8 @@
             "on": [
               "{color.surface.default}",
               "{color.surface.raised}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.field.bg}"
             ]
           }
         }
@@ -415,13 +431,49 @@
             ]
           }
         }
+      },
+      "medium": {
+        "$value": "{color.notion.light-text-medium}",
+        "$description": "One step quieter than default. Sidebar items other than the current page.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.subtle}",
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}",
+              "{color.sidebar.item.bg-hover}",
+              "{color.sidebar.item.bg-active}",
+              "{color.menu.item.bg-hover}"
+            ]
+          }
+        }
+      },
+      "tertiary": {
+        "$value": "{color.notion.light-text-tertiary}",
+        "$description": "The quietest text: placeholders, shortcuts and hints. Below 4.5:1 in light and dark by decision, so never use it for content people need.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}",
+              "{color.field.bg}",
+              "{color.menu.item.bg-hover}"
+            ]
+          }
+        }
       }
     },
     "border": {
       "$type": "color",
       "$description": "Light theme. border tokens.",
       "input": {
-        "$value": "{color.notion.light-input-aa}",
+        "$value": "{color.notion.light-control-border}",
         "$description": "Input, select and checkbox borders.",
         "$extensions": {
           "studio.graftwork": {
@@ -430,7 +482,9 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}",
+              "{color.field.bg}"
             ]
           }
         }
@@ -445,7 +499,8 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.field.bg}"
             ]
           }
         }
@@ -460,7 +515,7 @@
         }
       },
       "control": {
-        "$value": "{color.notion.light-border}",
+        "$value": "{color.notion.light-control-border}",
         "$description": "Borders of labelled controls: secondary buttons and toggles, outline badges, Kbd, the text segment of a button group, the theme toggle and outline sidebar buttons. Their text identifies them, so the border isn't relied on, but it should stay visible on every surface.",
         "$extensions": {
           "studio.graftwork": {
@@ -501,13 +556,10 @@
             }
           }
         }
-      }
-    },
-    "icon": {
-      "$type": "color",
-      "$description": "Light theme. icon tokens.",
-      "default": {
-        "$value": "{color.notion.light-text-secondary}",
+      },
+      "strong": {
+        "$value": "{color.notion.light-input-aa}",
+        "$description": "Outlines that identify a control on their own: checkboxes, radios, switches, selected toggles and drag handles.",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
@@ -515,7 +567,37 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}"
+            ]
+          }
+        }
+      },
+      "overlay": {
+        "$value": "{color.notion.light-border}",
+        "$description": "Edges and dividers of menus, popovers and dialogs.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "decorative"
+          }
+        }
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "$description": "Light theme. icon tokens.",
+      "default": {
+        "$value": "{color.notion.light-icon}",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "non-text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.subtle}",
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}",
+              "{color.field.bg}"
             ]
           }
         }
@@ -534,6 +616,25 @@
             ]
           }
         }
+      },
+      "strong": {
+        "$value": "{color.notion.light-icon-strong}",
+        "$description": "Icons that sit beside full-strength text, such as menu items and the current sidebar item.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "non-text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.subtle}",
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}",
+              "{color.sidebar.item.bg-hover}",
+              "{color.sidebar.item.bg-active}",
+              "{color.menu.item.bg-hover}"
+            ]
+          }
+        }
       }
     },
     "focus": {
@@ -549,7 +650,8 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}"
             ]
           }
         }
@@ -607,7 +709,7 @@
         }
       },
       "grid": {
-        "$value": "{color.notion.light-border}",
+        "$value": "{color.notion.light-control-border}",
         "$extensions": {
           "studio.graftwork": {
             "role": "decorative"
@@ -817,6 +919,34 @@
                 "{color.tag.red.bg}"
               ]
             }
+          }
+        }
+      }
+    },
+    "menu": {
+      "$type": "color",
+      "$description": "Light theme. menu tokens.",
+      "item": {
+        "bg-hover": {
+          "$value": "{color.notion.light-hover}",
+          "$description": "Hovered or focused item in a menu or list, on surface.overlay.",
+          "$extensions": {
+            "studio.graftwork": {
+              "role": "background"
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "$type": "color",
+      "$description": "Light theme. field tokens.",
+      "bg": {
+        "$value": "{color.notion.light-sidebar}",
+        "$description": "Fill of text fields and selects.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
           }
         }
       }

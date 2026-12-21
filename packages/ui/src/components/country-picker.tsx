@@ -163,7 +163,7 @@ export function CountryPicker({
             {priority.map(item)}
           </ListBoxSection>
           <ListBoxSection data-slot="country-picker-section">
-            <Header className="mt-1 border-t border-border-default px-1.5 pt-2.5 pb-1 text-sm text-text-secondary">
+            <Header className="mt-1 border-t border-border-overlay px-1.5 pt-2.5 pb-1 text-sm text-text-secondary">
               {allCountriesLabel}
             </Header>
             {rest.map(item)}

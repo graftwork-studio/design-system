@@ -32,7 +32,7 @@ export function Switch({ className, children, ...props }: SwitchProps) {
           <span
             data-slot="switch-track"
             className={cn(
-              "flex h-[18.4px] w-8 shrink-0 items-center rounded-full border border-border-input bg-surface-default",
+              "flex h-[18.4px] w-8 shrink-0 items-center rounded-full border border-border-strong bg-surface-default",
               "transition-colors duration-(--gw-motion-duration-fast)",
               "group-data-selected/selection:border-action-primary-bg group-data-selected/selection:bg-action-primary-bg",
               "group-data-focus-visible/selection:focus-ring-drawn",

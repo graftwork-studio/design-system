@@ -89,7 +89,7 @@ export function CommandInput({ className, placeholder = "Search", autoFocus, ...
   return (
     // eslint-disable-next-line jsx-a11y/no-autofocus -- only inside a dialog, where focus must move to the search box.
     <SearchField aria-label={placeholder} autoFocus={autoFocus ?? inDialog} data-slot="command-input-wrapper" className="p-1">
-      <Group className="focus-ring-within flex h-8 items-center gap-2 rounded-lg border border-border-input bg-surface-default px-2">
+      <Group className="focus-ring-within flex h-8 items-center gap-2 rounded-lg border border-border-input bg-field-bg px-2">
         <SearchIcon aria-hidden className="size-4 shrink-0 text-icon-default" />
         <InputPrimitive
           data-slot="command-input"
@@ -140,7 +140,7 @@ export function CommandGroup<T extends object>({ className, children, items, hea
 }
 
 export function CommandSeparator({ className, ...props }: Omit<SeparatorProps, "className"> & { className?: string }) {
-  return <Separator data-slot="command-separator" className={cn("-mx-1 h-px border-0 bg-border-default", className)} {...props} />;
+  return <Separator data-slot="command-separator" className={cn("-mx-1 h-px border-0 bg-border-overlay", className)} {...props} />;
 }
 
 export type CommandItemProps<T extends object> = Omit<MenuItemProps<T>, "className" | "style"> & { className?: string };
@@ -152,8 +152,8 @@ export function CommandItem<T extends object>({ className, children, textValue, 
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
       className={cn(
         "group/command-item relative flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-body text-text-default outline-none select-none",
-        "data-focused:bg-action-ghost-bg-hover data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-default",
+        "data-focused:bg-menu-item-bg-hover data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-strong",
         className,
       )}
       {...props}
@@ -169,5 +169,5 @@ export function CommandItem<T extends object>({ className, children, textValue, 
 }
 
 export function CommandShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="command-shortcut" className={cn("ms-auto text-xs tracking-widest text-text-secondary", className)} {...props} />;
+  return <span data-slot="command-shortcut" className={cn("ms-auto text-xs tracking-widest text-text-tertiary", className)} {...props} />;
 }

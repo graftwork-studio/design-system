@@ -144,7 +144,7 @@ export function NavigationMenuContent({ className, onKeyDown, ...props }: React.
         }
       }}
       className={cn(
-        "absolute start-0 top-full z-50 mt-1 w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-border-default bg-surface-overlay p-1 text-text-default shadow-md",
+        "absolute start-0 top-full z-50 mt-1 w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-border-overlay bg-surface-overlay p-1 text-text-default shadow-md",
         className,
       )}
       {...props}
@@ -166,7 +166,7 @@ export function NavigationMenuLink({ isActive = false, className, ...props }: Na
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "focus-ring flex cursor-pointer flex-col gap-0.5 rounded-md px-2 py-1.5 text-sm text-text-default no-underline hover:bg-action-ghost-bg-hover data-[active=true]:bg-action-secondary-bg-hover",
+        "focus-ring flex cursor-pointer flex-col gap-0.5 rounded-md px-2 py-1.5 text-sm text-text-default no-underline hover:bg-menu-item-bg-hover data-[active=true]:bg-menu-item-bg-hover",
         className,
       )}
       onPress={() => root?.setOpenId(null)}
