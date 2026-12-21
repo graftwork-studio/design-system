@@ -99,7 +99,7 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     body: (
       <>
         Tinted backgrounds for Alert, Badge and Toast. Colour is never the only signal (WCAG 1.4.1): every status also has text and
-        an icon. Info stays neutral, because blue is reserved for actions and selection.
+        an icon. Info shares the brand's hue but is calmer, so a page never shows two different blues.
       </>
     ),
   },
@@ -158,7 +158,7 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     title: "Tags",
     body: (
       <>
-        Nine tag colours from Notion's palette, for badges and labels. Each tag pairs a fill with the text that sits on it, such as{" "}
+        Nine tag colours, balanced to the brand colour, for badges and labels. Each tag pairs a fill with the text that sits on it, such as{" "}
         <code>bg-tag-blue-bg</code> with <code>text-tag-blue-text</code>. Always use the pair together, and never let colour be the
         only way to show meaning: the tag's text must say it too.
       </>

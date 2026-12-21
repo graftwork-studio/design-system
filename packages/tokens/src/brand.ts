@@ -5,6 +5,8 @@
  * It's the fill of primary buttons and selected controls, so white labels on
  * it must reach 4.5:1. It's also for icons and decoration, never text.
  *
- * It's Notion's accent blue (#2383e2), darkened in OKLCH until white reaches 4.5:1.
+ * Cobalt, chosen by David on 21/12/2026: near the most vivid blue on which white
+ * still reaches 4.5:1. The other hue families are balanced to it in
+ * scripts/generate-palette.ts.
  */
 export const BRAND_HEX = "#2e69ff";
