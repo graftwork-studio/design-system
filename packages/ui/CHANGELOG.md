@@ -1,5 +1,34 @@
 # @graftwork/ui
 
+## 2.18.0
+
+### Minor Changes
+
+- [#177](https://github.com/graftwork-studio/design-system/pull/177) [`b1cc355`](https://github.com/graftwork-studio/design-system/commit/b1cc355e93394e71be32e59e3406a8640c64fe50) Thanks [@david-kenny](https://github.com/david-kenny)! - New brand colour: cobalt, `#2e69ff`, in place of `#0e76d4`. The other colours are balanced to it. No token is added, renamed or removed.
+  
+  - **Brand:** primary buttons, selected controls, links, focus rings and the text-selection highlight are cobalt.
+  - **Status, tags and charts:** more vivid, but calmer than cobalt. Info, blue tags and the first chart series share its hue. The four chart series are still distinct under common colour blindness.
+  - **Delete in dark mode:** red with a white label, instead of salmon with a dark one. It now matches the primary button.
+  - **Dark status backgrounds:** a little softer.
+  
+  Contrast still meets the same thresholds in every theme. Visual snapshots in apps that show these colours will change.
+
+- [#179](https://github.com/graftwork-studio/design-system/pull/179) [`65d7efc`](https://github.com/graftwork-studio/design-system/commit/65d7efc80a3dc29065a0d85309d2968af5bd5677) Thanks [@david-kenny](https://github.com/david-kenny)! - Breadcrumb: match Notion's style. Links are plain text with a filled hover instead of blue and underlined, slashes replace the chevrons, and the current page has the same weight as its parents. Long names are shortened with an ellipsis. BreadcrumbItem has a new optional `icon`.
+
+- [#176](https://github.com/graftwork-studio/design-system/pull/176) [`8e1b8b3`](https://github.com/graftwork-studio/design-system/commit/8e1b8b3724fd1f3226ec4414222f13f52d50e47e) Thanks [@david-kenny](https://github.com/david-kenny)! - Match the greys to Notion's own. The first pass used approximations; these are read from Notion's app in light and dark.
+  
+  - **Contrast:** in light and dark, tertiary and placeholder text and input borders use Notion's exact greys, which are below WCAG AA. Body, secondary and label text still pass. High contrast follows the system setting and meets AA throughout. An app that runs axe on these components will report `color-contrast` for that text.
+  - Lines: panel edges and dividers are lighter. New `border.overlay` edges and divides menus, popovers and dialogs. New `border.strong` draws checkboxes, radios, switches, selected toggles, scrollbars and blockquote bars at 3:1, so they don't fade with `border.input`.
+  - Sidebar: new `sidebar.bg`. Hover and current page share one quieter grey. Other items use the new `text.medium` with grey icons; the current page has darker text and a darker icon.
+  - Menus: new `menu.item.bg-hover`, and menu icons use the new `icon.strong` instead of grey. In dark mode menus and dialogs sit one step lighter than cards.
+  - Fields: new `field.bg` fill.
+  - Text: new `text.tertiary` for shortcuts and hints.
+
+### Patch Changes
+
+- Updated dependencies [[`b1cc355`](https://github.com/graftwork-studio/design-system/commit/b1cc355e93394e71be32e59e3406a8640c64fe50), [`8e1b8b3`](https://github.com/graftwork-studio/design-system/commit/8e1b8b3724fd1f3226ec4414222f13f52d50e47e)]:
+  - @graftwork/tokens@2.18.0
+
 ## 2.17.0
 
 ### Minor Changes
