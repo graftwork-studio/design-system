@@ -124,7 +124,7 @@ export function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps) 
       data-active={isActive || undefined}
       data-invalid={isInvalid || undefined}
       className={cn(
-        "relative flex size-8 items-center justify-center border-y border-e border-border-input bg-surface-default text-body text-text-default first:rounded-s-lg first:border-s last:rounded-e-lg",
+        "relative flex size-8 items-center justify-center border-y border-e border-border-input bg-field-bg text-body text-text-default first:rounded-s-lg first:border-s last:rounded-e-lg",
         "data-invalid:border-border-input-invalid data-[active]:z-10 data-[active]:outline-2 data-[active]:outline-offset-2 data-[active]:outline-focus-ring data-[active]:outline-solid",
         className,
       )}

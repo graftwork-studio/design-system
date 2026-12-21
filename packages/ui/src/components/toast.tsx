@@ -88,7 +88,7 @@ export function Toaster({ "aria-label": label = "Notifications", className }: To
             data-slot="toast"
             data-variant={variant}
             className={cn(
-              "flex items-start gap-2 rounded-lg border border-border-default bg-surface-overlay px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
+              "flex items-start gap-2 rounded-lg border border-border-overlay bg-surface-overlay px-2.5 py-2 text-body text-text-default shadow-lg outline-none",
               "data-focus-visible:focus-ring-drawn",
             )}
           >

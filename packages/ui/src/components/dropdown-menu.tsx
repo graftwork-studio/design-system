@@ -94,10 +94,10 @@ export function DropdownMenuContent<T extends object>({ placement, className, ..
 
 const item = [
   "group/item flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-body text-text-default outline-none",
-  "data-focused:bg-action-ghost-bg-hover",
+  "data-focused:bg-menu-item-bg-hover",
   "data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-default",
+  "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-strong",
 ].join(" ");
 
 export type DropdownMenuItemProps<T extends object> = Omit<MenuItemProps<T>, "className" | "style"> & {
@@ -132,7 +132,7 @@ export function DropdownMenuItem<T extends object>({
           ) : null}
           <span className="flex flex-1 items-center gap-2 truncate">{content}</span>
           {shortcut ? (
-            <Keyboard data-slot="dropdown-menu-shortcut" className="ms-auto ps-4 font-sans text-sm text-text-secondary">
+            <Keyboard data-slot="dropdown-menu-shortcut" className="ms-auto ps-4 font-sans text-sm text-text-tertiary group-data-focused/item:text-text-secondary">
               {shortcut}
             </Keyboard>
           ) : null}
@@ -152,14 +152,14 @@ export type DropdownMenuSectionProps<T extends object> = Omit<MenuSectionProps<T
 export function DropdownMenuSection<T extends object>({ title, className, children, ...props }: DropdownMenuSectionProps<T>) {
   return (
     <MenuSection data-slot="dropdown-menu-section" className={className} {...props}>
-      {title ? <Header className="px-1.5 py-1 text-xs font-medium text-text-secondary">{title}</Header> : null}
+      {title ? <Header className="px-1.5 py-1 text-xs font-medium text-text-tertiary">{title}</Header> : null}
       {children as React.ReactNode}
     </MenuSection>
   );
 }
 
 export function DropdownMenuSeparator({ className }: { className?: string }) {
-  return <Separator data-slot="dropdown-menu-separator" className={cn("-mx-1 my-1 h-px border-0 bg-border-default", className)} />;
+  return <Separator data-slot="dropdown-menu-separator" className={cn("-mx-1 my-1 h-px border-0 bg-border-overlay", className)} />;
 }
 
 /** A nested menu: a DropdownMenuItem followed by a DropdownMenuContent. */

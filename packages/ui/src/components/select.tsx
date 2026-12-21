@@ -77,7 +77,7 @@ export function Select<T extends object>({
         data-slot="select-popover"
         offset={4}
         className={cn(
-          "w-(--trigger-width) min-w-36 overflow-auto rounded-xl border border-border-default bg-surface-overlay shadow-md",
+          "w-(--trigger-width) min-w-36 overflow-auto rounded-xl border border-border-overlay bg-surface-overlay shadow-md",
           "transition-opacity duration-(--gw-motion-duration-fade) data-entering:opacity-0 data-exiting:opacity-0",
         )}
       >
@@ -98,7 +98,7 @@ export function SelectItem({ className, children, ...props }: SelectItemProps) {
       textValue={typeof children === "string" ? children : props.textValue}
       className={cn(
         "flex cursor-pointer items-center justify-between gap-1.5 rounded-md py-1 ps-1.5 pe-2 text-body text-text-default outline-none",
-        "data-focused:bg-action-ghost-bg-hover data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
+        "data-focused:bg-menu-item-bg-hover data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}

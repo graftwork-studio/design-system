@@ -75,7 +75,7 @@ export function SheetContent({
         data-slot="sheet"
         data-side={side}
         className={cn(
-          "fixed overflow-y-auto border-border-default bg-surface-overlay text-body text-text-default shadow-lg",
+          "fixed overflow-y-auto border-border-overlay bg-surface-overlay text-body text-text-default shadow-lg",
           // Slides under normal motion; under reduced motion the global rule leaves only the overlay's fade.
           "transition-transform duration-(--gw-motion-duration-normal) motion-reduce:transition-none",
           sides[side],

@@ -120,7 +120,7 @@ export function SidebarProvider({
       <div
         data-slot="sidebar-wrapper"
         style={{ "--sidebar-width": "16rem", "--sidebar-width-icon": "3rem", ...style } as React.CSSProperties}
-        className={cn("group/sidebar-wrapper relative flex min-h-svh w-full has-data-[variant=inset]:bg-surface-subtle", className)}
+        className={cn("group/sidebar-wrapper relative flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar-bg", className)}
         {...props}
       >
         {children}
@@ -157,7 +157,7 @@ export function Sidebar({
       <nav
         aria-label={ariaLabel}
         data-slot="sidebar"
-        className={cn("flex h-full w-(--sidebar-width) shrink-0 flex-col bg-surface-subtle text-text-default", className)}
+        className={cn("flex h-full w-(--sidebar-width) shrink-0 flex-col bg-sidebar-bg text-text-default", className)}
         {...props}
       >
         {children}
@@ -171,7 +171,7 @@ export function Sidebar({
         isOpen={openMobile}
         onOpenChange={setOpenMobile}
         side={side}
-        className="min-h-dvh gap-0 bg-surface-subtle p-0 pt-8 text-text-default"
+        className="min-h-dvh gap-0 bg-sidebar-bg p-0 pt-8 text-text-default"
       >
         <SheetHeader className="sr-only">
           <SheetTitle>Navigation</SheetTitle>
@@ -225,7 +225,7 @@ export function Sidebar({
       >
         <div
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-surface-subtle group-data-[variant=floating]/sidebar:rounded-lg group-data-[variant=floating]/sidebar:border group-data-[variant=floating]/sidebar:border-border-default group-data-[variant=floating]/sidebar:shadow-sm"
+          className="flex size-full flex-col bg-sidebar-bg group-data-[variant=floating]/sidebar:rounded-lg group-data-[variant=floating]/sidebar:border group-data-[variant=floating]/sidebar:border-border-default group-data-[variant=floating]/sidebar:shadow-sm"
         >
           {children}
         </div>
@@ -332,7 +332,7 @@ export function SidebarGroupLabel({ className, elementType: Element = "div", ...
     <Element
       data-slot="sidebar-group-label"
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-text-secondary group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-text-tertiary group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0",
         className,
       )}
       {...props}
@@ -341,7 +341,7 @@ export function SidebarGroupLabel({ className, elementType: Element = "div", ...
 }
 
 const smallAction =
-  "focus-ring absolute flex size-6 cursor-pointer items-center justify-center rounded-md p-0 text-text-default hover:bg-sidebar-item-bg-hover group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0";
+  "focus-ring absolute flex size-6 cursor-pointer items-center justify-center rounded-md p-0 text-icon-default hover:bg-sidebar-item-bg-hover hover:text-icon-strong group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0";
 
 export type SidebarActionProps = Omit<ButtonPrimitiveProps, "className" | "style"> & { className?: string };
 
@@ -363,11 +363,13 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"l
 
 const menuButtonVariants = cva(
   [
-    "focus-ring peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-text-default no-underline",
+    "focus-ring peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md p-2 text-left text-text-medium no-underline",
     "transition-[width,height,padding] group-has-data-[slot=sidebar-menu-action]/menu-item:pe-8",
     "group-data-[collapsible=icon]/sidebar:size-8! group-data-[collapsible=icon]/sidebar:p-2!",
-    "hover:bg-sidebar-item-bg-hover data-pressed:bg-sidebar-item-bg-hover data-[active=true]:bg-sidebar-item-bg-active data-[active=true]:font-medium",
+    "hover:bg-sidebar-item-bg-hover data-pressed:bg-sidebar-item-bg-hover data-[active=true]:bg-sidebar-item-bg-active data-[active=true]:font-medium data-[active=true]:text-text-default",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+    // icon.default is under 3:1 on the hover fill, so the icon darkens with it.
+    "[&>svg]:text-icon-default hover:[&>svg]:text-icon-strong data-pressed:[&>svg]:text-icon-strong data-[active=true]:[&>svg]:text-icon-strong",
   ],
   {
     variants: {
@@ -504,9 +506,10 @@ export function SidebarMenuSubButton({ size = "md", isActive = false, className,
       data-size={size}
       isActive={isActive}
       className={cn(
-        "focus-ring flex h-7 w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-text-default no-underline",
-        "hover:bg-sidebar-item-bg-hover data-[active=true]:bg-sidebar-item-bg-active data-[size=md]:text-sm data-[size=sm]:text-xs",
+        "focus-ring flex h-7 w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-md px-2 text-text-medium no-underline",
+        "hover:bg-sidebar-item-bg-hover data-[active=true]:bg-sidebar-item-bg-active data-[active=true]:text-text-default data-[size=md]:text-sm data-[size=sm]:text-xs",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+        "[&>svg]:text-icon-default hover:[&>svg]:text-icon-strong data-[active=true]:[&>svg]:text-icon-strong",
         className,
       )}
       {...(props as NavigationProps)}

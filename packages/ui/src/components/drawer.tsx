@@ -74,7 +74,7 @@ export function DrawerContent({ side = "bottom", showCloseButton = true, classNa
         data-side={side}
         style={{ transform }}
         className={cn(
-          "fixed overflow-y-auto border-border-default bg-surface-overlay text-body text-text-default shadow-lg",
+          "fixed overflow-y-auto border-border-overlay bg-surface-overlay text-body text-text-default shadow-lg",
           distance === 0 && "transition-transform duration-(--gw-motion-duration-normal) motion-reduce:transition-none",
           sides[side],
         )}
