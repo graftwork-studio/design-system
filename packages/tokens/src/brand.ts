@@ -7,4 +7,4 @@
  *
  * It's Notion's accent blue (#2383e2), darkened in OKLCH until white reaches 4.5:1.
  */
-export const BRAND_HEX = "#0e76d4";
+export const BRAND_HEX = "#2e69ff";
