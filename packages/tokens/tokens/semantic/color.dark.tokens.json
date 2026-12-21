@@ -192,7 +192,7 @@
       },
       "destructive": {
         "bg": {
-          "$value": "{color.red.400}",
+          "$value": "{color.red.600}",
           "$description": "Filled destructive button.",
           "$extensions": {
             "studio.graftwork": {
@@ -201,7 +201,7 @@
           }
         },
         "bg-hover": {
-          "$value": "{color.red.300}",
+          "$value": "{color.red.700}",
           "$extensions": {
             "studio.graftwork": {
               "role": "background"
@@ -359,7 +359,7 @@
         }
       },
       "on-destructive": {
-        "$value": "{color.notion.dark-background}",
+        "$value": "{color.neutral.0}",
         "$description": "Labels on filled destructive buttons.",
         "$extensions": {
           "studio.graftwork": {

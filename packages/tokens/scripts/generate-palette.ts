@@ -46,7 +46,7 @@ const CHROMA_CURVE: Record<Step, number> = {
   "700": 0.85,
   "800": 0.72,
   "900": 0.6,
-  "950": 0.5,
+  "950": 0.3,
 };
 
 const NEUTRAL_LIGHTNESS: Record<string, number> = {
@@ -107,36 +107,41 @@ function neutralScale(): Record<string, string> {
   return out;
 }
 
-/** Notion's light-mode text colours, the source of each hue family. */
-const NOTION = {
-  gray: "#787774",
-  brown: "#976d57",
-  orange: "#cc782f",
-  yellow: "#c29343",
-  green: "#548164",
-  blue: "#487ca5",
-  purple: "#8a67ab",
-  pink: "#b35488",
-  red: "#c4554d",
+/**
+ * The hue and peak chroma of each family, in OKLCH, balanced to the brand cobalt:
+ * vivid enough to sit beside it, but calmer, so the brand colour still leads.
+ * Blue shares the brand's hue, so info and links never look like two blues.
+ */
+const FAMILIES = {
+  red: { h: 25, c: 0.195 },
+  orange: { h: 52, c: 0.165 },
+  amber: { h: 68, c: 0.16 },
+  yellow: { h: 85, c: 0.145 },
+  green: { h: 155, c: 0.13 },
+  blue: { h: 264, c: 0.175 },
+  purple: { h: 304, c: 0.19 },
+  pink: { h: 352, c: 0.19 },
+  brown: { h: 50, c: 0.075 },
 } as const;
+
+const family = ({ h, c }: { h: number; c: number }) => hueScale(formatHex(clampChroma({ mode: "oklch", l: 0.62, c, h }, "oklch")));
 
 export function buildPalette() {
   return {
     brand: hueScale(BRAND_HEX, { anchorStep: "600" }),
     neutral: neutralScale(),
-    // Status and tag hues come from Notion's text colours. Only their hue and
-    // chroma are used: lightness comes from the shared steps above, which is what
-    // keeps every pair above the contrast thresholds.
-    green: hueScale(NOTION.green),
-    amber: hueScale("#d68a00"),
-    red: hueScale(NOTION.red),
-    gray: hueScale(NOTION.gray),
-    brown: hueScale(NOTION.brown),
-    orange: hueScale(NOTION.orange),
-    yellow: hueScale(NOTION.yellow),
-    blue: hueScale(NOTION.blue),
-    purple: hueScale(NOTION.purple),
-    pink: hueScale(NOTION.pink),
+    // Only hue and chroma differ between families: lightness comes from the shared
+    // steps above, which is what keeps every pair above the contrast thresholds.
+    green: family(FAMILIES.green),
+    amber: family(FAMILIES.amber),
+    red: family(FAMILIES.red),
+    gray: hueScale("#787774"),
+    brown: family(FAMILIES.brown),
+    orange: family(FAMILIES.orange),
+    yellow: family(FAMILIES.yellow),
+    blue: family(FAMILIES.blue),
+    purple: family(FAMILIES.purple),
+    pink: family(FAMILIES.pink),
   };
 }
 
