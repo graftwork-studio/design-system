@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronRightIcon } from "lucide-react";
 import type * as React from "react";
 import {
   Breadcrumb as BreadcrumbPrimitive,
@@ -15,7 +14,7 @@ import { cn } from "../lib/utils.js";
 /*
  * Adapted from shadcn/ui (aria-nova). Copyright (c) 2023 shadcn. MIT licence.
  *
- * Figma contract: Breadcrumb { aria-label }, BreadcrumbItem { href; children }
+ * Figma contract: Breadcrumb { aria-label }, BreadcrumbItem { href; icon; children }
  *
  *   <Breadcrumb>
  *     <BreadcrumbItem href="/">Home</BreadcrumbItem>
@@ -24,6 +23,10 @@ import { cn } from "../lib/utils.js";
  *   </Breadcrumb>
  *
  * The last item is the current page: it's not a link and has aria-current="page".
+ *
+ * Styled after Notion: plain text split by slashes, with a filled hover instead
+ * of an underline. These are navigation links, not links inside a sentence.
+ * Long names are cut short with an ellipsis.
  */
 
 export type BreadcrumbProps<T extends object> = Omit<BreadcrumbsProps<T>, "className" | "style"> & {
@@ -35,7 +38,7 @@ export type BreadcrumbProps<T extends object> = Omit<BreadcrumbsProps<T>, "class
 export function Breadcrumb<T extends object>({ "aria-label": label = "Breadcrumb", className, ...props }: BreadcrumbProps<T>) {
   return (
     <nav aria-label={label} data-slot="breadcrumb">
-      <Breadcrumbs className={cn("flex flex-wrap items-center gap-1.5 text-body text-text-secondary", className)} {...props} />
+      <Breadcrumbs className={cn("flex flex-wrap items-center text-body text-text-default", className)} {...props} />
     </nav>
   );
 }
@@ -43,25 +46,38 @@ export function Breadcrumb<T extends object>({ "aria-label": label = "Breadcrumb
 export type BreadcrumbItemProps = Omit<BreadcrumbPrimitiveProps, "className" | "style" | "children"> & {
   /** Where the crumb links to. Leave it out on the current page. */
   href?: LinkProps["href"];
+  /** A decorative icon before the name. */
+  icon?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 };
 
-export function BreadcrumbItem({ href, children, className, ...props }: BreadcrumbItemProps) {
+export function BreadcrumbItem({ href, icon, children, className, ...props }: BreadcrumbItemProps) {
   return (
-    <BreadcrumbPrimitive data-slot="breadcrumb-item" className={cn("group/crumb flex items-center gap-1.5", className)} {...props}>
+    <BreadcrumbPrimitive data-slot="breadcrumb-item" className={cn("group/crumb flex min-w-0 items-center", className)} {...props}>
       <Link
         href={href}
         className={cn(
-          "focus-ring rounded-sm py-1",
-          "data-[current]:font-medium data-[current]:text-text-default data-[current]:no-underline",
-          "not-data-[current]:text-text-link not-data-[current]:underline not-data-[current]:underline-offset-[0.25em]",
-          "not-data-[current]:hover:decoration-2",
+          "focus-ring flex min-h-6 min-w-6 items-center justify-center gap-1.25 rounded-md px-1.25 text-text-default no-underline",
+          "not-data-current:cursor-pointer not-data-current:hover:bg-action-ghost-bg-hover not-data-current:data-pressed:bg-action-ghost-bg-hover",
+          icon != null && "ps-0.75",
         )}
       >
-        {children}
+        {icon != null ? (
+          <span aria-hidden className="flex shrink-0 text-icon-strong [&_svg]:size-4.5">
+            {icon}
+          </span>
+        ) : null}
+        <span
+          title={typeof children === "string" ? children : undefined}
+          className="max-w-40 truncate group-last/crumb:max-w-60"
+        >
+          {children}
+        </span>
       </Link>
-      <ChevronRightIcon aria-hidden className="size-3.5 text-icon-default group-last/crumb:hidden" />
+      <span aria-hidden className="text-sm text-border-control select-none group-last/crumb:hidden">
+        /
+      </span>
     </BreadcrumbPrimitive>
   );
 }
