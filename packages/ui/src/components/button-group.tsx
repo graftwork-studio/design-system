@@ -69,7 +69,7 @@ export function ButtonGroupSeparator({ className, orientation = "vertical", ...p
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        "relative z-1 self-stretch bg-border-input",
+        "relative z-1 self-stretch bg-border-strong",
         filledDividers,
         orientation === "vertical" ? "h-auto w-px" : "h-px w-auto",
         className,

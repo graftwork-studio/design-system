@@ -453,7 +453,7 @@
       },
       "tertiary": {
         "$value": "{color.neutral.800}",
-        "$description": "The quietest text: shortcuts and group headings. Not on hover fills or surface.subtle; use text.secondary there.",
+        "$description": "The quietest text: placeholders, shortcuts and hints. Below 4.5:1 in light and dark by decision, so never use it for content people need.",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -462,7 +462,8 @@
               "{color.surface.raised}",
               "{color.surface.overlay}",
               "{color.sidebar.bg}",
-              "{color.field.bg}"
+              "{color.field.bg}",
+              "{color.menu.item.bg-hover}"
             ]
           }
         }
@@ -553,6 +554,22 @@
             "studio.graftwork": {
               "role": "decorative"
             }
+          }
+        }
+      },
+      "strong": {
+        "$value": "{color.neutral.950}",
+        "$description": "Outlines that identify a control on their own: checkboxes, radios, switches, selected toggles and drag handles.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "non-text",
+            "on": [
+              "{color.surface.default}",
+              "{color.surface.raised}",
+              "{color.surface.subtle}",
+              "{color.surface.overlay}",
+              "{color.sidebar.bg}"
+            ]
           }
         }
       },

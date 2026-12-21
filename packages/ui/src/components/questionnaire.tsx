@@ -283,7 +283,7 @@ export function QuestionnaireChoice({ value, isDisabled, className, children }: 
           <span
             aria-hidden
             className={cn(
-              "mt-0.5 flex size-4 shrink-0 items-center justify-center border border-border-input bg-surface-default text-text-on-primary",
+              "mt-0.5 flex size-4 shrink-0 items-center justify-center border border-border-strong bg-surface-default text-text-on-primary",
               isRadio ? "rounded-full" : "rounded-[4px]",
               "group-data-invalid/choice:border-border-input-invalid",
               "group-data-selected/choice:border-action-primary-bg group-data-selected/choice:bg-action-primary-bg",

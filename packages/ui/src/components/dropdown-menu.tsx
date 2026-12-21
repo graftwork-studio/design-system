@@ -132,7 +132,7 @@ export function DropdownMenuItem<T extends object>({
           ) : null}
           <span className="flex flex-1 items-center gap-2 truncate">{content}</span>
           {shortcut ? (
-            <Keyboard data-slot="dropdown-menu-shortcut" className="ms-auto ps-4 font-sans text-sm text-text-tertiary group-data-focused/item:text-text-secondary">
+            <Keyboard data-slot="dropdown-menu-shortcut" className="ms-auto ps-4 font-sans text-sm text-text-tertiary">
               {shortcut}
             </Keyboard>
           ) : null}
@@ -152,7 +152,7 @@ export type DropdownMenuSectionProps<T extends object> = Omit<MenuSectionProps<T
 export function DropdownMenuSection<T extends object>({ title, className, children, ...props }: DropdownMenuSectionProps<T>) {
   return (
     <MenuSection data-slot="dropdown-menu-section" className={className} {...props}>
-      {title ? <Header className="px-1.5 py-1 text-xs font-medium text-text-tertiary">{title}</Header> : null}
+      {title ? <Header className="px-1.5 py-1 text-xs font-medium text-text-secondary">{title}</Header> : null}
       {children as React.ReactNode}
     </MenuSection>
   );

@@ -267,7 +267,7 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<"butto
       onClick={toggleSidebar}
       title="Toggle sidebar"
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 cursor-col-resize transition-all ease-linear after:absolute after:inset-y-0 after:start-1/2 after:w-0.5 hover:after:bg-border-input sm:flex",
+        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 cursor-col-resize transition-all ease-linear after:absolute after:inset-y-0 after:start-1/2 after:w-0.5 hover:after:bg-border-strong sm:flex",
         "group-data-[side=left]/sidebar:-right-4 group-data-[side=right]/sidebar:left-0",
         className,
       )}
@@ -332,7 +332,7 @@ export function SidebarGroupLabel({ className, elementType: Element = "div", ...
     <Element
       data-slot="sidebar-group-label"
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-text-tertiary group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-text-secondary group-data-[collapsible=icon]/sidebar:hidden [&>svg]:size-4 [&>svg]:shrink-0",
         className,
       )}
       {...props}

@@ -27,7 +27,7 @@ export const selectionRow = [
 
 /** The box or circle itself. Focus is shown on the indicator, which is what the keyboard user is operating. */
 export const selectionIndicator = [
-  "flex shrink-0 items-center justify-center border border-border-input bg-surface-default text-text-on-primary",
+  "flex shrink-0 items-center justify-center border border-border-strong bg-surface-default text-text-on-primary",
   "transition-colors duration-(--gw-motion-duration-fast)",
   "group-data-focus-visible/selection:focus-ring-drawn group-data-invalid/selection:border-border-input-invalid",
 ].join(" ");

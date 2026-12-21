@@ -8,7 +8,7 @@
 import type { TransformedToken } from "style-dictionary/types";
 import { extensionOf, isSemantic, loadTheme, THEMES, type Role, type Theme } from "./load.ts";
 import { BRAND_HEX } from "./brand.ts";
-import { contrastRatio, THRESHOLDS } from "./ratio.ts";
+import { contrastRatio, requiredRatio, THRESHOLDS } from "./ratio.ts";
 
 export { BRAND_HEX, contrastRatio, THRESHOLDS };
 
@@ -71,7 +71,7 @@ export function checkTheme(theme: Theme, tokens: TransformedToken[]) {
       continue;
     }
 
-    const required = THRESHOLDS[role];
+    const required = requiredRatio(theme, name, role);
     for (const ref of on) {
       const refName = ref.replace(/^\{|\}$/g, "");
       const background = byPath.get(refName);

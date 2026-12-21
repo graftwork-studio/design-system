@@ -133,7 +133,7 @@ export type CommandGroupProps<T extends object> = Omit<MenuSectionProps<T>, "cla
 export function CommandGroup<T extends object>({ className, children, items, heading, ...props }: CommandGroupProps<T>) {
   return (
     <MenuSection data-slot="command-group" className={cn("overflow-hidden p-1", className)} {...props}>
-      {heading ? <Header className="px-2 py-1.5 text-xs font-medium text-text-tertiary">{heading}</Header> : null}
+      {heading ? <Header className="px-2 py-1.5 text-xs font-medium text-text-secondary">{heading}</Header> : null}
       <Collection items={items}>{children}</Collection>
     </MenuSection>
   );
@@ -169,5 +169,5 @@ export function CommandItem<T extends object>({ className, children, textValue, 
 }
 
 export function CommandShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="command-shortcut" className={cn("ms-auto text-xs tracking-widest text-text-tertiary group-data-focused/command-item:text-text-secondary", className)} {...props} />;
+  return <span data-slot="command-shortcut" className={cn("ms-auto text-xs tracking-widest text-text-tertiary", className)} {...props} />;
 }

@@ -54,7 +54,7 @@ The public API includes the exports of both packages, component props and their 
 
 The target is WCAG 2.2 AA, plus these rules:
 
-- **Contrast:** 4.5:1 for text, including placeholder and secondary text. 3:1 for large text and for non-text marks such as input borders, icons, chart marks and focus rings.
+- **Contrast:** 4.5:1 for text, including placeholder and secondary text. 3:1 for large text and for non-text marks such as input borders, icons, chart marks and focus rings. David accepted three exceptions in light and dark, to match Notion (21/12/2026): tertiary and placeholder text, and input borders. Body, secondary and label text stay at 4.5:1. They're listed in `EXCEPTIONS` in `packages/tokens/src/ratio.ts`. Don't add to them without asking him, and don't use `text.tertiary` for content people need. High contrast has no exceptions.
 - **Colour:** never the only way to show a state, error, status or selection. Add text, an icon, a shape or a pattern. Charts are the one exception, because their table view is the alternative. Chart controls, errors and empty states still follow the rule.
 - **Links:** underlined.
 - **Targets:** at least 24 × 24px, except links inside sentences.

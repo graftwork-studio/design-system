@@ -22,7 +22,7 @@ export const toggleVariants = cva(
     "focus-ring hit-area inline-flex shrink-0 cursor-pointer items-center justify-center gap-1",
     "rounded-lg border border-transparent font-medium whitespace-nowrap text-text-default select-none",
     "transition-colors duration-(--gw-motion-duration-fast)",
-    "hover:bg-action-ghost-bg-hover data-selected:bg-action-secondary-bg-hover data-selected:border-border-input",
+    "hover:bg-action-ghost-bg-hover data-selected:bg-action-secondary-bg-hover data-selected:border-border-strong",
     "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],

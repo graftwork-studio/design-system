@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { tokens } from "@graftwork/tokens";
+import { EXCEPTIONS } from "../../../packages/tokens/src/ratio.ts";
 
 type IndexEntry = { id: string; type: "story" | "docs"; title: string; name: string };
 
@@ -15,6 +17,27 @@ const THEMES = [
   { name: "high-contrast", colorScheme: "light", contrast: "more" },
 ] as const;
 const WIDTHS = [320, 768, 1280] as const;
+
+type Violation = Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"][number];
+
+/** Drops contrast failures caused only by a token with an accepted exception, down to that exception's own limit. */
+function withoutAcceptedContrast(violations: Violation[], theme: (typeof THEMES)[number]["name"]): Violation[] {
+  if (theme === "high-contrast") return violations;
+  const accepted = Object.entries(EXCEPTIONS).map(([name, minimum]) => ({
+    hex: tokens[theme][name as keyof (typeof tokens)[typeof theme]] as string,
+    minimum,
+  }));
+  return violations
+    .map((violation) => {
+      if (violation.id !== "color-contrast") return violation;
+      const nodes = violation.nodes.filter((node) => {
+        const data = node.any[0]?.data as { fgColor?: string; contrastRatio?: number } | undefined;
+        return !accepted.some(({ hex, minimum }) => data?.fgColor === hex && (data.contrastRatio ?? 0) >= minimum);
+      });
+      return { ...violation, nodes };
+    })
+    .filter((violation) => violation.nodes.length > 0);
+}
 
 async function openStory(page: Page, id: string, theme: (typeof THEMES)[number]) {
   // Match the OS preferences too, so a story that resets to "system" keeps the theme.
@@ -40,7 +63,8 @@ for (const story of stories) {
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
-      expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+      const violations = withoutAcceptedContrast(results.violations, theme.name);
+      expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
 
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });

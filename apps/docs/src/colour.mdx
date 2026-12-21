@@ -5,7 +5,7 @@ import * as ColourStories from "./stories/colour.stories";
 
 # Colour
 
-Graftwork's colours come from Notion's palette: warm greys in light mode, soft greys in dark, and Notion's blue as the one accent. Each Notion colour keeps its hue but is made darker or lighter where needed so that it passes contrast. Red is for destructive actions and errors; green, orange, red and blue are for status; and nine tag colours are for badges and labels. Everything else stays neutral.
+Graftwork's colours come from Notion's palette: warm greys in light mode, soft greys in dark, and Notion's blue as the one accent. Each Notion colour keeps its hue but is made darker or lighter where needed so that it passes contrast, apart from the exceptions below. Red is for destructive actions and errors; green, orange, red and blue are for status; and nine tag colours are for badges and labels. Everything else stays neutral.
 
 ## Code is the source of truth
 
@@ -13,7 +13,7 @@ The colours on this page are read from `@graftwork/tokens` when Storybook builds
 
 - **Tokens are edited only in the design-system repo.** Primitives are generated with `pnpm --filter "@graftwork/tokens" palette`; semantic tokens live in `packages/tokens/tokens/semantic/`.
 - **Figma mirrors the code.** Its variables (light, dark and high-contrast modes) are written from these tokens after each release. If Figma and this page disagree, this page is right and Figma needs updating.
-- **The build blocks bad contrast.** Every text token declares the backgrounds it sits on, and the build fails if any pair falls below 4.5:1 for text or 3:1 for icons, borders, focus rings and chart marks, in any theme.
+- **The build blocks bad contrast.** Every text token declares the backgrounds it sits on, and the build fails if any pair falls below 4.5:1 for text or 3:1 for icons, borders, focus rings and chart marks. In light and dark, tertiary and placeholder text and input borders use Notion's exact greys and are accepted exceptions with their own lower limits. High contrast has no exceptions.
 
 ## How to use colour in an app
 

@@ -109,7 +109,7 @@
           ],
           "hex": "#75726d"
         },
-        "$description": "Tertiary text: placeholders, shortcuts, group headings and text fixed inside fields. Notion's #a19e99, darkened to pass 4.5:1."
+        "$description": "Fixed text inside fields (prefixes, units). It carries content, so it stays at 4.5:1."
       },
       "light-input-aa": {
         "$value": {
@@ -121,7 +121,7 @@
           ],
           "hex": "#8e8b86"
         },
-        "$description": "Input borders. Notion's strongest neutral border; its field borders (#e6e5e3) are too faint for 3:1."
+        "$description": "Outlines that identify a control, such as checkboxes. Notion's strongest neutral border, 3:1 on every light surface."
       },
       "dark-background": {
         "$value": {
@@ -229,7 +229,7 @@
           ],
           "hex": "#8e8b86"
         },
-        "$description": "Tertiary text: placeholders, shortcuts, group headings and text fixed inside fields. The next step up from Notion's #7d7a75 that passes 4.5:1."
+        "$description": "Fixed text inside fields (prefixes, units). It carries content, so it stays at 4.5:1."
       },
       "dark-input-aa": {
         "$value": {
@@ -241,7 +241,7 @@
           ],
           "hex": "#777571"
         },
-        "$description": "Input borders. Close to Notion's warm grey, held at 3:1 on every surface."
+        "$description": "Outlines that identify a control, such as checkboxes. Close to Notion's warm grey, held at 3:1 on every surface."
       },
       "light-control-border": {
         "$value": {
@@ -253,7 +253,7 @@
           ],
           "hex": "#e6e5e3"
         },
-        "$description": "Outlines of controls such as secondary buttons. Also solid tracks and skeletons."
+        "$description": "Outlines of fields and secondary buttons. Also solid tracks and skeletons."
       },
       "light-text-medium": {
         "$value": {
@@ -277,7 +277,7 @@
           ],
           "hex": "#a19e99"
         },
-        "$description": "Notion's quietest readable text. 2.67:1 on white, so not used for text."
+        "$description": "Tertiary text: placeholders and shortcuts. 2.67:1 on white, an accepted exception to 4.5:1."
       },
       "light-icon": {
         "$value": {
@@ -349,7 +349,7 @@
           ],
           "hex": "#383836"
         },
-        "$description": "Edges and dividers of menus, popovers and dialogs."
+        "$description": "Edges and dividers of menus, popovers and dialogs, and field outlines."
       },
       "dark-text-medium": {
         "$value": {
@@ -373,7 +373,7 @@
           ],
           "hex": "#7d7a75"
         },
-        "$description": "Notion's quietest readable text. 4.11:1 on the page, so not used for text."
+        "$description": "Tertiary text: placeholders and shortcuts. 4.11:1 on the page, an accepted exception to 4.5:1."
       },
       "dark-icon-strong": {
         "$value": {

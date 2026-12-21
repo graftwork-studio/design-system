@@ -108,7 +108,8 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     body: (
       <>
         Use with <code>text-</code>, for example <code>text-text-default</code>. Each text token lists the backgrounds it may sit on,
-        and the build fails if any pair is below 4.5:1 in any theme. Links are always underlined as well as blue. The brand colour
+        and the build fails if any pair is below 4.5:1. Tertiary and placeholder text match Notion and are accepted
+        exceptions in light and dark, so don't use tertiary for content people need. Links are always underlined as well as blue. The brand colour
         itself is never text.
       </>
     ),
@@ -119,7 +120,9 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
       <>
         Use with <code>border-</code>, for example <code>border-border-default</code>. Default, control and status borders are decorative, so
         nothing may depend on seeing them. Control borders outline labelled controls such as secondary buttons and are a step
-        stronger than default. Overlay borders edge and divide menus, popovers and dialogs. Input borders identify a control, so they meet 3:1 against every surface.
+        stronger than default. Overlay borders edge and divide menus, popovers and dialogs. Strong borders identify a control on their own, such as a
+        checkbox, so they meet 3:1 against every surface. Input borders match Notion and are below 3:1 in light and dark; the
+        field's label and fill identify it too.
       </>
     ),
   },

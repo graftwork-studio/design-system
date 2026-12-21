@@ -116,7 +116,7 @@ export function DrawerContent({ side = "bottom", showCloseButton = true, classNa
                   setDistance(0);
                 }}
               >
-                <span className={cn("rounded-full bg-border-input", axis === "y" ? "h-1 w-10" : "h-10 w-1")} />
+                <span className={cn("rounded-full bg-border-strong", axis === "y" ? "h-1 w-10" : "h-10 w-1")} />
               </div>
               {typeof children === "function" ? children(renderProps) : children}
               {showCloseButton ? (

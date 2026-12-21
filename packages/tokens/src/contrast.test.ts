@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BRAND_HEX, checkTheme, contrastRatio, validateAll } from "./contrast.ts";
+import { EXCEPTIONS } from "./ratio.ts";
 import { loadTheme } from "./load.ts";
 
 describe("contrastRatio", () => {
@@ -28,11 +29,30 @@ describe("the validator", () => {
     const tokens = await loadTheme("light");
     const secondary = tokens.find((t) => t.path.join(".") === "color.text.secondary");
     if (!secondary) throw new Error("missing color.text.secondary");
-    secondary.$value = "#737373"; // shadcn muted-foreground: 4.35:1 on the subtle surface
+    secondary.$value = "#7d7a75"; // Notion's own secondary: 4.27:1 on white
 
     const { failures } = checkTheme("light", tokens);
     expect(failures.map((f) => f.token)).toContain("color.text.secondary");
     expect(failures[0]?.message).toMatch(/Needs 4.5:1 for text/);
+  });
+
+  it("holds every token to the full threshold in high contrast, exceptions included", async () => {
+    const tokens = await loadTheme("high-contrast");
+    const names = Object.keys(EXCEPTIONS);
+    for (const token of tokens) if (names.includes(token.path.join("."))) token.$value = "#a19e99";
+
+    const { failures } = checkTheme("high-contrast", tokens);
+    expect([...new Set(failures.map((f) => f.token))].sort()).toEqual([...names].sort());
+  });
+
+  it("fails a text token without an exception below 4.5:1", async () => {
+    const tokens = await loadTheme("light");
+    const addon = tokens.find((t) => t.path.join(".") === "color.text.addon");
+    if (!addon) throw new Error("missing color.text.addon");
+    addon.$value = "#7d7a75";
+
+    const { failures } = checkTheme("light", tokens);
+    expect(failures.some((f) => /Needs 4.5:1 for text/.test(f.message))).toBe(true);
   });
 
   it("fails a text token that uses the brand colour", async () => {

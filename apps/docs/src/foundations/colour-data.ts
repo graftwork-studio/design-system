@@ -14,7 +14,7 @@ import highContrast from "@graftwork/tokens/tokens/semantic/color.high-contrast.
 import light from "@graftwork/tokens/tokens/semantic/color.light.tokens.json" with { type: "json" };
 // Not exported by the package: the docs share the validator's own maths and brand colour.
 import { BRAND_HEX } from "../../../../packages/tokens/src/brand.ts";
-import { contrastRatio, type Role, THRESHOLDS } from "../../../../packages/tokens/src/ratio.ts";
+import { contrastRatio, requiredRatio, type Role, THRESHOLDS } from "../../../../packages/tokens/src/ratio.ts";
 
 export { BRAND_HEX, contrastRatio, THRESHOLDS, type Role, type Theme };
 
@@ -97,7 +97,7 @@ function semanticTokens(): SemanticToken[] {
       const meta = leaf.$extensions?.["studio.graftwork"] ?? {};
       const hex = tokens[theme][name];
       const role = meta.role;
-      const required = role && role !== "background" && role !== "decorative" ? THRESHOLDS[role] : undefined;
+      const required = role && role !== "background" && role !== "decorative" ? requiredRatio(theme, name, role) : undefined;
       const pairs: Pair[] =
         required === undefined
           ? []
