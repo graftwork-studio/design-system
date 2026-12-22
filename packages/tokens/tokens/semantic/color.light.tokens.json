@@ -302,7 +302,7 @@
       },
       "placeholder": {
         "$value": "{color.notion.light-text-tertiary}",
-        "$description": "Input placeholders. At least 4.5:1; never the only label.",
+        "$description": "Input placeholders. Below 4.5:1 in light and dark by decision; never the only label.",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -474,7 +474,7 @@
       "$description": "Light theme. border tokens.",
       "input": {
         "$value": "{color.notion.light-control-border}",
-        "$description": "Input, select and checkbox borders.",
+        "$description": "Text field and select borders. Below 3:1 in light and dark by decision; checkboxes, radios and switches use border.strong.",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
