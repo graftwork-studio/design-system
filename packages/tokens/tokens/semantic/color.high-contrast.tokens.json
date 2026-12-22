@@ -474,7 +474,7 @@
       "$description": "High-contrast theme (light base). border tokens.",
       "input": {
         "$value": "{color.neutral.950}",
-        "$description": "Input, select and checkbox borders.",
+        "$description": "Text field and select borders. At least 3:1; checkboxes, radios and switches use border.strong.",
         "$extensions": {
           "studio.graftwork": {
             "role": "non-text",
