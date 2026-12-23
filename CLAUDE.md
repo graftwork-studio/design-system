@@ -62,7 +62,7 @@ The target is WCAG 2.2 AA, plus these rules:
 - **Keyboard:** everything that works with a pointer works from the keyboard, and a story's play function proves it.
 - **Overlays:** trap focus while open and return it on close.
 - **Forms:** visible labels, never placeholder-only. Errors are text, linked to their field.
-- **Toasts:** announced as status messages. A toast with an action stays until dismissed.
+- **Toasts:** announced as status messages. Every toast goes after 8 seconds, with no exceptions for errors or actions, and pauses while hovered or focused (David, 23/12/2026). Don't put the only way to do something in a toast.
 - **Motion:** durations are tokens. Under reduced motion only opacity fades remain.
 - **Text:** sizes in `rem`, no justified text.
 - **Reflow:** works from 320px wide with no horizontal scrolling.

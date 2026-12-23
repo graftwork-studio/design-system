@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
-import type * as React from "react";
+import * as React from "react";
 import {
   Button as ButtonPrimitive,
   Text,
@@ -25,8 +25,8 @@ import { cn } from "../lib/utils.js";
  * Render <Toaster /> once, near the root of the app, then call
  * toast({ title: "Saved" }) from anywhere. Toasts are announced to screen
  * readers, sit in a landmark you can reach with F6, and pause while hovered or
- * focused. Errors and toasts with an action stay until dismissed; the rest go
- * after 8 seconds. Don't put the only way to do something in a toast.
+ * focused. Every toast goes after 8 seconds, including errors and toasts with an
+ * action. Don't put the only way to do something in a toast.
  */
 
 export type ToastVariant = "info" | "success" | "warning" | "error";
@@ -36,21 +36,23 @@ export type ToastContent = {
   description?: string;
   /** Sets the icon and title colour. Defaults to info. */
   variant?: ToastVariant;
-  /** A Button shown at the end, e.g. "Undo". A toast with an action stays until dismissed. */
+  /** A Button shown at the end, e.g. "Undo". Close the toast when it's pressed, with toastQueue.close(key). */
   action?: React.ReactNode;
 };
 
 /** The app-wide queue <Toaster /> shows. */
 export const toastQueue = new ToastQueue<ToastContent>({ maxVisibleToasts: 3 });
 
-/**
- * Shows a toast. Returns its key, for toastQueue.close(key).
- * timeout is in milliseconds; errors default to staying until dismissed.
- * A toast with an action always stays until dismissed, so it can be acted on.
- */
-export function toast(content: ToastContent, options: { timeout?: number } = {}) {
-  const timeout = content.action != null ? undefined : (options.timeout ?? (content.variant === "error" ? undefined : 8000));
-  return toastQueue.add(content, { timeout });
+const TIMEOUT = 8000;
+
+export type ToastOptions = {
+  /** @deprecated Every toast goes after 8 seconds. This will be removed in the next major version. */
+  timeout?: number;
+};
+
+/** Shows a toast for 8 seconds, pausing while it's hovered or focused. Returns its key, for toastQueue.close(key). */
+export function toast(content: ToastContent, options: ToastOptions = {}) {
+  return toastQueue.add(content, { timeout: options.timeout ?? TIMEOUT });
 }
 
 // Same icons and text colours as Alert, so the two read as one family.
@@ -67,7 +69,21 @@ export type ToasterProps = {
   className?: string;
 };
 
+const subscribe = (onChange: () => void) => {
+  const unsubscribe = toastQueue.subscribe(onChange);
+  return () => void unsubscribe();
+};
+
 export function Toaster({ "aria-label": label = "Notifications", className }: ToasterProps) {
+  // Mount the region with its first toast and unmount it with its last. React Aria doesn't register
+  // a region that mounts empty as a landmark, so F6 couldn't reach it.
+  const hasToasts = React.useSyncExternalStore(
+    subscribe,
+    () => toastQueue.visibleToasts.length > 0,
+    () => false,
+  );
+  if (!hasToasts) return null;
+
   return (
     <ToastRegion
       queue={toastQueue}

@@ -196,7 +196,7 @@ export {
   themeScript,
 } from "./components/theme-toggle.js";
 export { Textarea, type TextareaProps } from "./components/textarea.js";
-export { type ToastContent, Toaster, type ToasterProps, type ToastVariant, toast, toastQueue } from "./components/toast.js";
+export { type ToastContent, Toaster, type ToasterProps, type ToastOptions, type ToastVariant, toast, toastQueue } from "./components/toast.js";
 export { Toggle, type ToggleProps, type ToggleVariant, toggleVariants } from "./components/toggle.js";
 export { Tooltip, TooltipContent, type TooltipContentProps } from "./components/tooltip.js";
 export {
