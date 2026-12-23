@@ -1,5 +1,11 @@
 # @graftwork/tokens
 
+## 2.19.0
+
+### Patch Changes
+
+- [#180](https://github.com/graftwork-studio/design-system/pull/180) [`1c0f8af`](https://github.com/graftwork-studio/design-system/commit/1c0f8af08dd986f8973f4de567691f2ad0d65a3e) Thanks [@david-kenny](https://github.com/david-kenny)! - Correct the descriptions of `text.placeholder` and `border.input`. They now say that both sit below the usual contrast level in light and dark by decision, and that checkboxes, radios and switches use `border.strong`. No values change.
+
 ## 2.18.0
 
 ### Minor Changes

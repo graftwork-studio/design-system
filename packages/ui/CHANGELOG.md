@@ -1,5 +1,18 @@
 # @graftwork/ui
 
+## 2.19.0
+
+### Minor Changes
+
+- [#182](https://github.com/graftwork-studio/design-system/pull/182) [`dda4116`](https://github.com/graftwork-studio/design-system/commit/dda4116371f451e607c4c3554a75dcfaf7538ce8) Thanks [@david-kenny](https://github.com/david-kenny)! - Breadcrumbs can open a menu of nearby pages, like Notion's. Pass a `DropdownMenuContent` to `BreadcrumbItem`'s new `menu` prop. The menu opens on hover, on keyboard focus, with the down arrow, or with a long press on touch screens. Breadcrumbs without a `menu` don't change.
+  
+  Links in `DropdownMenu`, `ContextMenu` and `Menubar` no longer have an underline, so they look like the other items.
+
+### Patch Changes
+
+- Updated dependencies [[`1c0f8af`](https://github.com/graftwork-studio/design-system/commit/1c0f8af08dd986f8973f4de567691f2ad0d65a3e)]:
+  - @graftwork/tokens@2.19.0
+
 ## 2.18.0
 
 ### Minor Changes
