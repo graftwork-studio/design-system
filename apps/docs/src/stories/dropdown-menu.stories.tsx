@@ -147,3 +147,25 @@ export const NestedAtEdge: Story = {
     });
   },
 };
+
+/** Items with an `href` are links. They look like any other item, with no underline. */
+export const Links: Story = {
+  render: () => (
+    <div className="min-h-48">
+      <DropdownMenu defaultOpen>
+        <Button variant="secondary">Go to</Button>
+        <DropdownMenuContent aria-label="Go to">
+          <DropdownMenuItem href="#people">People</DropdownMenuItem>
+          <DropdownMenuItem href="#reports">Reports</DropdownMenuItem>
+          <DropdownMenuItem href="#settings">Settings</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  ),
+  play: async () => {
+    const menu = await screen.findByRole("menu", { name: "Go to" });
+    const people = within(menu).getByRole("menuitem", { name: "People" });
+    await expect(people).toHaveAttribute("href", "#people");
+    await expect(getComputedStyle(people).textDecorationLine).toBe("none");
+  },
+};

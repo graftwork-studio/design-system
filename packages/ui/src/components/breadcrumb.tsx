@@ -1,20 +1,24 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import {
   Breadcrumb as BreadcrumbPrimitive,
   type BreadcrumbProps as BreadcrumbPrimitiveProps,
   Breadcrumbs,
   type BreadcrumbsProps,
+  Button,
   Link,
   type LinkProps,
+  MenuContext,
+  PopoverContext,
+  PreviewTrigger,
 } from "react-aria-components";
 import { cn } from "../lib/utils.js";
 
 /*
  * Adapted from shadcn/ui (aria-nova). Copyright (c) 2023 shadcn. MIT licence.
  *
- * Figma contract: Breadcrumb { aria-label }, BreadcrumbItem { href; icon; children }
+ * Figma contract: Breadcrumb { aria-label }, BreadcrumbItem { href; icon; menu; children }
  *
  *   <Breadcrumb>
  *     <BreadcrumbItem href="/">Home</BreadcrumbItem>
@@ -27,7 +31,27 @@ import { cn } from "../lib/utils.js";
  * Styled after Notion: plain text split by slashes, with a filled hover instead
  * of an underline. These are navigation links, not links inside a sentence.
  * Long names are cut short with an ellipsis.
+ *
+ * Also after Notion, a crumb can open a menu of nearby pages:
+ *
+ *   <BreadcrumbItem
+ *     href="/projects"
+ *     menu={
+ *       <DropdownMenuContent aria-label="Pages beside Projects">
+ *         <DropdownMenuItem href="/reports">Reports</DropdownMenuItem>
+ *       </DropdownMenuContent>
+ *     }
+ *   >
+ *     Projects
+ *   </BreadcrumbItem>
+ *
+ * The menu opens on hover, on keyboard focus after the same short wait, or at once with the
+ * down arrow, which also moves into it. A crumb with an href is still a link, so on touch
+ * screens its menu opens with a long press. A crumb without one is a button, so a tap opens it.
  */
+
+/** How long the pointer or keyboard focus rests on a crumb before its menu opens, so passing over the trail doesn't open menus. */
+const MENU_DELAY = 300;
 
 export type BreadcrumbProps<T extends object> = Omit<BreadcrumbsProps<T>, "className" | "style"> & {
   /** Names the navigation landmark. Defaults to "Breadcrumb". */
@@ -48,36 +72,137 @@ export type BreadcrumbItemProps = Omit<BreadcrumbPrimitiveProps, "className" | "
   href?: LinkProps["href"];
   /** A decorative icon before the name. */
   icon?: React.ReactNode;
+  /** Pages to jump to from this crumb, such as its siblings: a DropdownMenuContent with DropdownMenuItems that have an `href`. */
+  menu?: React.ReactElement;
   children: React.ReactNode;
   className?: string;
 };
 
-export function BreadcrumbItem({ href, icon, children, className, ...props }: BreadcrumbItemProps) {
+export function BreadcrumbItem({ href, icon, menu, children, className, ...props }: BreadcrumbItemProps) {
+  const crumbClassName = cn(
+    "focus-ring flex min-h-6 min-w-6 items-center justify-center gap-1.25 rounded-md px-1.25 text-text-default no-underline",
+    icon != null && "ps-0.75",
+  );
+  const content = (
+    <>
+      {icon != null ? (
+        <span aria-hidden className="flex shrink-0 text-icon-strong [&_svg]:size-4.5">
+          {icon}
+        </span>
+      ) : null}
+      <span title={typeof children === "string" ? children : undefined} className="max-w-40 truncate group-last/crumb:max-w-60">
+        {children}
+      </span>
+    </>
+  );
   return (
     <BreadcrumbPrimitive data-slot="breadcrumb-item" className={cn("group/crumb flex min-w-0 items-center", className)} {...props}>
-      <Link
-        href={href}
-        className={cn(
-          "focus-ring flex min-h-6 min-w-6 items-center justify-center gap-1.25 rounded-md px-1.25 text-text-default no-underline",
-          "not-data-current:cursor-pointer not-data-current:hover:bg-action-ghost-bg-hover not-data-current:data-pressed:bg-action-ghost-bg-hover",
-          icon != null && "ps-0.75",
-        )}
-      >
-        {icon != null ? (
-          <span aria-hidden className="flex shrink-0 text-icon-strong [&_svg]:size-4.5">
-            {icon}
+      {({ isCurrent }) => (
+        <>
+          {menu ? (
+            <CrumbWithMenu href={isCurrent ? undefined : href} isCurrent={isCurrent} menu={menu} className={crumbClassName}>
+              {content}
+            </CrumbWithMenu>
+          ) : (
+            <Link
+              href={href}
+              className={cn(
+                crumbClassName,
+                "not-data-current:cursor-pointer not-data-current:hover:bg-action-ghost-bg-hover not-data-current:data-pressed:bg-action-ghost-bg-hover",
+              )}
+            >
+              {content}
+            </Link>
+          )}
+          <span aria-hidden className="text-sm text-border-control select-none group-last/crumb:hidden">
+            /
           </span>
-        ) : null}
-        <span
-          title={typeof children === "string" ? children : undefined}
-          className="max-w-40 truncate group-last/crumb:max-w-60"
-        >
-          {children}
-        </span>
-      </Link>
-      <span aria-hidden className="text-sm text-border-control select-none group-last/crumb:hidden">
-        /
-      </span>
+        </>
+      )}
     </BreadcrumbPrimitive>
   );
+}
+
+type CrumbWithMenuProps = {
+  href?: LinkProps["href"];
+  isCurrent: boolean;
+  menu: React.ReactElement;
+  className: string;
+  children: React.ReactNode;
+};
+
+function CrumbWithMenu({ href, isCurrent, menu, className, children }: CrumbWithMenuProps) {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [focusOnOpen, setFocusOnOpen] = React.useState(false);
+  const menuRef = React.useRef<HTMLDivElement>(null);
+
+  // Following the crumb's own link closes its menu and stops a pending hover from opening it.
+  const followedLink = React.useRef(false);
+  const resetFollowedLink = () => {
+    followedLink.current = false;
+  };
+
+  const onOpenChange = (open: boolean) => {
+    if (open && followedLink.current) return;
+    setIsOpen(open);
+    if (!open) setFocusOnOpen(false);
+  };
+
+  const trigger = {
+    className: cn(
+      className,
+      "cursor-pointer hover:bg-action-ghost-bg-hover data-pressed:bg-action-ghost-bg-hover",
+      // Stays filled while its menu is open, to show which crumb the menu belongs to.
+      isOpen && "bg-action-ghost-bg-hover",
+    ),
+    onKeyDown: (event: { key: string; preventDefault: () => void; continuePropagation: () => void }) => {
+      if (event.key !== "ArrowDown") {
+        event.continuePropagation();
+        return;
+      }
+      event.preventDefault();
+      if (isOpen) {
+        menuRef.current?.querySelector<HTMLElement>("[role^=menuitem]:not([aria-disabled=true])")?.focus();
+      } else {
+        setFocusOnOpen(true);
+        setIsOpen(true);
+      }
+    },
+  };
+
+  return (
+    <PreviewTrigger isOpen={isOpen} onOpenChange={onOpenChange} delay={MENU_DELAY}>
+      {href != null ? (
+        <Link
+          href={href}
+          onPress={() => {
+            followedLink.current = true;
+            onOpenChange(false);
+          }}
+          onHoverEnd={resetFollowedLink}
+          onBlur={resetFollowedLink}
+          {...trigger}
+        >
+          {children}
+        </Link>
+      ) : (
+        <Button aria-current={isCurrent ? "page" : undefined} onPress={() => setIsOpen(true)} {...trigger}>
+          {children}
+        </Button>
+      )}
+      <MenuContext.Provider value={{ ref: menuRef, autoFocus: focusOnOpen ? "first" : undefined, onClose: () => onOpenChange(false) }}>
+        <CrumbMenu>{menu}</CrumbMenu>
+      </MenuContext.Provider>
+    </PreviewTrigger>
+  );
+}
+
+/**
+ * When the pointer moves straight from one crumb's menu to another's, React Aria skips the fade. Its popover
+ * then never finishes closing (react-aria-components 1.23), and an invisible copy that can still take focus comes
+ * back later. Always fading avoids that.
+ */
+function CrumbMenu({ children }: { children: React.ReactElement }) {
+  const popover = React.useContext(PopoverContext);
+  return <PopoverContext.Provider value={{ ...popover, shouldSkipAnimation: false }}>{children}</PopoverContext.Provider>;
 }
