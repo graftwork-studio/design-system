@@ -58,7 +58,8 @@ export type DropdownMenuContentProps<T extends object> = Omit<MenuProps<T>, "cla
 };
 
 export function DropdownMenuContent<T extends object>({ placement, className, ...props }: DropdownMenuContentProps<T>) {
-  const isSubmenu = useSlottedContext(PopoverContext)?.trigger === "SubmenuTrigger";
+  const trigger = useSlottedContext(PopoverContext)?.trigger;
+  const isSubmenu = trigger === "SubmenuTrigger";
   const ref = useRef<HTMLElement>(null);
   const [noRoomBeside, setNoRoomBeside] = useState(false);
 
@@ -79,6 +80,8 @@ export function DropdownMenuContent<T extends object>({ placement, className, ..
     <PopoverPrimitive
       ref={ref}
       data-slot="dropdown-menu-popover"
+      // Opened from a breadcrumb, React Aria makes the popover a dialog, which needs its own name.
+      aria-label={trigger === "PreviewTrigger" ? props["aria-label"] : undefined}
       placement={placement ?? (beside ? "end top" : "bottom start")}
       // Beside its item, a nested menu clears the parent menu: the item sits 5px inside the
       // parent's edge (4px padding plus 1px border), so a 9px offset leaves the usual 4px gap,
@@ -93,7 +96,7 @@ export function DropdownMenuContent<T extends object>({ placement, className, ..
 }
 
 const item = [
-  "group/item flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-body text-text-default outline-none",
+  "group/item flex cursor-pointer items-center gap-1.5 rounded-md px-1.5 py-1 text-body text-text-default no-underline outline-none",
   "data-focused:bg-menu-item-bg-hover",
   "data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50",
