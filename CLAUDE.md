@@ -46,7 +46,7 @@ The public API includes the exports of both packages, component props and their 
 - Built on shadcn/ui with React Aria. Keep shadcn/ui's copyright notice.
 - Component and prop names match Figma. The naming contract is in `apps/docs/src/introduction.mdx`, and the Figma tables in `CLAUDE.md` in `app-template` and `test-app` copy it. Change all three together.
 - Load fonts only through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`. Never copy font files into the packages or load fonts from Google's servers.
-- Before opening a pull request that changes how a component looks, show David a before-and-after image and wait for his approval.
+- When David asks for a change to an existing component, show him a before and after of every affected part of the system, and wait for his approval, before committing anything.
 - Put a batch of polish fixes in one pull request, not one per component. Each pull request re-renders every snapshot and the queue merges one at a time.
 - Follow "Adding a component" in `README.md`, including the extra steps for charts.
 
@@ -77,4 +77,5 @@ The target is WCAG 2.2 AA, plus these rules:
 - Fix each blocking finding, or tell David why you disagree and let him decide. If the review didn't run, say so and ask him.
 - Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
 - Never merge **Version Packages**. Merging it releases, and only David does that. Queue it last: if another pull request merges while it's queued, the release workflow fails to update it (harmless, but the changes wait for the next release).
+- Before closing a thread, check that the documentation and processes are up to date, and tell David the check has run, even if nothing needed changing.
 - Whenever you mention a pull request to David, put the direct GitHub link to that pull request in the same message (for example `https://github.com/graftwork-studio/design-system/pull/162`). Never give only a number or a link to the pull request list.
