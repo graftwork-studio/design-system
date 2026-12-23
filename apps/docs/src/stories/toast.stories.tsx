@@ -28,7 +28,23 @@ export const Default: Story = {
     </>
   ),
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Save report" }));
+    // F6 reaches a toast from anywhere on the page, and focus pauses its timer, so it can't go while you're using it.
+    const save = within(canvasElement).getByRole("button", { name: "Save report" });
+    save.focus();
+    toastQueue.add({ title: "Project archived", action: <Button size="sm" variant="secondary">Undo</Button> }, { timeout: 1000 });
+    const undo = await screen.findByRole("button", { name: "Undo" });
+    await userEvent.keyboard("{F6}");
+    await expect(screen.getByRole("region", { name: /Notifications/ })).toHaveFocus();
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(undo).toHaveFocus();
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await expect(undo).toBeInTheDocument();
+    // Once focus leaves, the rest of the time runs out.
+    undo.blur();
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull(), { timeout: 3000 });
+
+    await userEvent.click(save);
     const region = await screen.findByRole("region", { name: /Notifications/ });
     const alert = await within(region).findByRole("alertdialog");
     await expect(alert).toHaveTextContent("Report saved");
@@ -38,16 +54,21 @@ export const Default: Story = {
   },
 };
 
-/** Every variant, shown at once so the visual tests capture them. Icons and title colours match Alert. */
+/*
+ * The stories below add toasts to the queue directly, which sets no timer, so the
+ * visual tests can capture them. In an app, use toast().
+ */
+
+/** Every variant, shown at once. Icons and title colours match Alert. */
 export const Variants: Story = {
   decorators: [(Story) => <div className="min-h-dvh"><Story /></div>],
   parameters: { layout: "fullscreen" },
   render: function Render() {
     useEffect(() => {
       toastQueue.clear();
-      toast({ title: "New version available", description: "Reload to get the latest features.", variant: "info" }, { timeout: 0 });
-      toast({ title: "Report saved", description: "Everyone in your team can see it.", variant: "success" }, { timeout: 0 });
-      toast({ title: "Usage at 90%", description: "You're close to your monthly limit.", variant: "warning" }, { timeout: 0 });
+      toastQueue.add({ title: "New version available", description: "Reload to get the latest features.", variant: "info" });
+      toastQueue.add({ title: "Report saved", description: "Everyone in your team can see it.", variant: "success" });
+      toastQueue.add({ title: "Usage at 90%", description: "You're close to your monthly limit.", variant: "warning" });
     }, []);
     return <Toaster />;
   },
@@ -60,21 +81,21 @@ export const ErrorAndTitleOnly: Story = {
   render: function Render() {
     useEffect(() => {
       toastQueue.clear();
-      toast({ title: "Saved", variant: "success" }, { timeout: 0 });
-      toast({ title: "Sync failed", description: "We couldn't reach the server. Try again.", variant: "error" });
+      toastQueue.add({ title: "Saved", variant: "success" });
+      toastQueue.add({ title: "Sync failed", description: "We couldn't reach the server. Try again.", variant: "error" });
     }, []);
     return <Toaster />;
   },
 };
 
-/** A toast with an action stays until it's dismissed, so there's time to use it. */
+/** A toast with an action goes after 8 seconds like any other, and pauses while it's hovered or focused. */
 export const WithAction: Story = {
   decorators: [(Story) => <div className="min-h-dvh"><Story /></div>],
   parameters: { layout: "fullscreen" },
   render: function Render() {
     useEffect(() => {
       toastQueue.clear();
-      const key = toast({
+      const key = toastQueue.add({
         title: "Project archived",
         description: "It's hidden from your dashboard.",
         variant: "info",
