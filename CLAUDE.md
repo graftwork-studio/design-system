@@ -56,7 +56,7 @@ The target is WCAG 2.2 AA, plus these rules:
 
 - **Contrast:** 4.5:1 for text, including placeholder and secondary text. 3:1 for large text and for non-text marks such as input borders, icons, chart marks and focus rings. David accepted three exceptions in light and dark, to match Notion (21/12/2026): tertiary and placeholder text, and input borders. Body, secondary and label text stay at 4.5:1. They're listed in `EXCEPTIONS` in `packages/tokens/src/ratio.ts`. Don't add to them without asking him, and don't use `text.tertiary` for content people need. High contrast has no exceptions.
 - **Colour:** never the only way to show a state, error, status or selection. Add text, an icon, a shape or a pattern. Charts are the one exception, because their table view is the alternative. Chart controls, errors and empty states still follow the rule.
-- **Links:** underlined, except breadcrumbs. Breadcrumbs match Notion: plain text with a filled hover (David, 21/12/2026).
+- **Links:** underlined, except in breadcrumbs and menus. Breadcrumbs match Notion: plain text with a filled hover (David, 21/12/2026). Links in DropdownMenu, ContextMenu and Menubar look like the other items (David, 23/12/2026).
 - **Targets:** at least 24 × 24px, except links inside sentences.
 - **Focus:** a 2px ring with a 2px offset on `:focus-visible`, at least 3:1 against every surface. Never remove an outline without a replacement. Sticky headers and footers never cover the focused element.
 - **Keyboard:** everything that works with a pointer works from the keyboard, and a story's play function proves it.
