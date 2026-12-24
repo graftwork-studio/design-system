@@ -160,6 +160,7 @@ export type NavigationMenuLinkProps = Omit<LinkProps, "className" | "style"> & {
 
 export function NavigationMenuLink({ isActive = false, className, ...props }: NavigationMenuLinkProps) {
   const root = React.useContext(RootContext);
+  const item = React.useContext(ItemContext);
   return (
     <LinkPrimitive
       data-slot="navigation-menu-link"
@@ -169,7 +170,11 @@ export function NavigationMenuLink({ isActive = false, className, ...props }: Na
         "focus-ring flex cursor-pointer flex-col gap-0.5 rounded-md px-2 py-1.5 text-sm text-text-default no-underline hover:bg-menu-item-bg-hover data-[active=true]:bg-menu-item-bg-hover",
         className,
       )}
-      onPress={() => root?.setOpenId(null)}
+      onPress={(event) => {
+        // The panel closes with focus inside it, so hand focus back to its button first.
+        if (item && event.target.closest("[data-slot=navigation-menu-content]")) item.triggerRef.current?.focus();
+        root?.setOpenId(null);
+      }}
       {...props}
     />
   );

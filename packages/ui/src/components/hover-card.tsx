@@ -10,7 +10,7 @@ import {
   type PreviewTriggerProps,
 } from "react-aria-components";
 import { cn } from "../lib/utils.js";
-import { floatingPanel } from "./popover.js";
+import { AlwaysFade, floatingPanel } from "./popover.js";
 
 /*
  * Adapted from shadcn/ui (aria-nova). Copyright (c) 2023 shadcn. MIT licence.
@@ -38,12 +38,14 @@ export type HoverCardContentProps = Omit<PopoverProps, "className" | "style" | "
 
 export function HoverCardContent({ className, placement = "bottom", offset = 4, ...props }: HoverCardContentProps) {
   return (
-    <PopoverPrimitive
-      data-slot="hover-card-content"
-      placement={placement}
-      offset={offset}
-      className={cn(floatingPanel, "w-64 max-w-[calc(100vw-2rem)] p-2.5 text-sm", className)}
-      {...props}
-    />
+    <AlwaysFade>
+      <PopoverPrimitive
+        data-slot="hover-card-content"
+        placement={placement}
+        offset={offset}
+        className={cn(floatingPanel, "w-64 max-w-[calc(100vw-2rem)] p-2.5 text-sm", className)}
+        {...props}
+      />
+    </AlwaysFade>
   );
 }

@@ -21,5 +21,13 @@ export const Default: Story = {
     await waitFor(() => expect(item).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    // The area is a button, so Enter and Space open the menu too.
+    for (const key of ["{Enter}", " "]) {
+      await waitFor(() => expect(trigger).toHaveFocus());
+      await userEvent.keyboard(key);
+      await expect(await screen.findByRole("menu")).toBeInTheDocument();
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    }
   },
 };

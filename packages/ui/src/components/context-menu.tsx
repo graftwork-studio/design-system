@@ -10,7 +10,7 @@ import { DropdownMenuContent, DropdownMenuItem, DropdownMenuSection, DropdownMen
  *
  * Figma contract: see the naming contract in apps/docs/src/introduction.mdx.
  *
- * Opens on right-click, long press, or the keyboard's menu key (Shift + F10).
+ * Opens on right-click, long press, Enter, Space, or the keyboard's menu key (Shift + F10).
  * Many people never discover these, so offer the same actions somewhere visible too.
  */
 
@@ -33,6 +33,15 @@ export function ContextMenuTrigger({ className, ...props }: ContextMenuTriggerPr
         data-slot="context-menu-trigger"
         className={cn("focus-ring rounded-lg select-none", className)}
         {...props}
+        onKeyDown={(event) => {
+          props.onKeyDown?.(event);
+          if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
+          event.preventDefault();
+          const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.dispatchEvent(
+            new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: left + width / 2, clientY: top + height / 2 }),
+          );
+        }}
       />
     </Pressable>
   );

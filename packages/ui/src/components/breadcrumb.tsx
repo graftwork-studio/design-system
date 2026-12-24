@@ -10,10 +10,10 @@ import {
   Link,
   type LinkProps,
   MenuContext,
-  PopoverContext,
   PreviewTrigger,
 } from "react-aria-components";
 import { cn } from "../lib/utils.js";
+import { AlwaysFade } from "./popover.js";
 
 /*
  * Adapted from shadcn/ui (aria-nova). Copyright (c) 2023 shadcn. MIT licence.
@@ -191,18 +191,8 @@ function CrumbWithMenu({ href, isCurrent, menu, className, children }: CrumbWith
         </Button>
       )}
       <MenuContext.Provider value={{ ref: menuRef, autoFocus: focusOnOpen ? "first" : undefined, onClose: () => onOpenChange(false) }}>
-        <CrumbMenu>{menu}</CrumbMenu>
+        <AlwaysFade>{menu}</AlwaysFade>
       </MenuContext.Provider>
     </PreviewTrigger>
   );
-}
-
-/**
- * When the pointer moves straight from one crumb's menu to another's, React Aria skips the fade. Its popover
- * then never finishes closing (react-aria-components 1.23), and an invisible copy that can still take focus comes
- * back later. Always fading avoids that.
- */
-function CrumbMenu({ children }: { children: React.ReactElement }) {
-  const popover = React.useContext(PopoverContext);
-  return <PopoverContext.Provider value={{ ...popover, shouldSkipAnimation: false }}>{children}</PopoverContext.Provider>;
 }
