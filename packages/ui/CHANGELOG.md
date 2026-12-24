@@ -1,5 +1,30 @@
 # @graftwork/ui
 
+## 2.22.0
+
+### Minor Changes
+
+- [#191](https://github.com/graftwork-studio/design-system/pull/191) [`d12a343`](https://github.com/graftwork-studio/design-system/commit/d12a34316f1c9cead2534b7f08e5634c0703a912) Thanks [@david-kenny](https://github.com/david-kenny)! - Item has an `isCurrent` prop, for a list beside a detail panel. The current item gets a blue tint (the new `item.bg-current` token), a blue, heavier title, a part-filled icon and `aria-current`. Kbd has an `on-primary` variant for keys inside a primary button: the key has no box, and Enter and Command show as symbols that screen readers still read as words.
+
+- [#193](https://github.com/graftwork-studio/design-system/pull/193) [`1f32f6a`](https://github.com/graftwork-studio/design-system/commit/1f32f6ad07235580eddf68714f513f2d08267b28) Thanks [@david-kenny](https://github.com/david-kenny)! - Tables have a new look. Rows sit in rounded blocks on a grey panel, instead of inside a border, and comfortable rows are slightly taller. Links in a table keep the text colour around them and stay underlined. This applies to Table, DataTable and the table view of every chart.
+  
+  Add ComparisonTable, which shows the same details at two points in time. It sets its own column widths, so every comparison lines up across cards and screens. `changed` adds a "Changed" badge to a row.
+  
+  Table and DataTable also gain three options.
+  
+  - `width` on TableColumn and DataTable columns fixes a column's width.
+  - TableGroupRow, and `groupBy` on DataTable, add headings above groups of rows.
+  - `tone` on TableRow, and `getRowTone` on DataTable, fill a row with a status colour.
+  
+  The focus ring is now checked for contrast on status backgrounds.
+  
+  Add the colour token `table.border`, the edge of the panel. It matches the panel in light and dark, and shows as a line in high contrast.
+
+### Patch Changes
+
+- Updated dependencies [[`d12a343`](https://github.com/graftwork-studio/design-system/commit/d12a34316f1c9cead2534b7f08e5634c0703a912), [`1f32f6a`](https://github.com/graftwork-studio/design-system/commit/1f32f6ad07235580eddf68714f513f2d08267b28)]:
+  - @graftwork/tokens@2.22.0
+
 ## 2.21.0
 
 ### Minor Changes
