@@ -106,6 +106,7 @@ import {
   TableBody,
   TableCell,
   TableColumn,
+  TableGroupRow,
   TableHeader,
   TableRow,
   TabList,
@@ -238,6 +239,7 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
+  ComparisonTable,
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
@@ -1014,6 +1016,22 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
   },
   { name: "Command", render: () => <CommandExample /> },
   {
+    name: "ComparisonTable",
+    wide: true,
+    render: () => (
+      <ComparisonTable
+        aria-label="Example account details"
+        beforeHeading="Last year"
+        afterHeading="This year"
+        rows={[
+          { label: "Account name", before: "Northwind", after: "Northwind Trading" },
+          { label: "Country", before: "United Kingdom", after: "United Kingdom" },
+          { label: "Number of employees", before: "40", after: "65" },
+        ]}
+      />
+    ),
+  },
+  {
     name: "ContextMenu",
     render: () => (
       <ContextMenu>
@@ -1594,14 +1612,19 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
           <TableColumn>Lead</TableColumn>
           <TableColumn>State</TableColumn>
         </TableHeader>
-        <TableBody items={tableRows}>
-          {(row) => (
-            <TableRow>
-              <TableCell>{row.name}</TableCell>
+        <TableBody>
+          <TableGroupRow id="active" colSpan={3}>
+            Active
+          </TableGroupRow>
+          {tableRows.map((row) => (
+            <TableRow key={row.id} id={row.id} tone={row.state === "Draft" ? "warning" : undefined}>
+              <TableCell>
+                <a href="#table">{row.name}</a>
+              </TableCell>
               <TableCell>{row.lead}</TableCell>
               <TableCell>{row.state}</TableCell>
             </TableRow>
-          )}
+          ))}
         </TableBody>
       </Table>
     ),

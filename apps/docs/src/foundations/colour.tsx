@@ -80,6 +80,10 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     title: "Skeleton",
     body: <>The placeholder fill for Skeleton while content loads. Skeleton applies it for you.</>,
   },
+  table: {
+    title: "Table",
+    body: <>The edge of a table's panel. It matches the panel except in high contrast, where it shows as a line. Table applies it for you.</>,
+  },
   slider: {
     title: "Slider",
     body: <>The empty track behind a Slider's filled range. Slider applies it for you.</>,
