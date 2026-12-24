@@ -172,11 +172,22 @@ export {
   TableBody,
   TableCell,
   TableColumn,
+  type TableColumnProps,
+  type TableColumnWidth,
   type TableDensity,
+  TableGroupRow,
+  type TableGroupRowProps,
   TableHeader,
   type TableProps,
   TableRow,
+  type TableRowProps,
+  type TableRowTone,
 } from "./components/table.js";
+export {
+  ComparisonTable,
+  type ComparisonTableProps,
+  type ComparisonTableRow,
+} from "./components/comparison-table.js";
 export {
   Tab,
   TabList,

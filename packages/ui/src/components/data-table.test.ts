@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reorderIds } from "./data-table.js";
+import { groupRows, reorderIds } from "./data-table.js";
 
 const ids = ["a", "b", "c", "d", "e"];
 
@@ -23,5 +23,24 @@ describe("reorderIds", () => {
 
   it("leaves the order alone when the target is unknown", () => {
     expect(reorderIds(ids, new Set(["a"]), "z", "before")).toEqual(ids);
+  });
+});
+
+describe("groupRows", () => {
+  const data = [
+    { id: "a", group: "Overdue" },
+    { id: "b", group: "Today" },
+    { id: "c", group: "Overdue" },
+  ];
+  const rows = data.map((original) => ({ original }));
+
+  it("orders groups by data, and rows by the order they arrive in", () => {
+    const sorted = [...rows].reverse();
+    expect(groupRows(sorted, data, (row) => row.group).rows.map((row) => row.original.id)).toEqual(["c", "a", "b"]);
+  });
+
+  it("counts only the rows that are left after filtering", () => {
+    const grouped = groupRows(rows.slice(1), data, (row) => row.group);
+    expect([grouped.size("Overdue"), grouped.size("Today"), grouped.size("Missing")]).toEqual([1, 1, 0]);
   });
 });

@@ -125,6 +125,19 @@
         }
       }
     },
+    "table": {
+      "$type": "color",
+      "$description": "Dark theme. table tokens.",
+      "border": {
+        "$value": "{color.notion.dark-subtle}",
+        "$description": "Edge of a table's panel. Matches the panel in light and dark, so it shows only in high contrast.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "decorative"
+          }
+        }
+      }
+    },
     "slider": {
       "$type": "color",
       "$description": "Dark theme. slider tokens.",
@@ -654,7 +667,11 @@
               "{color.surface.raised}",
               "{color.surface.subtle}",
               "{color.surface.overlay}",
-              "{color.sidebar.bg}"
+              "{color.sidebar.bg}",
+              "{color.status.success.bg}",
+              "{color.status.warning.bg}",
+              "{color.status.error.bg}",
+              "{color.status.info.bg}"
             ]
           }
         }

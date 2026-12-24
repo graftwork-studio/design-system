@@ -65,6 +65,63 @@
   }
 }
 
+/*
+ * A row in a Table. Rows sit in rounded blocks on the table's grey panel, one
+ * block per group, with a line between rows that stops short of the edges.
+ * A table can't round its rows itself, so the outer cells do it.
+ */
+@utility table-block-row {
+  --table-row-bg: var(--gw-color-surface-default);
+
+  position: relative;
+
+  & > * {
+    position: relative;
+    background-color: var(--table-row-bg);
+  }
+
+  &:nth-child(1 of .table-block-row),
+  [data-group] + & {
+    & > :first-child {
+      border-start-start-radius: var(--gw-radius-lg);
+    }
+
+    & > :last-child {
+      border-start-end-radius: var(--gw-radius-lg);
+    }
+  }
+
+  &:nth-last-child(1 of .table-block-row),
+  &:has(+ [data-group]) {
+    & > :first-child {
+      border-end-start-radius: var(--gw-radius-lg);
+    }
+
+    & > :last-child {
+      border-end-end-radius: var(--gw-radius-lg);
+    }
+  }
+
+  &:not(:nth-child(1 of .table-block-row), [data-group] + *) {
+    & > *::before {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      border-block-start: 1px solid var(--gw-color-border-default);
+      content: "";
+      pointer-events: none;
+    }
+
+    & > :first-child::before {
+      inset-inline-start: 0.5rem;
+    }
+
+    & > :last-child::before {
+      inset-inline-end: 0.5rem;
+    }
+  }
+}
+
 /* Readable prose: 80ch measure, the body line height, wide paragraph spacing. */
 @utility prose {
   max-width: 80ch;
