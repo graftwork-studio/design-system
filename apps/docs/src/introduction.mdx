@@ -95,7 +95,7 @@ Component and property names match the Figma library, with the differences liste
 | DropdownMenu | `selectionMode`: none, single · DropdownMenuItem `variant`: default, destructive, `isSelected`, `isDisabled`, `label`, `shortcut`, `showShortcut`, `hasSubmenu` |
 | Empty | `title`, `description`, `icon`, `action` |
 | InputGroup | same as Input, plus `startAddon`, `startAddonText`, `endAddon`, `endAddonText` |
-| Kbd | `children` |
+| Kbd | `variant`: default, on-primary · `children` |
 | Label | `children` |
 | Pagination | a fixed example; `page` and `pageCount` are set in code |
 | Popover | `placement`: bottom, top · `PopoverTitle`, `PopoverText` |
@@ -118,7 +118,7 @@ Component and property names match the Figma library, with the differences liste
 | ButtonGroup | `orientation`: horizontal, vertical · `style`: buttons, text-and-separator |
 | NativeSelect | `size`: sm, md · `isInvalid`, `isDisabled` · `label`, `description`, `showDescription` |
 | ScrollArea | no Figma properties; `aria-label` and `children` are set in code |
-| Item | `variant`: default, outline, muted · `size`: md, sm, xs · `title`, `description`, `showMedia`, `showDescription`, `showActions` |
+| Item | `variant`: default, outline, muted · `size`: md, sm, xs · `isCurrent`, `title`, `description`, `showMedia`, `showDescription`, `showActions` |
 | Sidebar | `side`: left, right · `variant`: sidebar, floating, inset · `state`: expanded, collapsed · SidebarMenuButton `size`: sm, md, lg, `variant`: default, outline, `isActive`, `label`, `showLabel`, `icon` |
 | Command | `state`: results, empty · `placeholder` · CommandItem `isFocused`, `isDisabled`, `label`, `shortcut`, `showShortcut`, `icon` |
 | Message | `align`: start, end · `sender`, `time`, `showAvatar`, `showHeader`, `showFooter` |

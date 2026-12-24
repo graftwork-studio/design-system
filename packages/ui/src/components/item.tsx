@@ -13,6 +13,10 @@ import { Separator, type SeparatorProps } from "./separator.js";
  *
  * A row with media, a title, a description and actions. Pass href to make the
  * whole row a link. Don't put buttons inside a linked row.
+ *
+ * In a list beside a detail panel, set isCurrent on the item whose details are
+ * showing. It gets a blue tint, with a heavier title and a part-filled icon so
+ * colour isn't the only cue, and aria-current for screen readers.
  */
 
 /** A list of items. Each child becomes a list item. */
@@ -42,6 +46,10 @@ const itemVariants = cva("group/item flex w-full flex-wrap items-center rounded-
       sm: "gap-2.5 px-3 py-2",
       xs: "gap-2 px-2.5 py-1.5",
     },
+    isCurrent: {
+      true: "bg-item-bg-current",
+      false: "",
+    },
   },
   defaultVariants: { variant: "default", size: "md" },
 });
@@ -51,6 +59,8 @@ export type ItemProps = Omit<React.ComponentProps<"div">, "className"> & {
   variant?: "default" | "outline" | "muted";
   /** Defaults to md. */
   size?: "md" | "sm" | "xs";
+  /** Marks the item whose details are showing beside the list. Set it on one item at a time. */
+  isCurrent?: boolean;
   className?: string;
   /** Makes the whole row a link. */
   href?: string;
@@ -58,8 +68,8 @@ export type ItemProps = Omit<React.ComponentProps<"div">, "className"> & {
   rel?: string;
 };
 
-export function Item({ className, variant = "default", size = "md", href, target, rel, ...props }: ItemProps) {
-  const shared = { "data-slot": "item", "data-variant": variant, "data-size": size };
+export function Item({ className, variant = "default", size = "md", isCurrent = false, href, target, rel, ...props }: ItemProps) {
+  const shared = { "data-slot": "item", "data-variant": variant, "data-size": size, "data-current": isCurrent || undefined, "aria-current": isCurrent || undefined };
   if (href !== undefined) {
     return (
       <LinkPrimitive
@@ -67,17 +77,22 @@ export function Item({ className, variant = "default", size = "md", href, target
         href={href}
         target={target}
         rel={rel}
-        className={cn(itemVariants({ variant, size }), "focus-ring cursor-pointer no-underline hover:bg-action-ghost-bg-hover", className)}
+        className={cn(
+          itemVariants({ variant, size, isCurrent }),
+          "focus-ring cursor-pointer no-underline",
+          !isCurrent && "hover:bg-action-ghost-bg-hover",
+          className,
+        )}
         {...(props as Omit<LinkProps, "className" | "href">)}
       />
     );
   }
-  return <div {...shared} className={cn(itemVariants({ variant, size }), className)} {...props} />;
+  return <div {...shared} className={cn(itemVariants({ variant, size, isCurrent }), className)} {...props} />;
 }
 
 const mediaVariants = {
   default: "bg-transparent",
-  icon: "text-icon-default [&_svg]:size-4",
+  icon: "text-icon-default group-data-current/item:text-text-link [&_svg]:size-4 group-data-current/item:[&_svg]:fill-current/25",
   image: "size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
 } as const;
 
@@ -103,14 +118,14 @@ export function ItemContent({ className, ...props }: React.ComponentProps<"div">
 }
 
 export function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-title" className={cn("line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium", className)} {...props} />;
+  return <div data-slot="item-title" className={cn("line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium group-data-current/item:font-semibold group-data-current/item:text-text-link", className)} {...props} />;
 }
 
 export function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="item-description"
-      className={cn("line-clamp-2 text-sm font-normal text-text-secondary group-data-[size=xs]/item:text-xs", className)}
+      className={cn("line-clamp-2 text-sm font-normal text-text-secondary group-data-current/item:text-text-medium group-data-[size=xs]/item:text-xs", className)}
       {...props}
     />
   );

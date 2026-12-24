@@ -72,6 +72,15 @@ export const GROUP_GUIDANCE: Record<string, { title: string; body: React.ReactNo
     title: "Menus",
     body: <>The hover fill for items in menus, selects, comboboxes and command lists. Those components apply it for you.</>,
   },
+  item: {
+    title: "Items",
+    body: (
+      <>
+        The tint behind the current Item in a list beside a detail panel. The item's title is also blue and heavier, and its icon
+        part-filled. Item applies them for you when you set <code>isCurrent</code>.
+      </>
+    ),
+  },
   field: {
     title: "Fields",
     body: <>The fill of text fields and selects. The form components apply it for you.</>,

@@ -291,7 +291,8 @@
               "{color.selection.bg}",
               "{color.menu.item.bg-hover}",
               "{color.sidebar.bg}",
-              "{color.field.bg}"
+              "{color.field.bg}",
+              "{color.item.bg-current}"
             ]
           }
         }
@@ -345,7 +346,7 @@
       },
       "link": {
         "$value": "{color.brand.400}",
-        "$description": "Links, in the blue accent. Always underlined as well.",
+        "$description": "Links, in the blue accent. Always underlined as well. Also the title and icon of the current Item.",
         "$extensions": {
           "studio.graftwork": {
             "role": "text",
@@ -353,7 +354,8 @@
               "{color.surface.default}",
               "{color.surface.raised}",
               "{color.surface.subtle}",
-              "{color.surface.overlay}"
+              "{color.surface.overlay}",
+              "{color.item.bg-current}"
             ]
           }
         }
@@ -459,7 +461,8 @@
               "{color.sidebar.bg}",
               "{color.sidebar.item.bg-hover}",
               "{color.sidebar.item.bg-active}",
-              "{color.menu.item.bg-hover}"
+              "{color.menu.item.bg-hover}",
+              "{color.item.bg-current}"
             ]
           }
         }
@@ -961,6 +964,19 @@
       "bg": {
         "$value": "{color.notion.dark-raised}",
         "$description": "Fill of text fields and selects.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
+      }
+    },
+    "item": {
+      "$type": "color",
+      "$description": "Dark theme. item tokens.",
+      "bg-current": {
+        "$value": "{color.brand-tint.dark}",
+        "$description": "The current Item in a list beside a detail panel. Its title and icon use text.link, and its description text.medium.",
         "$extensions": {
           "studio.graftwork": {
             "role": "background"
