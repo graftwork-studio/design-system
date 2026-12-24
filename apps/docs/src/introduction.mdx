@@ -95,7 +95,7 @@ Component and property names match the Figma library, with the differences liste
 | DropdownMenu | `selectionMode`: none, single · DropdownMenuItem `variant`: default, destructive, `isSelected`, `isDisabled`, `label`, `shortcut`, `showShortcut`, `hasSubmenu` |
 | Empty | `title`, `description`, `icon`, `action` |
 | InputGroup | same as Input, plus `startAddon`, `startAddonText`, `endAddon`, `endAddonText` |
-| Kbd | `variant`: default, on-primary · `children` |
+| Kbd | `variant`: default, on-primary · `symbol`: none, Enter, Command · `children` |
 | Label | `children` |
 | Pagination | a fixed example; `page` and `pageCount` are set in code |
 | Popover | `placement`: bottom, top · `PopoverTitle`, `PopoverText` |
@@ -147,6 +147,8 @@ Component and property names match the Figma library, with the differences liste
 Where Figma and code differ:
 
 - **Labels:** `label` on Checkbox, Radio and Switch is `children` in code. On Toggle, Badge, Kbd, Label and Tooltip, `children` is the text.
+- **Kbd:** `symbol` exists only in Figma, for `variant="on-primary"` inside primary buttons. In code, pass the key's name as `children`: Enter and Command show as symbols by themselves.
+- **Item:** the current item's icon is part-filled in code only. Set `isCurrent` on one item at a time, in a list beside a detail panel.
 - **Layers, not props:** `DialogTitle`, `SheetTitle`, `PopoverTitle`, `TabPanel` and similar are the matching code components. Accordion's `title` and `content` are AccordionTrigger and AccordionContent. Collapsible's `trigger` and `content` are CollapsibleTrigger and CollapsibleContent.
 - **Slots:** Figma can't take a component as a property. `startAddon`, `endAddon`, `action`, `icon` and `showShortcut` show or hide a slot, and `startAddonText` and `endAddonText` hold its text. In code, pass the content itself (`shortcut`, `startAddon`, `action`). AppShell's `showSidebarEnd` is its `sidebarEnd` slot, AppShellHeader's `showActions` is its `actions` slot (edit its breadcrumb's text directly), and AuthLayout's `showBrand`, `showFooter` and `showAside` are `brand`, `footer` and `aside`. AppShell's `variant` and `state` are set on the Sidebar you pass in.
 - **Avatar:** `initials` come from `name` in code. Add a photo in Figma as an image fill; in code it's `src`.
