@@ -52,3 +52,30 @@ export const Group: Story = {
     await expect(within(canvasElement).getByRole("img", { name: "2 more" })).toBeInTheDocument();
   },
 };
+
+/** Every person's initials stay readable where avatars overlap. */
+export const GroupInitials: Story = {
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <AvatarGroup key={size}>
+          <Avatar name="Olga Wren" size={size} />
+          <Avatar name="Ben Okafor" size={size} />
+          <Avatar name="Dana Moss" size={size} />
+          <Avatar name="Omar Wood" size={size} />
+        </AvatarGroup>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const group of canvasElement.querySelectorAll("[data-slot=avatar-group]")) {
+      const avatars = [...group.children];
+      for (const [index, avatar] of avatars.slice(0, -1).entries()) {
+        const text = avatar.firstElementChild?.getBoundingClientRect().right ?? 0;
+        // The next avatar's 2px ring covers this one too. Letters have a little space beside them, hence the half pixel.
+        const nextEdge = (avatars[index + 1]?.getBoundingClientRect().left ?? 0) - 2;
+        await expect(text).toBeLessThanOrEqual(nextEdge + 0.5);
+      }
+    }
+  },
+};

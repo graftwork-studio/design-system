@@ -53,6 +53,9 @@ import { AlwaysFade } from "./popover.js";
 /** How long the pointer or keyboard focus rests on a crumb before its menu opens, so passing over the trail doesn't open menus. */
 const MENU_DELAY = 300;
 
+/** How long the pointer has to come back after a menu item took focus behind it, before the menu closes. */
+const LATE_FOCUS_DELAY = 200;
+
 export type BreadcrumbProps<T extends object> = Omit<BreadcrumbsProps<T>, "className" | "style"> & {
   /** Names the navigation landmark. Defaults to "Breadcrumb". */
   "aria-label"?: string;
@@ -135,6 +138,7 @@ function CrumbWithMenu({ href, isCurrent, menu, className, children }: CrumbWith
   const [isOpen, setIsOpen] = React.useState(false);
   const [focusOnOpen, setFocusOnOpen] = React.useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLElement>(null);
 
   // Following the crumb's own link closes its menu and stops a pending hover from opening it.
   const followedLink = React.useRef(false);
@@ -147,6 +151,33 @@ function CrumbWithMenu({ href, isCurrent, menu, className, children }: CrumbWith
     setIsOpen(open);
     if (!open) setFocusOnOpen(false);
   };
+
+  // Hovering a menu item focuses it. When the pointer leaves fast, that focus arrives after the pointer has gone, and
+  // React Aria cancels the close. Close the menu then, unless the pointer or the keyboard has come back to it.
+  React.useEffect(() => {
+    if (!isOpen) return;
+    let pointerLeft = false;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const onPointerMove = (event: PointerEvent) => {
+      const menu = menuRef.current;
+      if (menu && event.pointerType === "mouse") pointerLeft = !menu.contains(event.target as Node);
+    };
+    const onFocusIn = (event: FocusEvent) => {
+      if (!pointerLeft || !menuRef.current?.contains(event.target as Node)) return;
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        const isUsed = triggerRef.current?.matches(":hover") || menuRef.current?.querySelector("[data-focus-visible]");
+        if (pointerLeft && !isUsed) setIsOpen(false);
+      }, LATE_FOCUS_DELAY);
+    };
+    document.addEventListener("pointermove", onPointerMove, true);
+    document.addEventListener("focusin", onFocusIn);
+    return () => {
+      clearTimeout(timeout);
+      document.removeEventListener("pointermove", onPointerMove, true);
+      document.removeEventListener("focusin", onFocusIn);
+    };
+  }, [isOpen]);
 
   const trigger = {
     className: cn(
@@ -174,6 +205,7 @@ function CrumbWithMenu({ href, isCurrent, menu, className, children }: CrumbWith
     <PreviewTrigger isOpen={isOpen} onOpenChange={onOpenChange} delay={MENU_DELAY}>
       {href != null ? (
         <Link
+          ref={triggerRef as React.Ref<HTMLAnchorElement>}
           href={href}
           onPress={() => {
             followedLink.current = true;
@@ -186,7 +218,7 @@ function CrumbWithMenu({ href, isCurrent, menu, className, children }: CrumbWith
           {children}
         </Link>
       ) : (
-        <Button aria-current={isCurrent ? "page" : undefined} onPress={() => setIsOpen(true)} {...trigger}>
+        <Button ref={triggerRef as React.Ref<HTMLButtonElement>} aria-current={isCurrent ? "page" : undefined} onPress={() => setIsOpen(true)} {...trigger}>
           {children}
         </Button>
       )}

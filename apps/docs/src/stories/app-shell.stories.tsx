@@ -22,6 +22,7 @@ import { showcaseEntries } from "@graftwork/ui/showcase";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FolderOpenIcon, HouseIcon, SettingsIcon } from "lucide-react";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
+import { expectFocusRing } from "./test-helpers.js";
 
 const meta = {
   title: "Components/AppShell",
@@ -152,7 +153,7 @@ export const Inset: Story = {
   },
 };
 
-/** Ctrl or ⌘ + B toggles the sidebar and keeps focus on the page. On a phone, following a link closes it. */
+/** Ctrl or ⌘ + B toggles the sidebar and keeps focus on the page. */
 export const KeyboardShortcut: Story = {
   parameters: { layout: "fullscreen" },
   render: () => (
@@ -192,18 +193,12 @@ export const KeyboardShortcut: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "Toggle sidebar" });
-    if (window.innerWidth < 768) {
-      trigger.focus();
-      await userEvent.keyboard("{Control>}b{/Control}");
-      (await screen.findByRole("link", { name: "Overview" })).focus();
-      // The test runner can't leave the page.
-      document.addEventListener("click", (event) => event.preventDefault(), { once: true });
-      await userEvent.keyboard("{Enter}");
-      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-      await waitFor(() => expect(trigger).toHaveFocus());
-      trigger.blur();
-      return;
-    }
+    // The first Tab stop skips the sidebar.
+    await userEvent.tab();
+    const skipLink = canvas.getByRole("link", { name: "Skip to content" });
+    await expect(skipLink).toHaveFocus();
+    await expectFocusRing(skipLink);
+    await expect(document.querySelector(skipLink.getAttribute("href") ?? "")).toBe(canvas.getByRole("main"));
     // Collapsing hides the focused link, so focus moves to the button that opens the sidebar again.
     canvas.getByRole("link", { name: "Overview" }).focus();
     await userEvent.keyboard("{Control>}b{/Control}");
@@ -220,5 +215,27 @@ export const KeyboardShortcut: Story = {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+/** On a phone, following a link closes the sidebar. */
+export const OnPhone: Story = {
+  parameters: { layout: "fullscreen" },
+  globals: { viewport: { value: "mobile1" } },
+  render: KeyboardShortcut.render,
+  play: async ({ canvas }) => {
+    // The visual tests load every story at desktop width, where the sidebar is always on the page.
+    if (window.innerWidth >= 768) return;
+    const trigger = canvas.getByRole("button", { name: "Toggle sidebar" });
+    trigger.focus();
+    await userEvent.keyboard("{Control>}b{/Control}");
+    const link = await screen.findByRole("link", { name: "Overview" });
+    link.focus();
+    // The test runner can't leave the page.
+    link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+    trigger.blur();
   },
 };
