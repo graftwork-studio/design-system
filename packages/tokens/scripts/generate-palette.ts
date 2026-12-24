@@ -7,7 +7,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { clampChroma, converter, formatHex, parse, wcagContrast } from "culori";
+import { clampChroma, converter, formatHex, interpolate, parse, wcagContrast } from "culori";
 
 import { BRAND_HEX } from "../src/brand.ts";
 
@@ -126,9 +126,14 @@ const FAMILIES = {
 
 const family = ({ h, c }: { h: number; c: number }) => hueScale(formatHex(clampChroma({ mode: "oklch", l: 0.62, c, h }, "oklch")));
 
+/** The brand colour mixed into a page background. Calmer than the brand scale's own steps. */
+const tint = (background: string, amount: number) => formatHex(interpolate([background, BRAND_HEX], "oklab")(amount));
+
 export function buildPalette() {
   return {
     brand: hueScale(BRAND_HEX, { anchorStep: "600" }),
+    // For the current item in a list. Mixed with the light and dark page backgrounds in notion.tokens.json.
+    "brand-tint": { light: tint("#ffffff", 0.09), dark: tint("#191919", 0.24) },
     neutral: neutralScale(),
     // Only hue and chroma differ between families: lightness comes from the shared
     // steps above, which is what keeps every pair above the contrast thresholds.
