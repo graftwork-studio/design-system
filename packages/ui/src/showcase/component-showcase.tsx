@@ -294,6 +294,7 @@ import {
   cn,
   toast,
 } from "../index.js";
+import { fieldControl } from "../components/field.js";
 
 /*
  * One working example of every public component. Example pages render it, so a
@@ -339,7 +340,8 @@ const tableRows = [
   { id: "3", name: "Harbour", lead: "Mei Tan", state: "Archived" },
 ];
 
-const exampleInput = "focus-ring h-8 w-full rounded-lg border border-border-input bg-surface-default px-2.5 text-md text-text-default md:text-body";
+// Plain inputs, because Input brings its own label and error. They share Input's styles so they can't drift from it.
+const exampleInput = `${fieldControl} focus-ring`;
 
 function FieldExample() {
   const id = React.useId();
@@ -355,7 +357,7 @@ function FieldExample() {
         <FieldSeparator>And</FieldSeparator>
         <Field>
           <FieldLabel htmlFor={`${id}-email`}>Work email</FieldLabel>
-          <input id={`${id}-email`} aria-invalid aria-describedby={`${id}-error`} defaultValue="ana@" className={exampleInput} />
+          <input id={`${id}-email`} aria-invalid data-invalid aria-describedby={`${id}-error`} defaultValue="ana@" className={exampleInput} />
           <FieldError id={`${id}-error`} errors={[{ message: "Enter a full email address." }]} />
         </Field>
         <Field orientation="horizontal">
