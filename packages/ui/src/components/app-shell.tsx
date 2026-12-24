@@ -27,8 +27,8 @@ export type AppShellProps = Omit<SidebarProviderProps, "children"> & {
   sidebar?: React.ReactNode;
   /** A second sidebar after the main area, such as a table of contents: a <Sidebar side="right">. */
   sidebarEnd?: React.ReactNode;
-  /** The link that keyboard users can follow past the sidebar. Hidden until it has focus. Defaults to "Skip to content". */
-  skipLinkLabel?: string;
+  /** The link that keyboard users can follow past the sidebar. Hidden until it has focus. Defaults to "Skip to content". Pass null if the page already has its own. */
+  skipLinkLabel?: string | null;
   /** Use "div" when the page already has a main landmark, for example inside a dialog. Defaults to "main". */
   mainElement?: "main" | "div";
   children: React.ReactNode;
@@ -38,7 +38,7 @@ export function AppShell({ sidebar, sidebarEnd, skipLinkLabel = "Skip to content
   const mainId = React.useId();
   return (
     <SidebarProvider {...props}>
-      {sidebar && mainElement === "main" ? (
+      {sidebar && skipLinkLabel && mainElement === "main" ? (
         <a
           href={`#${mainId}`}
           data-slot="app-shell-skip-link"

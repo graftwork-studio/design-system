@@ -4,7 +4,7 @@
 
 Add a skip link to AppShell, and fix keyboard, focus and overlap problems across components.
 
-- **AppShell:** the first press of Tab shows a "Skip to content" link past the sidebar. Set its text with `skipLinkLabel`. If your page already has its own skip link, remove it.
+- **AppShell:** the first press of Tab shows a "Skip to content" link past the sidebar. Set its text with `skipLinkLabel`. If the page already has its own skip link, remove that one or pass `skipLinkLabel={null}`.
 - **Toast:** toasts show above dialogs and side panels instead of behind them. On wide screens they sit beside a Sheet at the same edge.
 - **AvatarGroup:** avatars overlap less, so they no longer cover each other's initials.
 - **Breadcrumb:** a menu no longer stays open when the pointer leaves it very quickly.
