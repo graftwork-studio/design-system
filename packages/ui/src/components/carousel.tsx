@@ -43,8 +43,12 @@ function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function isEditable(target: EventTarget) {
-  return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+const ARROW_KEY_WIDGETS =
+  "input, textarea, select, [role=tablist], [role=radiogroup], [role=toolbar], [role=menu], [role=menubar], [role=listbox], [role=combobox], [role=grid], [role=treegrid], [role=tree], [role=slider], [role=spinbutton], [role=separator], [role=application]";
+
+/** Whether something inside a slide, such as Tabs or a text field, needs the arrow keys for itself. */
+function usesArrowKeys(target: EventTarget) {
+  return target instanceof HTMLElement ? target.isContentEditable || target.closest(ARROW_KEY_WIDGETS) !== null : target instanceof Element;
 }
 
 export type CarouselProps = Omit<React.ComponentProps<"div">, "aria-label"> & {
@@ -86,7 +90,7 @@ export function Carousel({ orientation = "horizontal", opts, setApi, plugins, cl
   }, [api]);
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (isEditable(event.target)) return;
+    if (usesArrowKeys(event.target)) return;
     const previous = orientation === "vertical" ? "ArrowUp" : direction === "rtl" ? "ArrowRight" : "ArrowLeft";
     const next = orientation === "vertical" ? "ArrowDown" : direction === "rtl" ? "ArrowLeft" : "ArrowRight";
     if (event.key === previous) {
@@ -98,6 +102,20 @@ export function Carousel({ orientation = "horizontal", opts, setApi, plugins, cl
     }
   };
 
+  // An arrow is disabled at its end of the carousel, which drops keyboard focus. Move it to the other arrow instead.
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const focusedControl = React.useRef<"carousel-previous" | "carousel-next" | null>(null);
+  React.useLayoutEffect(() => {
+    const lost = focusedControl.current;
+    if (!lost || (lost === "carousel-next" ? canScrollNext : canScrollPrev)) return;
+    focusedControl.current = null;
+    rootRef.current?.querySelector<HTMLElement>(`[data-slot=${lost === "carousel-next" ? "carousel-previous" : "carousel-next"}]`)?.focus();
+  }, [canScrollPrev, canScrollNext]);
+  const trackFocus = (event: React.FocusEvent) => {
+    const slot = event.target instanceof HTMLElement ? event.target.dataset.slot : undefined;
+    focusedControl.current = slot === "carousel-previous" || slot === "carousel-next" ? slot : null;
+  };
+
   const value = React.useMemo(
     () => ({ carouselRef, api, orientation, scrollPrev, scrollNext, canScrollPrev, canScrollNext }),
     [carouselRef, api, orientation, scrollPrev, scrollNext, canScrollPrev, canScrollNext],
@@ -105,7 +123,20 @@ export function Carousel({ orientation = "horizontal", opts, setApi, plugins, cl
 
   return (
     <CarouselContext.Provider value={value}>
-      <div role="region" aria-roledescription="carousel" data-slot="carousel" onKeyDownCapture={onKeyDown} className={cn("relative", className)} {...props}>
+      <div
+        ref={rootRef}
+        role="region"
+        aria-roledescription="carousel"
+        data-slot="carousel"
+        onKeyDownCapture={onKeyDown}
+        onFocusCapture={trackFocus}
+        onBlurCapture={(event) => {
+          // A focused arrow that has just been disabled may blur too, so keep track of that one.
+          if (event.relatedTarget || !event.target.matches(":disabled")) focusedControl.current = null;
+        }}
+        className={cn("relative", className)}
+        {...props}
+      >
         {children}
       </div>
     </CarouselContext.Provider>

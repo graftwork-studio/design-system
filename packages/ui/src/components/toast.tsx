@@ -90,8 +90,11 @@ export function Toaster({ "aria-label": label = "Notifications", className }: To
       aria-label={label}
       data-slot="toaster"
       className={cn(
-        "fixed end-4 bottom-4 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col-reverse gap-2 outline-none",
+        // Above modals, so a message is never hidden behind one.
+        "fixed end-4 bottom-4 z-60 flex w-[min(24rem,calc(100vw-2rem))] flex-col-reverse gap-2 outline-none",
         "data-focus-visible:focus-ring-drawn rounded-lg",
+        // On wide screens, beside a Sheet (24rem wide) at the same edge, so it doesn't cover the Sheet's buttons.
+        "lg:ltr:in-[body:has([data-slot=sheet][data-side=right])]:end-[25rem] lg:rtl:in-[body:has([data-slot=sheet][data-side=left])]:end-[25rem]",
         className,
       )}
     >

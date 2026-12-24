@@ -41,6 +41,7 @@ export function Avatar({ name, src, size = "md", decorative = false, className }
   return (
     <span
       data-slot="avatar"
+      data-size={size}
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : name}
       aria-hidden={decorative || undefined}
@@ -72,7 +73,12 @@ export function AvatarGroup({ max, className, children, ...props }: AvatarGroupP
   return (
     <div
       data-slot="avatar-group"
-      className={cn("flex items-center -space-x-2 [&>*]:ring-2 [&>*]:ring-surface-default", className)}
+      className={cn(
+        // Overlap by less the smaller the avatar, so even wide initials such as "OW" aren't covered.
+        "flex items-center -space-x-0.5 has-data-[size=lg]:-space-x-1 has-data-[size=sm]:space-x-0",
+        "[&>*]:ring-2 [&>*]:ring-surface-default",
+        className,
+      )}
       {...props}
     >
       {shown}

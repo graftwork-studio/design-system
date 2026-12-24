@@ -1,6 +1,6 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { cn } from "../lib/utils.js";
 import { Separator } from "./separator.js";
 import { SidebarInset, SidebarProvider, type SidebarProviderProps, SidebarTrigger } from "./sidebar.js";
@@ -27,16 +27,30 @@ export type AppShellProps = Omit<SidebarProviderProps, "children"> & {
   sidebar?: React.ReactNode;
   /** A second sidebar after the main area, such as a table of contents: a <Sidebar side="right">. */
   sidebarEnd?: React.ReactNode;
+  /** The link that keyboard users can follow past the sidebar. Hidden until it has focus. Defaults to "Skip to content". Pass null if the page already has its own. */
+  skipLinkLabel?: string | null;
   /** Use "div" when the page already has a main landmark, for example inside a dialog. Defaults to "main". */
   mainElement?: "main" | "div";
   children: React.ReactNode;
 };
 
-export function AppShell({ sidebar, sidebarEnd, mainElement = "main", children, ...props }: AppShellProps) {
+export function AppShell({ sidebar, sidebarEnd, skipLinkLabel = "Skip to content", mainElement = "main", children, ...props }: AppShellProps) {
+  const mainId = React.useId();
   return (
     <SidebarProvider {...props}>
+      {sidebar && skipLinkLabel && mainElement === "main" ? (
+        <a
+          href={`#${mainId}`}
+          data-slot="app-shell-skip-link"
+          className="focus-ring sr-only rounded-md border border-border-overlay bg-surface-overlay text-body font-medium text-text-link underline shadow-lg focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:px-3 focus:py-2"
+        >
+          {skipLinkLabel}
+        </a>
+      ) : null}
       {sidebar}
-      <SidebarInset elementType={mainElement}>{children}</SidebarInset>
+      <SidebarInset elementType={mainElement} id={mainId}>
+        {children}
+      </SidebarInset>
       {sidebarEnd}
     </SidebarProvider>
   );

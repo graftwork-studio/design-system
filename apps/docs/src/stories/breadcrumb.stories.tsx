@@ -155,6 +155,17 @@ export const WithMenus: Story = {
       await userEvent.keyboard("{Escape}");
       await waitFor(() => expect(document.querySelectorAll("[role=menu]")).toHaveLength(0), { timeout: 2000 });
     });
+
+    await step("A pointer that leaves fast closes the menu, though the item it crossed takes focus after it's gone", async () => {
+      const user = userEvent.setup();
+      const moveAway = () => user.pointer({ target: document.body, coords: { clientX: 1, clientY: window.innerHeight - 1 } });
+      await moveAway();
+      await user.hover(projects);
+      const menu = await menuNamed("Pages beside Projects");
+      await moveAway();
+      within(menu).getByRole("menuitem", { name: "Reports" }).focus();
+      await expectNoMenu();
+    });
   },
 };
 

@@ -40,4 +40,21 @@ export const FirstPage: Story = {
   },
 };
 
-export const FewPages: Story = { args: { page: 2, pageCount: 3 } };
+export const FewPages: Story = {
+  args: { page: 2, pageCount: 3 },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // Next is disabled on the last page, so focus moves to the current page instead of being lost.
+    canvas.getByRole("link", { name: "Next page" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("link", { name: "Page 3" })).toHaveFocus();
+    canvas.getByRole("link", { name: "Page 2" }).focus();
+    await userEvent.keyboard("{Enter}");
+    canvas.getByRole("link", { name: "Previous page" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("link", { name: "Page 1" })).toHaveFocus();
+    canvas.getByRole("link", { name: "Page 2" }).focus();
+    await userEvent.keyboard("{Enter}");
+    (document.activeElement as HTMLElement | null)?.blur();
+  },
+};

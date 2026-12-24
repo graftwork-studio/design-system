@@ -102,13 +102,21 @@ export function SidebarProvider({
     if (!keyboardShortcut) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === keyboardShortcut && (event.metaKey || event.ctrlKey) && !isEditable(event.target)) {
+        // Behind an open dialog the sidebar can't be used, so leave it alone. On a phone, the sidebar is the dialog.
+        const dialog = document.querySelector("[data-slot=dialog-overlay], [data-slot=drawer-overlay], [data-slot=sheet-overlay]");
+        if (dialog && !dialog.querySelector("[data-mobile=true]")) return;
         event.preventDefault();
+        // Collapsing hides the focused link, so hand focus to the button that opens the sidebar again.
+        const focused = document.activeElement;
+        if (open && !isMobile && focused?.closest("[data-slot=sidebar][data-state]")) {
+          focused.closest("[data-slot=sidebar-wrapper]")?.querySelector<HTMLElement>("[data-slot=sidebar-trigger]")?.focus();
+        }
         toggleSidebar();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keyboardShortcut, toggleSidebar]);
+  }, [keyboardShortcut, toggleSidebar, open, isMobile]);
 
   const value = React.useMemo<SidebarContextValue>(
     () => ({ state: open ? "expanded" : "collapsed", open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar }),
@@ -390,8 +398,22 @@ function NavigationElement({
   className,
   ...props
 }: NavigationProps & { isActive: boolean; className: string; "data-slot": string; "data-size": string }) {
+  const { isMobile, setOpenMobile } = useSidebar();
   if (props.href !== undefined) {
-    return <LinkPrimitive data-active={isActive} aria-current={isActive ? "page" : undefined} className={className} {...(props as LinkProps)} />;
+    const { onPress, ...link } = props as LinkProps;
+    return (
+      <LinkPrimitive
+        data-active={isActive}
+        aria-current={isActive ? "page" : undefined}
+        className={className}
+        onPress={(event) => {
+          onPress?.(event);
+          // On a phone the sidebar covers the page, so following a link closes it.
+          if (isMobile && !event.metaKey && !event.ctrlKey) setOpenMobile(false);
+        }}
+        {...link}
+      />
+    );
   }
   return <ButtonPrimitive data-active={isActive} className={className} {...(props as ButtonPrimitiveProps)} />;
 }

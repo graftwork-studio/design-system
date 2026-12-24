@@ -1,6 +1,6 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import {
   Dialog as DialogPrimitive,
   type DialogProps as DialogPrimitiveProps,
@@ -9,6 +9,7 @@ import {
   Heading,
   OverlayArrow,
   Popover as PopoverPrimitive,
+  PopoverContext,
   type PopoverProps as PopoverPrimitiveProps,
 } from "react-aria-components";
 import { cn } from "../lib/utils.js";
@@ -29,6 +30,16 @@ import { cn } from "../lib/utils.js";
 
 export function Popover(props: DialogTriggerProps) {
   return <DialogTrigger {...props} />;
+}
+
+/**
+ * When the pointer moves straight from one preview to another, React Aria skips the fade. Its popover then never
+ * finishes closing (react-aria-components 1.23), and an invisible copy that can still take focus comes back later.
+ * Always fading avoids that. Wrap the content of a PreviewTrigger in this.
+ */
+export function AlwaysFade({ children }: { children: React.ReactNode }) {
+  const popover = React.useContext(PopoverContext);
+  return <PopoverContext.Provider value={{ ...popover, shouldSkipAnimation: false }}>{children}</PopoverContext.Provider>;
 }
 
 /** Shared look for floating panels: Popover, DropdownMenu, Select and Combobox lists. */

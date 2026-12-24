@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type * as React from "react";
+import * as React from "react";
 import { Link } from "react-aria-components";
 import { cn } from "../lib/utils.js";
 import { buttonVariants } from "./button.js";
@@ -53,10 +53,21 @@ export function Pagination({
   "aria-label": label = "Pagination",
   className,
 }: PaginationProps) {
+  // Previous and Next are disabled at the ends, which drops keyboard focus. Move it to the current page instead.
+  const navRef = React.useRef<HTMLElement>(null);
+  const steppedRef = React.useRef(false);
+  React.useLayoutEffect(() => {
+    if (steppedRef.current && (page <= 1 || page >= pageCount)) navRef.current?.querySelector<HTMLElement>("[aria-current=page]")?.focus();
+    steppedRef.current = false;
+  }, [page, pageCount]);
+
   const link = (target: number, content: React.ReactNode, extra: { label?: string; disabled?: boolean; current?: boolean } = {}) => (
     <Link
       href={getHref?.(target)}
-      onPress={() => onPageChange?.(target)}
+      onPress={(event) => {
+        steppedRef.current = extra.label !== `Page ${target}` && event.pointerType === "keyboard";
+        onPageChange?.(target);
+      }}
       isDisabled={extra.disabled}
       aria-label={extra.label}
       aria-current={extra.current ? "page" : undefined}
@@ -70,7 +81,7 @@ export function Pagination({
     </Link>
   );
   return (
-    <nav aria-label={label} data-slot="pagination" className={cn("flex", className)}>
+    <nav ref={navRef} aria-label={label} data-slot="pagination" className={cn("flex", className)}>
       <ul className="flex flex-wrap items-center gap-0.5">
         <li>
           {link(page - 1, <><ChevronLeftIcon aria-hidden /><span className="max-sm:sr-only">Previous</span></>, {

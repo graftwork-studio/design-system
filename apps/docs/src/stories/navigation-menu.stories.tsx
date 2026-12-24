@@ -26,5 +26,12 @@ export const Default: Story = {
     await userEvent.keyboard("{Escape}");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await waitFor(() => expect(trigger).toHaveFocus());
+    // Following a link closes the panel, so focus goes back to its button. The test runner can't leave the page.
+    canvasElement.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    await userEvent.keyboard("{Enter}");
+    await userEvent.tab();
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toHaveFocus();
   },
 };

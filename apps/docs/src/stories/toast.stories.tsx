@@ -1,4 +1,4 @@
-import { Button, Toaster, toast, toastQueue } from "@graftwork/ui";
+import { Button, Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, Toaster, toast, toastQueue } from "@graftwork/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect } from "react";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
@@ -120,5 +120,47 @@ export const WithAction: Story = {
     await expect(within(item).getByRole("button", { name: "Undo" })).toHaveFocus();
     // Leave the toast open, unfocused, for the visual tests.
     (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+function ToastWithSheet() {
+  useEffect(() => {
+    toast({ title: "Couldn't save the task", description: "Check your connection and try again.", variant: "error" });
+  }, []);
+  return (
+    <div className="min-h-dvh">
+      <Sheet defaultOpen>
+        <Button>New task</Button>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>New task</SheetTitle>
+          </SheetHeader>
+          <SheetFooter className="mt-auto">
+            <Button variant="secondary" slot="close">
+              Cancel
+            </Button>
+            <Button>Create task</Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+      <Toaster />
+    </div>
+  );
+}
+
+/** Toasts show above modals. On wide screens they sit beside a Sheet at the same edge, clear of its buttons. */
+export const WithSheet: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => <ToastWithSheet />,
+  play: async () => {
+    const message = await screen.findByText("Couldn't save the task");
+    const onTop = (element: Element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    };
+    await waitFor(() => expect(onTop(message)).toBe(true));
+    if (window.innerWidth >= 1024) await waitFor(() => expect(onTop(screen.getByRole("button", { name: "Create task" }))).toBe(true));
+    // Hovering pauses the toast, so it's still there for the snapshot.
+    await userEvent.hover(message);
   },
 };
