@@ -1,4 +1,4 @@
-import { DataTable, type DataTableColumn } from "@graftwork/ui";
+import { Badge, DataTable, type DataTableColumn } from "@graftwork/ui";
 import { showcaseEntries } from "@graftwork/ui/showcase";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
@@ -260,5 +260,148 @@ export const Grouped: Story = {
     await waitFor(() => expect(headings()).toEqual(["Due today 3 rows", "Orchard", "Later 1 row", "Cobalt"]));
     await userEvent.click(canvas.getByRole("link", { name: "Previous page" }));
     await waitFor(() => expect(headings()).toHaveLength(6));
+  },
+};
+
+type Case = Record<
+  | "id" | "customer" | "risk" | "status" | "group" | "owner" | "type" | "country" | "due" | "opened" | "lastReview" | "screening"
+  | "documents" | "address" | "sourceOfFunds" | "team" | "channel" | "product" | "reference" | "updated" | "notes",
+  string
+>;
+
+const pick = <T,>(list: readonly T[], index: number) => list[index % list.length] as T;
+const firstNames = ["Priya", "Tom", "Lena", "Sam", "Amira", "Jonas", "Mei", "Oscar", "Nadia", "Callum", "Ines", "Ravi"];
+const lastNames = ["Shah", "Okafor", "Fischer", "Rivera", "Haddad", "Lindqvist", "Tan", "Byrne", "Kovac", "Fraser", "Moreau"];
+const day = (offset: number) =>
+  new Date(Date.UTC(2026, 11, 24 + offset)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** 500 made-up cases, the same every time. */
+const cases: Case[] = Array.from({ length: 500 }, (_, index) => {
+  const group = index < 60 ? "Overdue" : index < 150 ? "Due today" : "Later";
+  const due = group === "Overdue" ? -1 - (index % 9) : group === "Due today" ? 0 : 1 + (index % 40);
+  return {
+    id: String(index),
+    customer: `${pick(firstNames, index)} ${pick(lastNames, index * 7 + Math.floor(index / 12))}`,
+    risk: pick(["Low", "Medium", "Low", "High", "Low", "Medium"], index * 5 + Math.floor(index / 6)),
+    status: pick(["Not started", "In review", "Waiting for customer", "Escalated", "In review"], index * 3 + Math.floor(index / 5)),
+    group,
+    owner: pick(["Alex Morgan", "Jordan Reid", "Unassigned", "Sofia Marin"], index * 3 + Math.floor(index / 7)),
+    type: pick(["Periodic review", "New customer", "Trigger event"], index),
+    country: pick(["United Kingdom", "Ireland", "Germany", "France", "Spain"], index * 2 + Math.floor(index / 9)),
+    due: day(due),
+    opened: day(due - 30),
+    lastReview: day(due - 1100),
+    screening: pick(["No matches", "No matches", "1 to check", "No matches", "3 to check"], index),
+    documents: pick(["Complete", "Passport expired", "Complete", "Missing"], index),
+    address: pick(["Confirmed", "Changed", "Confirmed"], index),
+    sourceOfFunds: pick(["Salary", "Business income", "Pension"], index),
+    team: pick(["London", "Leeds", "Dublin"], index),
+    channel: pick(["Online", "Branch", "Broker"], index),
+    product: pick(["Current account", "Business account", "Mortgage"], index),
+    reference: `KYC-${String(48210 + index)}`,
+    updated: day(due - 2),
+    notes: pick(["Called, no answer", "None", "Asked for proof of address"], index),
+  };
+});
+
+const caseColumns: DataTableColumn<Case>[] = [
+  {
+    accessorKey: "customer",
+    header: "Customer",
+    width: "11rem",
+    isPinned: true,
+    cell: ({ row }) => <a href={`#${row.id}`}>{row.original.customer}</a>,
+  },
+  {
+    accessorKey: "risk",
+    header: "Risk",
+    width: "7rem",
+    filter: ["High", "Medium", "Low"],
+    cell: ({ row }) => (
+      <Badge variant={row.original.risk === "High" ? "error" : row.original.risk === "Medium" ? "warning" : "success"}>{row.original.risk}</Badge>
+    ),
+  },
+  { accessorKey: "status", header: "Status", width: "12rem", filter: true },
+  { accessorKey: "due", header: "Due", width: "8rem", enableSorting: false },
+  { accessorKey: "owner", header: "Owner", width: "9rem", filter: true },
+  { accessorKey: "type", header: "Review type", width: "10rem", filter: true },
+  { accessorKey: "country", header: "Country", width: "10rem" },
+  { accessorKey: "screening", header: "Screening", width: "9rem" },
+  { accessorKey: "documents", header: "Documents", width: "11rem" },
+  { accessorKey: "address", header: "Address", width: "8rem" },
+  { accessorKey: "opened", header: "Opened", width: "8rem", enableSorting: false, isHiddenByDefault: true },
+  { accessorKey: "lastReview", header: "Last review", width: "9rem", enableSorting: false, isHiddenByDefault: true },
+  { accessorKey: "sourceOfFunds", header: "Source of funds", width: "11rem", isHiddenByDefault: true },
+  { accessorKey: "team", header: "Team", width: "7rem", isHiddenByDefault: true },
+  { accessorKey: "channel", header: "Channel", width: "8rem", isHiddenByDefault: true },
+  { accessorKey: "product", header: "Product", width: "10rem", isHiddenByDefault: true },
+  { accessorKey: "reference", header: "Reference", width: "8rem", isHiddenByDefault: true },
+  { accessorKey: "group", header: "Deadline", width: "8rem", isHiddenByDefault: true },
+  { accessorKey: "updated", header: "Updated", width: "8rem", enableSorting: false, isHiddenByDefault: true },
+  { accessorKey: "notes", header: "Notes", width: "15rem", enableSorting: false, isHiddenByDefault: true },
+];
+
+/** A work queue of 500 cases with 20 columns: 10 show to begin with, and the Columns menu has the rest. */
+export const WorkQueue: Story = {
+  render: () => (
+    <DataTable
+      aria-label="Cases"
+      columns={caseColumns}
+      data={cases}
+      getRowId={(row) => row.id}
+      filterColumn="customer"
+      filterLabel="Find a customer"
+      selectionMode="multiple"
+      pageSize={25}
+      groupBy={(row) => row.group}
+      isGroupCollapsible
+      isResizable
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(document.body);
+    const table = await canvas.findByRole("grid", { name: "Cases" });
+    const scroller = table.parentElement as HTMLElement;
+    const customer = () => canvas.getByRole("columnheader", { name: /^Customer/ });
+
+    // The pinned column stays put while the others scroll under it.
+    await waitFor(() => expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth));
+    const before = customer().getBoundingClientRect().left;
+    scroller.scrollLeft = 200;
+    await waitFor(() => expect(scroller).toHaveAttribute("data-scrolled"));
+    // On a phone it would cover most of the table, so there it scrolls too.
+    const moved = matchMedia("(width >= 40rem)").matches ? 0 : 200;
+    await expect(Math.abs(before - customer().getBoundingClientRect().left - moved)).toBeLessThanOrEqual(1);
+    scroller.scrollLeft = 0;
+
+    // A filter narrows the rows, and Clear filters brings them back.
+    await userEvent.click(canvas.getByRole("button", { name: "Risk" }));
+    await userEvent.click(await page.findByRole("menuitemcheckbox", { name: "High" }));
+    await userEvent.keyboard("{Escape}");
+    const filtered = cases.filter((row) => row.risk === "High").length;
+    await waitFor(() => expect(canvas.getByText(`${filtered} rows, 0 of 500 selected`)).toBeVisible());
+    await userEvent.click(canvas.getByRole("button", { name: "Clear filters" }));
+    await waitFor(() => expect(canvas.getByText("0 of 500 selected")).toBeVisible());
+
+    // The keyboard reaches a group's button, which closes and opens the group.
+    canvas.getByRole("link", { name: "Priya Shah" }).focus();
+    await userEvent.keyboard("{ArrowUp}");
+    const overdue = canvas.getByRole("button", { name: "Overdue 60 rows" });
+    await waitFor(() => expect(overdue).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(overdue).toHaveAttribute("aria-expanded", "false"));
+    await expect(canvas.queryByRole("link", { name: "Priya Shah" })).not.toBeInTheDocument();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(overdue).toHaveAttribute("aria-expanded", "true"));
+
+    // Column widths change from the keyboard too.
+    const width = customer().getBoundingClientRect().width;
+    const slider = within(customer()).getByRole("slider");
+    slider.focus();
+    await userEvent.keyboard("{Enter}{ArrowRight}{ArrowRight}{Enter}");
+    await waitFor(() => expect(customer().getBoundingClientRect().width).toBeGreaterThan(width));
+    (document.activeElement as HTMLElement).blur();
+    scroller.scrollLeft = 0;
   },
 };
