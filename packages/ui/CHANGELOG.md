@@ -1,5 +1,20 @@
 # @graftwork/ui
 
+## 2.20.0
+
+### Minor Changes
+
+- [#184](https://github.com/graftwork-studio/design-system/pull/184) [`693d38b`](https://github.com/graftwork-studio/design-system/commit/693d38b26fa0a5d405247df40d2bd7680ed10704) Thanks [@david-kenny](https://github.com/david-kenny)! - Every toast now goes after 8 seconds. Toasts with an action, such as "Undo", and errors used to stay until they were dismissed. The timer still pauses while a toast is hovered or focused.
+  
+  `toast()`'s `timeout` option is deprecated and will be removed in the next major version.
+  
+  Fixes F6, which didn't move focus to the toasts.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @graftwork/tokens@2.20.0
+
 ## 2.19.0
 
 ### Minor Changes
