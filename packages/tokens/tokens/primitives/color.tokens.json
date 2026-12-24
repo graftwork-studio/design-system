@@ -125,6 +125,30 @@
         }
       }
     },
+    "brand-tint": {
+      "light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9216,
+            0.9529,
+            1
+          ],
+          "hex": "#ebf3ff"
+        }
+      },
+      "dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1255,
+            0.1765,
+            0.2902
+          ],
+          "hex": "#202d4a"
+        }
+      }
+    },
     "neutral": {
       "0": {
         "$value": {
