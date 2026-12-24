@@ -1,12 +1,17 @@
 "use client";
 
+import { ChevronRightIcon } from "lucide-react";
 import * as React from "react";
 import {
+  Button as ButtonPrimitive,
   Cell as CellPrimitive,
   type CellProps,
   Column as ColumnPrimitive,
   type ColumnProps,
+  ColumnResizer,
+  composeRenderProps,
   type Key,
+  ResizableTableContainer,
   Row as RowPrimitive,
   type RowProps,
   Table as TablePrimitive,
@@ -45,30 +50,53 @@ const fixedLayout =
   "has-data-column-width:table-fixed has-data-column-width:wrap-break-word has-data-column-width:[&_th]:whitespace-normal";
 
 const DensityContext = React.createContext<TableDensity>("comfortable");
+const ResizableContext = React.createContext(false);
+
+const subscribeToNothing = () => () => {};
+
+/** The size of 1rem in pixels, so widths in rem follow the reader's text size in a resizable table, which works in pixels. */
+export function useRootFontSize() {
+  return React.useSyncExternalStore(
+    subscribeToNothing,
+    () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16,
+    () => 16,
+  );
+}
 
 export type TableProps = Omit<TablePrimitiveProps, "className" | "style"> & {
   /** Row spacing. Compact rows are for dense data grids. Defaults to comfortable. */
   density?: TableDensity;
+  /** Lets people drag a column's edge to change its width, or focus the edge and use the arrow keys. */
+  isResizable?: boolean;
   className?: string;
 };
 
-export function Table({ className, density = "comfortable", ...props }: TableProps) {
+// Marks the table once it has scrolled, so a pinned column shows an edge only when something is behind it.
+function markScrolled(event: React.UIEvent<HTMLElement>) {
+  event.currentTarget.toggleAttribute("data-scrolled", event.currentTarget.scrollLeft !== 0);
+}
+
+export function Table({ className, density = "comfortable", isResizable = false, ...props }: TableProps) {
+  const Scroller = isResizable ? ResizableTableContainer : "div";
   return (
     <DensityContext.Provider value={density}>
-      <div data-slot="table-container" className="w-full rounded-xl border border-table-border bg-surface-subtle p-1.5">
-        <div className="overflow-x-auto rounded-lg">
-          <TablePrimitive
-            data-slot="table"
-            data-density={density}
-            className={cn(
-              "w-full border-separate border-spacing-0 text-left text-body text-text-default [--gw-color-text-link:var(--gw-color-text-default)]",
-              fixedLayout,
-              className,
-            )}
-            {...props}
-          />
+      <ResizableContext.Provider value={isResizable}>
+        <div data-slot="table-container" className="w-full rounded-xl border border-table-border bg-surface-subtle p-1.5">
+          {/* The scroll padding keeps a focused cell clear of the pinned columns. */}
+          <Scroller className="group/table overflow-x-auto rounded-lg sm:scroll-ps-(--table-pinned-width)" onScroll={markScrolled}>
+            <TablePrimitive
+              data-slot="table"
+              data-density={density}
+              className={cn(
+                "w-full border-separate border-spacing-0 text-left text-body text-text-default [--gw-color-text-link:var(--gw-color-text-default)]",
+                fixedLayout,
+                className,
+              )}
+              {...props}
+            />
+          </Scroller>
         </div>
-      </div>
+      </ResizableContext.Provider>
     </DensityContext.Provider>
   );
 }
@@ -95,27 +123,60 @@ export type TableColumnProps = Omit<ColumnProps, "className" | "width"> & {
    * Numbers and `fr` sizes go to React Aria, which uses them for resizable tables.
    */
   width?: TableColumnWidth | ColumnProps["width"];
+  /** Set to false for a column that should keep its width in a resizable table, such as one of checkboxes. */
+  allowsResizing?: boolean;
   className?: string;
+  ref?: React.Ref<HTMLTableCellElement>;
 };
+
+const columnClass =
+  "px-2 pt-1 pb-2 text-sm font-medium outline-none whitespace-nowrap text-text-secondary data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring";
 
 const isFixedWidth = (width: TableColumnProps["width"]): width is TableColumnWidth =>
   typeof width === "string" && /(%|rem)$/.test(width);
 
-export function TableColumn({ className, style, width, ...props }: TableColumnProps) {
+export function TableColumn({ className, style, width, allowsResizing = true, children, ...props }: TableColumnProps) {
+  const isResizable = React.useContext(ResizableContext);
+  const rootFontSize = useRootFontSize();
   const fixed = isFixedWidth(width) ? width : undefined;
+  if (isResizable) {
+    const start = fixed?.endsWith("rem") ? Number.parseFloat(fixed) * rootFontSize : width;
+    const size = start === undefined ? undefined : { defaultWidth: start as ColumnProps["defaultWidth"] };
+    return (
+      <ColumnPrimitive
+        data-slot="table-column"
+        data-column-width=""
+        minWidth={5 * rootFontSize}
+        style={style}
+        className={cn(columnClass, allowsResizing && "relative pe-6", className)}
+        {...size}
+        {...props}
+      >
+        {allowsResizing
+          ? composeRenderProps(children, (content) => (
+              <>
+                {content}
+                <ColumnResizer
+                  data-slot="table-column-resizer"
+                  className="absolute inset-y-0 end-0 w-6 cursor-col-resize touch-none rounded-sm outline-none after:absolute after:inset-y-1.5 after:end-0 after:w-0.5 after:rounded-full after:bg-border-control hover:after:bg-border-strong data-focus-visible:focus-ring-drawn data-focus-visible:-outline-offset-2 data-resizing:after:bg-action-primary-bg"
+                />
+              </>
+            ))
+          : children}
+      </ColumnPrimitive>
+    );
+  }
   return (
     <ColumnPrimitive
       data-slot="table-column"
       data-column-width={fixed}
       width={isFixedWidth(width) ? undefined : width}
       style={fixed ? (values) => ({ ...(typeof style === "function" ? style(values) : style), width: fixed }) : style}
-      className={cn(
-        "px-2 pt-1 pb-2 text-sm font-medium outline-none whitespace-nowrap text-text-secondary",
-        "data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
-        className,
-      )}
+      className={cn(columnClass, className)}
       {...props}
-    />
+    >
+      {children}
+    </ColumnPrimitive>
   );
 }
 
@@ -186,11 +247,15 @@ export type TableGroupRowProps = {
   children: React.ReactNode;
   /** The heading as plain text. Needed when `children` isn't a string. */
   textValue?: string;
+  /** Whether the group is open. Set it with `onExpandedChange` to make the heading a button that opens and closes the group. */
+  isExpanded?: boolean;
+  /** Called when someone opens or closes the group. Show or hide the group's rows yourself. */
+  onExpandedChange?: (isExpanded: boolean) => void;
   className?: string;
 };
 
 /** A heading for the rows below it. It can't be selected, but arrow keys still reach it so nobody misses it. */
-export function TableGroupRow({ id, colSpan, children, textValue, className }: TableGroupRowProps) {
+export function TableGroupRow({ id, colSpan, children, textValue, isExpanded = true, onExpandedChange, className }: TableGroupRowProps) {
   const { selectionMode } = useTableOptions();
   return (
     <RowPrimitive
@@ -198,14 +263,34 @@ export function TableGroupRow({ id, colSpan, children, textValue, className }: T
       data-slot="table-group-row"
       data-group=""
       textValue={textValue ?? (typeof children === "string" ? children : undefined)}
+      // Only selection is off, so arrow keys still reach the heading and its button works.
       isDisabled={selectionMode !== "none"}
+      disabledBehavior="selection"
       className={cn(
         "outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
         className,
       )}
     >
       <TableCell colSpan={colSpan} className="pt-3 pb-2 text-sm font-semibold text-text-default">
-        {children}
+        {/* Stays in view while a wide table scrolls sideways. */}
+        <span className="sticky start-2 inline-block">
+          {onExpandedChange ? (
+            <ButtonPrimitive
+              slot={null}
+              aria-expanded={isExpanded}
+              onPress={() => onExpandedChange(!isExpanded)}
+              className="hit-area focus-ring inline-flex cursor-pointer items-center gap-1 rounded-sm"
+            >
+              <ChevronRightIcon
+                aria-hidden
+                className={cn("size-4 shrink-0 text-icon-default motion-safe:transition-transform", isExpanded && "rotate-90")}
+              />
+              <span>{children}</span>
+            </ButtonPrimitive>
+          ) : (
+            children
+          )}
+        </span>
       </TableCell>
     </RowPrimitive>
   );

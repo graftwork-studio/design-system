@@ -80,6 +80,15 @@
     background-color: var(--table-row-bg);
   }
 
+  /* On a phone a pinned column would cover most of the table, so it scrolls with the rest. */
+  @variant sm {
+    & > [data-pinned] {
+      position: sticky;
+      z-index: 1;
+      inset-inline-start: var(--table-pin-start);
+    }
+  }
+
   &:nth-child(1 of .table-block-row),
   [data-group] + & {
     & > :first-child {
