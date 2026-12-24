@@ -87,22 +87,28 @@ function cellPadding(density: TableDensity) {
   return density === "compact" ? "px-2 py-1 text-sm" : "px-2 py-2.5";
 }
 
-export type TableColumnProps = Omit<ColumnProps, "className" | "style" | "width"> & {
+export type TableColumnProps = Omit<ColumnProps, "className" | "width"> & {
   /**
    * Fixes the column's width, so tables with the same columns line up whatever
    * they contain. Leave it out of every column to size them all to their
    * content. If only some columns have one, the rest share what's left equally.
+   * Numbers and `fr` sizes go to React Aria, which uses them for resizable tables.
    */
-  width?: TableColumnWidth;
+  width?: TableColumnWidth | ColumnProps["width"];
   className?: string;
 };
 
-export function TableColumn({ className, width, ...props }: TableColumnProps) {
+const isFixedWidth = (width: TableColumnProps["width"]): width is TableColumnWidth =>
+  typeof width === "string" && /(%|rem)$/.test(width);
+
+export function TableColumn({ className, style, width, ...props }: TableColumnProps) {
+  const fixed = isFixedWidth(width) ? width : undefined;
   return (
     <ColumnPrimitive
       data-slot="table-column"
-      data-column-width={width}
-      style={width ? { width } : undefined}
+      data-column-width={fixed}
+      width={isFixedWidth(width) ? undefined : width}
+      style={fixed ? (values) => ({ ...(typeof style === "function" ? style(values) : style), width: fixed }) : style}
       className={cn(
         "px-2 pt-1 pb-2 text-sm font-medium outline-none whitespace-nowrap text-text-secondary",
         "data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
