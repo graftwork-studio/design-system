@@ -18,9 +18,9 @@
   }
 }
 
-/* The same ring, for a wrapper whose child receives keyboard focus. A button inside draws its own. */
+/* The same ring, for a wrapper whose child receives keyboard focus. A button with its own focus-ring inside is left to draw it. */
 @utility focus-ring-within {
-  &:has(:focus-visible:not(button)) {
+  &:has(:focus-visible:not(button.focus-ring)) {
     outline: var(--gw-focus-ring-width) solid var(--gw-color-focus-ring);
     outline-offset: var(--gw-focus-ring-offset);
   }

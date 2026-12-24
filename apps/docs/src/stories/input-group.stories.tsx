@@ -43,6 +43,21 @@ export const WithButton: Story = {
     ),
     defaultValue: "Atlas",
   },
+  play: async ({ canvas, canvasElement }) => {
+    const group = canvasElement.querySelector('[data-slot="input-group"]') as Element;
+    const button = canvas.getByRole("button", { name: "Clear search" });
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    // The button draws the only ring.
+    await expectFocusRing(button);
+    await expect(getComputedStyle(group).outlineStyle).toBe("none");
+    // A button without a ring of its own still gets the group's.
+    button.classList.remove("focus-ring");
+    await expectFocusRing(group);
+    button.classList.add("focus-ring");
+    button.blur();
+  },
 };
 
 export const Invalid: Story = {

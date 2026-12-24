@@ -15,4 +15,4 @@ Add a skip link to AppShell, and fix keyboard, focus and overlap problems across
 - **ContextMenu:** Enter and Space open the menu.
 - **Sidebar:** on phones, following a link closes the sidebar. Ctrl or ⌘ + B does nothing behind an open dialog, and keeps focus when it hides the sidebar.
 - **NavigationMenu:** following a link in a panel returns focus to the panel's button.
-- **DatePicker, InputGroup:** a button inside the field shows one focus ring, not two. Your own buttons inside an InputGroup need the `focus-ring` class, which every Graftwork button has.
+- **DatePicker, InputGroup:** a button inside the field shows one focus ring, not two.
