@@ -97,6 +97,61 @@ export const FixedWidths: Story = {
   },
 };
 
+type Invoice = { id: string; client: string; owner: string; status: string };
+
+const invoices: Invoice[] = [
+  { id: "1", client: "Acorn", owner: "Bo", status: "Paid" },
+  { id: "2", client: "Delta", owner: "Ana", status: "Due" },
+  { id: "3", client: "Beacon", owner: "Cy", status: "Paid" },
+  { id: "4", client: "Northwind Trading and Logistics", owner: "Alexandra Montgomery", status: "Paid" },
+  { id: "5", client: "Zenith Insurance Holdings", owner: "Bo", status: "Due" },
+  { id: "6", client: "Orchard", owner: "Ana", status: "Waiting for the client to reply" },
+];
+
+const invoiceColumns: DataTableColumn<Invoice>[] = [
+  { accessorKey: "client", header: "Client" },
+  { accessorKey: "owner", header: "Owner" },
+  // A badge can't wrap, so its column has to make room.
+  { accessorKey: "status", header: "Status", cell: ({ row }) => <Badge className="whitespace-nowrap">{row.original.status}</Badge> },
+];
+
+/** Columns without a `width` fit the first rows, then stay put while people sort and change page. They move only when a value can't fit. */
+export const SteadyColumns: Story = {
+  name: "Steady columns",
+  render: () => (
+    <div className="max-w-md">
+      <DataTable aria-label="Invoices" columns={invoiceColumns} data={invoices} getRowId={(row) => row.id} pageSize={3} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const headers = () => canvas.getAllByRole("columnheader") as HTMLElement[];
+    const starts = () => headers().map((header) => Math.round(header.getBoundingClientRect().left));
+    await waitFor(() => expect(headers()[0]).toHaveAttribute("data-column-width"));
+    const before = starts();
+
+    const client = () => canvas.getByRole("columnheader", { name: "Client" });
+    await userEvent.click(client());
+    await waitFor(() => expect(client()).toHaveAttribute("aria-sort", "ascending"));
+    await expect(starts()).toEqual(before);
+    // The other way up, longer names wrap instead of pushing the columns along.
+    await userEvent.click(client());
+    await waitFor(() => expect(client()).toHaveAttribute("aria-sort", "descending"));
+
+    // The long badge doesn't spill out of its column.
+    const badge = canvas.getByText("Waiting for the client to reply");
+    const cell = badge.closest('[role="gridcell"]') as HTMLElement;
+    await waitFor(() => expect(badge.getBoundingClientRect().right).toBeLessThanOrEqual(cell.getBoundingClientRect().right));
+
+    // Once it has made room, the column keeps it.
+    await waitFor(() => expect(headers()[0]).toHaveAttribute("data-column-width"));
+    const roomier = starts();
+    await userEvent.click(canvas.getByRole("columnheader", { name: "Status" }));
+    await waitFor(() => expect(canvas.queryByText("Waiting for the client to reply")).toBeNull());
+    await expect(starts()).toEqual(roomier);
+  },
+};
+
 /** Focuses a row, then moves right onto its drag handle, as a keyboard user would. */
 async function focusHandle(canvas: ReturnType<typeof within>, title: string) {
   const row = (canvas.getByRole("rowheader", { name: title }) as HTMLElement).closest('[role="row"]') as HTMLElement;
