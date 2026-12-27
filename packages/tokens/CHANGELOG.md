@@ -1,5 +1,11 @@
 # @graftwork/tokens
 
+## 2.24.0
+
+### Minor Changes
+
+- [#203](https://github.com/graftwork-studio/design-system/pull/203) [`c0b6a15`](https://github.com/graftwork-studio/design-system/commit/c0b6a15185aa86630ebf4dc09a44fa3e5f0d1645) Thanks [@david-kenny](https://github.com/david-kenny)! - Group headings in Table and DataTable now sit on a lighter grey, at the top of the block of rows they belong to. This uses a new token, `color.table.group-bg`.
+
 ## 2.23.0
 
 No changes in this release.
