@@ -447,6 +447,8 @@ export const WorkQueue: Story = {
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(overdue).toHaveAttribute("aria-expanded", "false"));
     await expect(canvas.queryByRole("link", { name: "Priya Shah" })).not.toBeInTheDocument();
+    // With no rows to join, a closed group's heading is rounded at the bottom too.
+    await expect(getComputedStyle(overdue.closest("td, th")!).borderEndStartRadius).not.toBe("0px");
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(overdue).toHaveAttribute("aria-expanded", "true"));
 

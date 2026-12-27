@@ -129,7 +129,9 @@ export const Groups: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.tab();
-    await expect(document.activeElement).toBe(canvas.getByRole("row", { name: "Overdue" }));
+    const heading = canvas.getByRole("row", { name: "Overdue" });
+    await expect(document.activeElement).toBe(heading);
+    await expectFocusRing(within(heading).getByRole("rowheader"), { inset: true, pseudo: "::after" });
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
     await expect(document.activeElement).toBe(canvas.getByRole("row", { name: "Due today" }));
   },
