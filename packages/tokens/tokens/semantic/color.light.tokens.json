@@ -136,6 +136,15 @@
             "role": "decorative"
           }
         }
+      },
+      "group-bg": {
+        "$value": "{color.notion.light-group}",
+        "$description": "Behind a group's heading in a table. One step lighter than the panel in light and dark. The same as the panel in high contrast.",
+        "$extensions": {
+          "studio.graftwork": {
+            "role": "background"
+          }
+        }
       }
     },
     "slider": {
@@ -292,7 +301,8 @@
               "{color.menu.item.bg-hover}",
               "{color.sidebar.bg}",
               "{color.field.bg}",
-              "{color.item.bg-current}"
+              "{color.item.bg-current}",
+              "{color.table.group-bg}"
             ]
           }
         }
@@ -309,7 +319,8 @@
               "{color.surface.subtle}",
               "{color.surface.overlay}",
               "{color.sidebar.bg}",
-              "{color.menu.item.bg-hover}"
+              "{color.menu.item.bg-hover}",
+              "{color.table.group-bg}"
             ]
           }
         }
@@ -613,7 +624,8 @@
               "{color.surface.subtle}",
               "{color.surface.overlay}",
               "{color.sidebar.bg}",
-              "{color.field.bg}"
+              "{color.field.bg}",
+              "{color.table.group-bg}"
             ]
           }
         }
@@ -671,7 +683,8 @@
               "{color.status.success.bg}",
               "{color.status.warning.bg}",
               "{color.status.error.bg}",
-              "{color.status.info.bg}"
+              "{color.status.info.bg}",
+              "{color.table.group-bg}"
             ]
           }
         }

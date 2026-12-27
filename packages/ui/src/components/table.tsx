@@ -30,8 +30,9 @@ import { cn } from "../lib/utils.js";
  * Figma contract: Table, TableHeader, TableColumn, TableBody, TableCell, TableGroupRow
  *                 TableRow { tone: none | info | success | warning | error }
  *
- * Rows sit in rounded blocks on a grey panel, one block per group. Links keep
- * the text colour around them, and stay underlined so colour isn't the only cue.
+ * Rows sit in rounded blocks on a grey panel, one block per group, with the
+ * group's heading at the top on a lighter grey. Links keep the text colour
+ * around them, and stay underlined so colour isn't the only cue.
  *
  * React Aria makes this a keyboard-navigable grid: arrow keys move between
  * cells. The wrapper scrolls horizontally on narrow screens, which WCAG 1.4.10
@@ -258,11 +259,19 @@ export function TableGroupRow({ id, colSpan, children, textValue, isExpanded = t
       isDisabled={selectionMode !== "none"}
       disabledBehavior="selection"
       className={cn(
-        "outline-none data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
+        // The ring is drawn inside the cell, so it leaves out the gap above the heading.
+        "table-group-row outline-none data-focus-visible:*:after:focus-ring-drawn data-focus-visible:*:after:-outline-offset-2",
         className,
       )}
     >
-      <TableCell colSpan={colSpan} className="pt-3 pb-2 text-sm font-semibold text-text-default">
+      <TableCell
+        colSpan={colSpan}
+        className={cn(
+          "py-2 text-sm font-semibold text-text-default",
+          "data-focus-visible:outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg",
+          "data-focus-visible:after:focus-ring-drawn data-focus-visible:after:-outline-offset-2",
+        )}
+      >
         {/* Stays in view while a wide table scrolls sideways. */}
         <span className="sticky start-2 inline-block">
           {onExpandedChange ? (

@@ -14,7 +14,7 @@
 
 const OUTLINE_REMOVED = /(^|\s)([\w-]+:)*outline-(none|hidden|0)(?=\s|$)/;
 const OUTLINE_REPLACED =
-  /(^|\s)(focus-ring(-within)?|([\w/-]+:)*focus-ring-drawn|([\w-]+:)*(focus-visible|data-focus-visible|has-focus-visible):outline-\S+)/;
+  /(^|\s)(focus-ring(-within)?|([\w/*-]+:)*focus-ring-drawn|([\w-]+:)*(focus-visible|data-focus-visible|has-focus-visible):outline-\S+)/;
 const JUSTIFIED = /(^|\s)([\w-]+:)*text-justify(?=\s|$)/;
 const PX_FONT = /(^|\s)([\w-]+:)*text-\[\d+(\.\d+)?px\]/;
 const RAW_COLOUR = /(^|\s)([\w-]+:)*(bg|text|border|outline|ring|fill|stroke|decoration|from|to|via|shadow)-\[(#|rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color\()/i;

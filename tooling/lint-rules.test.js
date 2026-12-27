@@ -17,6 +17,7 @@ test("ESLint: outlines can't be removed without a replacement", () => {
       { code: `<div className="outline-offset-2" />` },
       { code: `<div className="outline-none data-focus-visible:focus-ring-drawn" />` },
       { code: `cn("outline-none", "group-data-focus-visible/selection:focus-ring-drawn")` },
+      { code: `<div className="outline-none data-focus-visible:*:after:focus-ring-drawn" />` },
     ],
     invalid: [
       { code: `<button className="outline-none" />`, errors: [{ messageId: "bad" }] },

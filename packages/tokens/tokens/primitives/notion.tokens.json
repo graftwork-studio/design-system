@@ -27,6 +27,18 @@
         },
         "$description": "Sidebar, wells and field fills."
       },
+      "light-group": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9882,
+            0.9882,
+            0.9843
+          ],
+          "hex": "#fcfcfb"
+        },
+        "$description": "Group headings in tables. Not one of Notion's: it's halfway between light-sidebar and light-background."
+      },
       "light-hover": {
         "$value": {
           "colorSpace": "srgb",
