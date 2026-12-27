@@ -1,5 +1,18 @@
 # @graftwork/ui
 
+## 2.24.0
+
+### Minor Changes
+
+- [#202](https://github.com/graftwork-studio/design-system/pull/202) [`7cd5173`](https://github.com/graftwork-studio/design-system/commit/7cd5173ed73e4aa39df42d77ea8c3398bf7753c2) Thanks [@david-kenny](https://github.com/david-kenny)! - Every table now has the same comfortable row size. `density` on Table, DataTable and ComparisonTable is deprecated and does nothing, so a table that used compact rows gets taller ones: 40px instead of 28px for a single line. Remove `density` from your tables; the prop and the `TableDensity` type go in the next major version.
+
+- [#203](https://github.com/graftwork-studio/design-system/pull/203) [`c0b6a15`](https://github.com/graftwork-studio/design-system/commit/c0b6a15185aa86630ebf4dc09a44fa3e5f0d1645) Thanks [@david-kenny](https://github.com/david-kenny)! - Group headings in Table and DataTable now sit on a lighter grey, at the top of the block of rows they belong to. This uses a new token, `color.table.group-bg`.
+
+### Patch Changes
+
+- Updated dependencies [[`c0b6a15`](https://github.com/graftwork-studio/design-system/commit/c0b6a15185aa86630ebf4dc09a44fa3e5f0d1645)]:
+  - @graftwork/tokens@2.24.0
+
 ## 2.23.0
 
 ### Minor Changes
