@@ -13,8 +13,7 @@ const rows = [
 const meta = {
   title: "Components/Table",
   component: Table,
-  args: { "aria-label": "Projects", density: "comfortable" },
-  argTypes: { density: { control: "inline-radio", options: ["comfortable", "compact"] } },
+  args: { "aria-label": "Projects" },
   render: (args) => (
     <Table {...args}>
       <TableHeader>
@@ -40,7 +39,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Comfortable: Story = {
+export const Default: Story = {
   play: async ({ canvasElement }) => {
     const grid = within(canvasElement).getByRole("grid", { name: "Projects" });
     await expect(within(grid).getAllByRole("row")).toHaveLength(rows.length + 1);
@@ -57,8 +56,6 @@ export const Comfortable: Story = {
     await expectFocusRing(focused, { inset: true });
   },
 };
-
-export const Compact: Story = { args: { density: "compact" } };
 
 /** Give columns a `width` when tables with the same columns need to line up. Text wraps inside its column. */
 export const FixedWidths: Story = {

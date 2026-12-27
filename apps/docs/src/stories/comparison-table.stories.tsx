@@ -29,9 +29,7 @@ const meta = {
     beforeHeading: "Last review, 9 Jan 2024",
     afterHeading: "Now, 11 Jan 2027",
     rows: identity,
-    density: "comfortable",
   },
-  argTypes: { density: { control: "inline-radio", options: ["comfortable", "compact"] } },
 } satisfies Meta<typeof ComparisonTable>;
 
 export default meta;
@@ -44,8 +42,6 @@ export const Default: Story = {
     await expect(within(grid).getByRole("rowheader", { name: "Expires" })).toBeVisible();
   },
 };
-
-export const Compact: Story = { args: { density: "compact" } };
 
 /** The columns line up on every card, whatever each table contains. Long values wrap. */
 export const AcrossCards: Story = {

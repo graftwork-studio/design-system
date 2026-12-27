@@ -27,8 +27,7 @@ import { cn } from "../lib/utils.js";
 /*
  * Adapted from shadcn/ui (aria-nova). Copyright (c) 2023 shadcn. MIT licence.
  *
- * Figma contract: Table { density: comfortable | compact }
- *                 TableHeader, TableColumn, TableBody, TableCell, TableGroupRow
+ * Figma contract: Table, TableHeader, TableColumn, TableBody, TableCell, TableGroupRow
  *                 TableRow { tone: none | info | success | warning | error }
  *
  * Rows sit in rounded blocks on a grey panel, one block per group. Links keep
@@ -39,6 +38,7 @@ import { cn } from "../lib/utils.js";
  * allows for data tables; the page itself never scrolls sideways.
  */
 
+/** @deprecated Every table has the same row size. This will be removed in the next major version. */
 export type TableDensity = "comfortable" | "compact";
 
 /** A share of the table, or a size that follows the reader's text size. */
@@ -49,7 +49,6 @@ export type TableColumnWidth = `${number}%` | `${number}rem`;
 const fixedLayout =
   "has-data-column-width:table-fixed has-data-column-width:wrap-break-word has-data-column-width:[&_th]:whitespace-normal";
 
-const DensityContext = React.createContext<TableDensity>("comfortable");
 const ResizableContext = React.createContext(false);
 
 const subscribeToNothing = () => () => {};
@@ -64,7 +63,7 @@ export function useRootFontSize() {
 }
 
 export type TableProps = Omit<TablePrimitiveProps, "className" | "style"> & {
-  /** Row spacing. Compact rows are for dense data grids. Defaults to comfortable. */
+  /** @deprecated Every table has the same row size, so this does nothing. It will be removed in the next major version. */
   density?: TableDensity;
   /** Lets people drag a column's edge to change its width, or focus the edge and use the arrow keys. */
   isResizable?: boolean;
@@ -76,28 +75,25 @@ function markScrolled(event: React.UIEvent<HTMLElement>) {
   event.currentTarget.toggleAttribute("data-scrolled", event.currentTarget.scrollLeft !== 0);
 }
 
-export function Table({ className, density = "comfortable", isResizable = false, ...props }: TableProps) {
+export function Table({ className, isResizable = false, ...props }: TableProps) {
   const Scroller = isResizable ? ResizableTableContainer : "div";
   return (
-    <DensityContext.Provider value={density}>
-      <ResizableContext.Provider value={isResizable}>
-        <div data-slot="table-container" className="w-full rounded-xl border border-table-border bg-surface-subtle p-1.5">
-          {/* The scroll padding keeps a focused cell clear of the pinned columns. */}
-          <Scroller className="group/table overflow-x-auto rounded-lg sm:scroll-ps-(--table-pinned-width)" onScroll={markScrolled}>
-            <TablePrimitive
-              data-slot="table"
-              data-density={density}
-              className={cn(
-                "w-full border-separate border-spacing-0 text-left text-body text-text-default [--gw-color-text-link:var(--gw-color-text-default)]",
-                fixedLayout,
-                className,
-              )}
-              {...props}
-            />
-          </Scroller>
-        </div>
-      </ResizableContext.Provider>
-    </DensityContext.Provider>
+    <ResizableContext.Provider value={isResizable}>
+      <div data-slot="table-container" className="w-full rounded-xl border border-table-border bg-surface-subtle p-1.5">
+        {/* The scroll padding keeps a focused cell clear of the pinned columns. */}
+        <Scroller className="group/table overflow-x-auto rounded-lg sm:scroll-ps-(--table-pinned-width)" onScroll={markScrolled}>
+          <TablePrimitive
+            data-slot="table"
+            className={cn(
+              "w-full border-separate border-spacing-0 text-left text-body text-text-default [--gw-color-text-link:var(--gw-color-text-default)]",
+              fixedLayout,
+              className,
+            )}
+            {...props}
+          />
+        </Scroller>
+      </div>
+    </ResizableContext.Provider>
   );
 }
 
@@ -109,10 +105,6 @@ export function TableHeader<T extends object>({ className, ...props }: TableHead
       {...props}
     />
   );
-}
-
-function cellPadding(density: TableDensity) {
-  return density === "compact" ? "px-2 py-1 text-sm" : "px-2 py-2.5";
 }
 
 export type TableColumnProps = Omit<ColumnProps, "className" | "width"> & {
@@ -223,14 +215,13 @@ export function TableRow<T extends object>({ className, tone, ...props }: TableR
 }
 
 export function TableCell({ className, ...props }: Omit<CellProps, "className"> & { className?: string }) {
-  const density = React.useContext(DensityContext);
   return (
     <CellPrimitive
       data-slot="table-cell"
       className={cn(
         "align-middle outline-none",
         "data-focus-visible:outline-2 data-focus-visible:outline-solid data-focus-visible:-outline-offset-2 data-focus-visible:outline-focus-ring",
-        cellPadding(density),
+        "px-2 py-2.5",
         className,
       )}
       {...props}
