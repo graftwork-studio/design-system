@@ -101,7 +101,7 @@
 | E27: Current item and keys on primary buttons | Done | [PR #191](https://github.com/graftwork-studio/design-system/pull/191): Item has `isCurrent`, a blue tint for the current item in a list beside a detail panel, on the new `item.bg-current` token. Kbd has an `on-primary` variant that shows Enter and Command as symbols. Released in 2.22.0 ([PR #192](https://github.com/graftwork-studio/design-system/pull/192)) |
 | E28: Soft panel tables | Done | [PR #193](https://github.com/graftwork-studio/design-system/pull/193): Table, DataTable and chart table views sit on a grey panel with rounded rows. Adds ComparisonTable, column widths, group headings and row tones, so tables of the same kind of data line up on every screen. Released in 2.22.0 ([PR #192](https://github.com/graftwork-studio/design-system/pull/192)) |
 | E29: Tables for work queues | Done | [PR #195](https://github.com/graftwork-studio/design-system/pull/195): DataTable has pinned columns, filter menus, resizable columns, collapsible groups and columns hidden to begin with, all off by default. The Work Queue story shows them on 500 rows and 20 columns |
-| E30: Steady table columns | Done | [PR #PRNUM](https://github.com/graftwork-studio/design-system/pull/PRNUM): DataTable columns without a set width no longer move when people sort or change page |
+| E30: Steady table columns | Done | [PR #198](https://github.com/graftwork-studio/design-system/pull/198): DataTable columns without a set width no longer move when people sort or change page |
 | Realistic canary screen | Done | [test-app PR #96](https://github.com/graftwork-studio/test-app/pull/96): a project page at `/projects/atlas` with 17 journeys, so a release that breaks menus, breadcrumbs or toasts fails there first |
 
 ## Process
