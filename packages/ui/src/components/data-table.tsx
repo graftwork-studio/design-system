@@ -187,6 +187,75 @@ function usePinnedColumns() {
   return { rootRef, measureRef };
 }
 
+type SteadyColumns = { key: string; minimums: number[]; settled?: { widths: TableColumnWidth[]; containerWidth: number } };
+
+/**
+ * Stops columns moving when sorting, paging or filtering changes the rows. The
+ * browser sizes the columns to the first rows, then they keep those widths. They
+ * are sized again when the table's own width or its columns change, or when a new
+ * value can't fit its column by wrapping.
+ *
+ * `key` names the columns on show. Leave it out when something else sets their widths.
+ */
+function useSteadyColumns(rootRef: React.RefObject<HTMLDivElement | null>, key: string | undefined) {
+  const [stored, setStored] = React.useState<SteadyColumns>();
+  const steady = stored?.key === key ? stored : undefined;
+
+  React.useEffect(() => {
+    const container = rootRef.current?.querySelector<HTMLElement>("[data-slot=table-container]");
+    if (key === undefined || !container) return;
+    const minimums = steady?.minimums ?? [];
+    const settled = steady?.settled;
+    const columns = () => [...container.querySelectorAll<HTMLElement>("[data-slot=table-column]")];
+
+    const settle = () => {
+      const hasRows = container.querySelector("[data-slot=table-row]") !== null;
+      if (container.clientWidth === 0 || !hasRows || document.fonts.status !== "loaded") return;
+      // In rem, so the columns still grow with the reader's text size.
+      const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const widths = columns().map((column): TableColumnWidth => `${column.getBoundingClientRect().width / rem}rem`);
+      setStored({ key, minimums, settled: { widths, containerWidth: container.clientWidth } });
+    };
+
+    if (!settled) {
+      const observer = new ResizeObserver(settle);
+      observer.observe(container);
+      document.fonts.addEventListener("loadingdone", settle);
+      return () => {
+        observer.disconnect();
+        document.fonts.removeEventListener("loadingdone", settle);
+      };
+    }
+
+    const resize = new ResizeObserver(() => {
+      if (container.clientWidth !== settled.containerWidth) setStored({ key, minimums });
+    });
+    resize.observe(container);
+    const content = new MutationObserver(() => {
+      const needed = [...minimums];
+      let isTooNarrow = false;
+      for (const row of container.querySelectorAll("[data-slot=table-row]")) {
+        for (const [index, cell] of [...row.children].entries()) {
+          if (cell.scrollWidth <= cell.clientWidth + 1) continue;
+          isTooNarrow = true;
+          needed[index] = Math.max(needed[index] ?? 0, cell.scrollWidth);
+        }
+      }
+      if (isTooNarrow) setStored({ key, minimums: needed });
+    });
+    content.observe(container, { childList: true, characterData: true, subtree: true });
+    return () => {
+      resize.disconnect();
+      content.disconnect();
+    };
+  }, [rootRef, key, steady]);
+
+  return (index: number) => ({
+    width: steady?.settled?.widths[index],
+    style: steady?.settled ? undefined : { minWidth: steady?.minimums[index] },
+  });
+}
+
 const pinnedEdge =
   "sm:group-data-scrolled/table:data-pinned-edge:after:pointer-events-none sm:group-data-scrolled/table:data-pinned-edge:after:absolute sm:group-data-scrolled/table:data-pinned-edge:after:inset-y-0 sm:group-data-scrolled/table:data-pinned-edge:after:end-0 sm:group-data-scrolled/table:data-pinned-edge:after:border-e sm:group-data-scrolled/table:data-pinned-edge:after:border-border-default";
 
@@ -274,6 +343,17 @@ export function DataTable<T extends RowData>({
   const pinColumn = (index: number) => (index < pinnedCount ? { ...pin(index), ref: measureRef } : undefined);
   const pinnedColumnClass = pinnedCount > 0 ? cn("sm:data-pinned:sticky sm:data-pinned:start-(--table-pin-start) sm:data-pinned:z-1 data-pinned:bg-surface-subtle", pinnedEdge) : undefined;
   const pinnedCellClass = pinnedCount > 0 ? pinnedEdge : undefined;
+  const hasOwnWidths = isResizable || headers.some((header) => (header.column.columnDef as DataTableColumn<T>).width);
+  const steadyColumn = useSteadyColumns(
+    rootRef,
+    hasOwnWidths ? undefined : [density, Boolean(onReorder), selectionMode, ...headers.map((header) => header.column.id)].join(" "),
+  );
+  /** The width and pinning of the column at a position, counting the drag handle and checkbox. */
+  const columnLayout = (index: number) => {
+    const { width, style } = steadyColumn(index);
+    const pinned = pinColumn(index);
+    return { ...(width ? { width } : undefined), ...pinned, style: { ...style, ...pinned?.style } };
+  };
   const hideable = table.getAllLeafColumns().filter((column) => column.getCanHide());
   const sortDescriptor: SortDescriptor | undefined = sorting[0]
     ? { column: sorting[0].id, direction: sorting[0].desc ? "descending" : "ascending" }
@@ -424,13 +504,15 @@ export function DataTable<T extends RowData>({
         selectedKeys={selected}
         onSelectionChange={updateSelection}
         dragAndDropHooks={reorderable ? dragAndDropHooks : undefined}
+        // Settled widths came from the content, so words shouldn't break to fit them.
+        className={hasOwnWidths ? undefined : "has-data-column-width:wrap-normal has-data-column-width:[&_th]:whitespace-nowrap"}
       >
         <TableHeader>
           {reorderable ? (
             <TableColumn
               id="__drag"
               {...(isResizable ? { width: 2.75 * rootFontSize, minWidth: 2.75 * rootFontSize, allowsResizing: false } : undefined)}
-              {...pinColumn(0)}
+              {...columnLayout(0)}
               className={cn("w-11", pinnedColumnClass)}
             >
               <span className="sr-only">Reorder</span>
@@ -440,7 +522,7 @@ export function DataTable<T extends RowData>({
             <TableColumn
               id="__select"
               {...(isResizable ? { width: 2 * rootFontSize, minWidth: 2 * rootFontSize, allowsResizing: false } : undefined)}
-              {...pinColumn(leading - 1)}
+              {...columnLayout(leading - 1)}
               className={cn("w-8", pinnedColumnClass)}
             >
               <Checkbox slot="selection">{null}</Checkbox>
@@ -461,7 +543,7 @@ export function DataTable<T extends RowData>({
                 isRowHeader={index === 0}
                 {...(width ? { width } : undefined)}
                 {...fill}
-                {...pinColumn(leading + index)}
+                {...columnLayout(leading + index)}
                 allowsSorting={canSort}
                 className={cn(pinnedColumnClass, canSort && "cursor-pointer hover:bg-action-ghost-bg-hover")}
               >
