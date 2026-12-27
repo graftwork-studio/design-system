@@ -76,6 +76,7 @@ The target is WCAG 2.2 AA, plus these rules:
 - Renovate's pull requests skip the Claude review. Ask David before adding one to the queue.
 - Fix each blocking finding, or tell David why you disagree and let him decide. If the review didn't run, say so and ask him.
 - Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
-- Never merge **Version Packages**. Merging it releases, and only David does that. Queue it last: if another pull request merges while it's queued, the release workflow fails to update it (harmless, but the changes wait for the next release).
+- Never merge **Version Packages** without David's say. Merging it releases, and David decides when. Queue it last: if another pull request merges while it's queued, the release workflow fails to update it (harmless, but the changes wait for the next release).
+- When one of these is ready and waits on David, always ask whether to merge it on David's behalf. That includes Version Packages. Only ask once the checks have passed and any review has posted. A yes covers only the pull request you asked about.
 - Before closing a thread, check that the documentation and processes are up to date, and tell David the check has run, even if nothing needed changing.
 - Whenever you mention a pull request to David, put the direct GitHub link to that pull request in the same message (for example `https://github.com/graftwork-studio/design-system/pull/162`). Never give only a number or a link to the pull request list.

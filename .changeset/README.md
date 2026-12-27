@@ -12,4 +12,4 @@ The two packages are released together at the same version.
 
 Deprecate before removing. A major changeset must include a migration note.
 
-Merging to `main` updates the "Version Packages" pull request. Merging that pull request releases: it publishes to npm, creates tags and GitHub releases, and deploys Storybook. Only David merges it.
+Merging to `main` updates the "Version Packages" pull request. Merging that pull request releases: it publishes to npm, creates tags and GitHub releases, and deploys Storybook. David merges it, or says yes to Claude merging that one release.
