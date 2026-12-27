@@ -78,5 +78,6 @@ The target is WCAG 2.2 AA, plus these rules:
 - Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
 - Never merge **Version Packages** without David's say. Merging it releases, and David decides when. Queue it last: if another pull request merges while it's queued, the release workflow fails to update it (harmless, but the changes wait for the next release).
 - When any pull request that needs David's say is ready, always ask whether to merge it on David's behalf. That means Version Packages, Renovate's pull requests and changes to the files above. Only ask once the checks have passed and any review has posted. A yes covers only the pull request you asked about.
+- After each release, update `app-template` by hand the same day instead of waiting for Renovate's 3-day delay (David, 27/12/2026). See "Releasing" in `README.md`. Whoever runs the release owns this.
 - Before closing a thread, check that the documentation and processes are up to date, and tell David the check has run, even if nothing needed changing.
 - Whenever you mention a pull request to David, put the direct GitHub link to that pull request in the same message (for example `https://github.com/graftwork-studio/design-system/pull/162`). Never give only a number or a link to the pull request list.
