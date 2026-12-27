@@ -106,7 +106,7 @@ export type DataTableProps<T extends RowData> = {
   isResizable?: boolean;
   /** Fills a row with a status colour. Say the same thing in a cell too, because colour is never the only cue. */
   getRowTone?: (row: T) => TableRowTone | undefined;
-  /** Defaults to comfortable. */
+  /** @deprecated Every table has the same row size, so this does nothing. It will be removed in the next major version. */
   density?: TableDensity;
   /** Shown when no rows match. Defaults to "No results". */
   emptyMessage?: string;
@@ -275,7 +275,6 @@ export function DataTable<T extends RowData>({
   isGroupCollapsible = false,
   isResizable = false,
   getRowTone,
-  density = "comfortable",
   emptyMessage = "No results",
   className,
 }: DataTableProps<T>) {
@@ -346,7 +345,7 @@ export function DataTable<T extends RowData>({
   const hasOwnWidths = isResizable || headers.some((header) => (header.column.columnDef as DataTableColumn<T>).width);
   const steadyColumn = useSteadyColumns(
     rootRef,
-    hasOwnWidths ? undefined : [density, Boolean(onReorder), selectionMode, ...headers.map((header) => header.column.id)].join(" "),
+    hasOwnWidths ? undefined : [Boolean(onReorder), selectionMode, ...headers.map((header) => header.column.id)].join(" "),
   );
   /** The width and pinning of the column at a position, counting the drag handle and checkbox. */
   const columnLayout = (index: number) => {
@@ -492,7 +491,6 @@ export function DataTable<T extends RowData>({
       ) : null}
       <Table
         aria-label={ariaLabel}
-        density={density}
         isResizable={isResizable}
         sortDescriptor={sortDescriptor}
         onSortChange={(descriptor) => {

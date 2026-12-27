@@ -1084,7 +1084,6 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
         filterLabel="Filter clients"
         pageSize={4}
         selectionMode="multiple"
-        density="compact"
       />
     ),
   },
@@ -1606,7 +1605,7 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
     name: "Table",
     wide: true,
     render: () => (
-      <Table aria-label="Example items" density="compact">
+      <Table aria-label="Example items">
         <TableHeader>
           <TableColumn isRowHeader>Name</TableColumn>
           <TableColumn>Lead</TableColumn>

@@ -6,7 +6,7 @@ import { Badge } from "./badge.js";
 import { Table, TableBody, TableCell, TableColumn, TableHeader, type TableProps, TableRow } from "./table.js";
 
 /*
- * Figma contract: ComparisonTable { density: comfortable | compact }
+ * Figma contract: ComparisonTable
  *                 ComparisonTableRow { changed }
  *
  * Shows the same details at two points in time. The component owns the column
