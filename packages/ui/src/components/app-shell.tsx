@@ -90,6 +90,17 @@ export function AppShellHeader({ children, actions, showTrigger = true, sticky =
   );
 }
 
+/** The page's content, with a margin that grows with the screen: 16px on phones, 32px on tablets and 48px on laptops. */
 export function AppShellContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="app-shell-content" className={cn("flex flex-1 flex-col gap-4 p-4", className)} {...props} />;
+  return (
+    <div
+      data-slot="app-shell-content"
+      className={cn(
+        // One padding class reads a variable, so a page's own p-*, px-* or py-* replaces it at every width.
+        "flex flex-1 flex-col gap-4 p-(--app-shell-margin) [--app-shell-margin:--spacing(4)] md:[--app-shell-margin:--spacing(8)] lg:[--app-shell-margin:--spacing(12)]",
+        className,
+      )}
+      {...props}
+    />
+  );
 }

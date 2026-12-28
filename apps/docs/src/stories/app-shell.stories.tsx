@@ -104,6 +104,29 @@ export const FullPage: Story = {
     const header = canvasElement.querySelector('[data-slot="app-shell-header"]');
     await expect(header).not.toBeNull();
     await expect(getComputedStyle(header as Element).position).toBe("sticky");
+    // The margin around the content grows with the screen.
+    const margin = window.innerWidth >= 1024 ? "48px" : window.innerWidth >= 768 ? "32px" : "16px";
+    const content = canvasElement.querySelector('[data-slot="app-shell-content"]') as HTMLElement;
+    await expect(getComputedStyle(content).padding).toBe(margin);
+  },
+};
+
+/** A page that needs a different margin sets its own padding, which replaces the default at every width. */
+export const EdgeToEdge: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <AppShell keyboardShortcut={false}>
+      <AppShellHeader showTrigger={false}>Map</AppShellHeader>
+      <AppShellContent className="p-0">
+        <div className="flex flex-1 items-center justify-center bg-surface-subtle text-text-secondary">
+          This page fills the whole area.
+        </div>
+      </AppShellContent>
+    </AppShell>
+  ),
+  play: async ({ canvasElement }) => {
+    const content = canvasElement.querySelector('[data-slot="app-shell-content"]') as HTMLElement;
+    await expect(getComputedStyle(content).padding).toBe("0px");
   },
 };
 
