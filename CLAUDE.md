@@ -71,13 +71,13 @@ The target is WCAG 2.2 AA, plus these rules:
 ## Pull requests and merging
 
 - Changes reach `main` only through pull requests.
-- You may merge your own pull request once every required check has passed **and** the Claude review has posted its result.
-- `main` uses a merge queue. Once the Claude review has posted, merge by adding the pull request to the queue ("Merge when ready"). Don't turn on auto-merge before the review has posted: the review isn't a required check, so auto-merge wouldn't wait for it. The queue re-runs the required checks against the latest `main` and merges in order, so don't update or rebase a branch only because it's behind `main`.
-- Renovate's pull requests skip the Claude review. Ask David before adding one to the queue.
+- Never merge a pull request, including your own, without David's yes. Ask once every required check has passed **and** the Claude review has posted its result. A yes covers only the pull request you asked about (David, 28/12/2026).
+- Always ask in a way David can answer with a single click, such as a question with buttons, with the pull request's link in the same message (David, 28/12/2026).
+- `main` uses a merge queue. Once David has said yes, merge by adding the pull request to the queue ("Merge when ready"). Don't turn on auto-merge before then: it wouldn't wait for David or for the review, which isn't a required check. The queue re-runs the required checks against the latest `main` and merges in order, so don't update or rebase a branch only because it's behind `main`.
+- Renovate's pull requests skip the Claude review. Ask David once their checks have passed.
 - Fix each blocking finding, or tell David why you disagree and let him decide. If the review didn't run, say so and ask him.
-- Ask David to merge any pull request that changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`.
+- When a pull request changes `.github/`, `.claude/`, `CLAUDE.md` or `.changeset/config.json`, say so when you ask.
 - Never merge **Version Packages** without David's say. Merging it releases, and David decides when. Queue it last: if another pull request merges while it's queued, the release workflow fails to update it (harmless, but the changes wait for the next release).
-- When any pull request that needs David's say is ready, always ask whether to merge it on David's behalf. That means Version Packages, Renovate's pull requests and changes to the files above. Only ask once the checks have passed and any review has posted. A yes covers only the pull request you asked about.
 - After each release, update `app-template` by hand the same day instead of waiting for Renovate's 3-day delay (David, 27/12/2026). See "Releasing" in `README.md`. Whoever runs the release owns this.
 - Before closing a thread, check that the documentation and processes are up to date, and tell David the check has run, even if nothing needed changing.
 - Whenever you mention a pull request to David, put the direct GitHub link to that pull request in the same message (for example `https://github.com/graftwork-studio/design-system/pull/162`). Never give only a number or a link to the pull request list.
