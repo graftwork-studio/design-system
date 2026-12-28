@@ -1,5 +1,16 @@
 # @graftwork/ui
 
+## 2.25.0
+
+### Minor Changes
+
+- [#205](https://github.com/graftwork-studio/design-system/pull/205) [`509be08`](https://github.com/graftwork-studio/design-system/commit/509be0875d009ef2c06fa44f253580116fcb98be) Thanks [@david-kenny](https://github.com/david-kenny)! - AppShellContent leaves more room around the page: 32px from 768px wide and 48px from 1024px, up from 16px. Phones stay at 16px. A page that sets its own padding keeps it, so remove yours to get the new margin.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @graftwork/tokens@2.25.0
+
 ## 2.24.0
 
 ### Minor Changes
