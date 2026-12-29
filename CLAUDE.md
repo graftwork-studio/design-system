@@ -17,7 +17,8 @@ Write docs, changelogs, changesets, commit messages and UI copy in British Engli
   - delete a repository
   - spend money
   - need him to sign in somewhere or install an app
-- Sign-in, a database, payments, email, analytics, error monitoring and hosting are out of scope. Don't add them without David's agreement.
+- Work happens in the cloud, through GitHub, and never on David's Mac (David, 28/12/2026).
+- Sign-in, a database, payments, email, analytics and error monitoring are out of scope. Don't add them without David's agreement. The apps' previews are hosted on Vercel (David, 28/12/2026); ask before changing how they're hosted.
 - When David changes a decision, update `docs/KICKOFF.md` with the date and what it was before.
 
 ## Commands

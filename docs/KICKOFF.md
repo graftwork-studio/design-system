@@ -11,11 +11,11 @@ Build a minimal but real version of the design system and the starter app templa
 3. The Figma library can be kept in step with the code by you.
 4. You can build a screen I design in Figma, accurately, using only our components and tokens.
 
-Out of scope for now: sign-in, database, payments, email, analytics, error monitoring and hosting. Don't add them.
+Out of scope for now: sign-in, database, payments, email, analytics and error monitoring. Don't add them. (Changed on 2026-12-28 at David's request: `test-app` and `app-template` are now hosted on Vercel, behind a login. Before that, hosting was out of scope too.)
 
 ## How we work
 
-- **Working folder:** the pilot was built in `~/Apps/Graftwork` on my Mac. This brief moved from there to this repository in December 2026. Day-to-day rules live in [`CLAUDE.md`](../CLAUDE.md).
+- **Where work happens:** in the cloud, through GitHub, and never on my Mac. (Changed on 2026-12-28 at David's request. Before that, the working folder was `~/Apps/Graftwork` on my Mac, and this brief lived there.) Day-to-day rules live in [`CLAUDE.md`](../CLAUDE.md).
 - **Accounts:**
   - GitHub organisation: `graftwork-studio`. `gh` is already signed in with the `workflow` scope.
   - npm organisation: `graftwork`.
